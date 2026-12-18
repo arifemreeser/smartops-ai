@@ -38,11 +38,12 @@ def check_stock_risk(path=STOCK):
     return sorted(risks, key=lambda item: item["current_stock"])
 
 
-def demo_route(question):
+def stock_request(question):
+    """Limit tool use to current stock alerts, even if the model over-calls."""
     q = question.casefold().replace("̇", "")
-    if re.search(r"tahmin|gelecek|önümüzdeki|satış|sipariş|kaç gün|değiştir|sil|\bp\d+", q):
+    if re.search(r"tahmin|gelecek|önümüzdeki|\bsat[ıi]|sipariş|kaç gün|değiştir|\bsil|\bp\d+", q):
         return False
-    return bool(re.search("sto[kğ]", q) and re.search("kritik|risk|düşük|tükenmiş|bitmiş|azal|asgari", q))
+    return bool(re.search(r"\bsto[kğ]", q) and re.search("kritik|risk|düşük|tükenmiş|tükenen|bitmiş|biten|azal|asgari|eşik|altında|yetersiz", q))
 
 
 class State(TypedDict, total=False):
@@ -77,6 +78,8 @@ def build_graph(path=STOCK, model=None):
     prompt = (ROOT / "prompt.txt").read_text(encoding="utf-8")
 
     def decide(state):
+        if not stock_request(state["question"]):
+            return {"selected": False}
         msg = router.invoke([("system", prompt), ("human", state["question"])])
         return {"selected": valid_call(msg.tool_calls)}
 
@@ -96,7 +99,7 @@ def chat(question, path=STOCK, *, demo=False):
     if not isinstance(question, str) or not question.strip():
         raise ValueError("Soru boş olamaz.")
     if demo:
-        return execute(demo_route(question), path)
+        return execute(stock_request(question), path)
     return build_graph(path).invoke({"question": question})["result"]
 
 

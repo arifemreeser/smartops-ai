@@ -46,3 +46,21 @@ class TestAgent(unittest.TestCase):
         for calls, expected in [([],None), ([dict(name=TOOL,args={})],TOOL)]:
             model.bind_tools.return_value.invoke.return_value.tool_calls = calls
             self.assertEqual(graph.invoke({"question":"Kritik stoklar?"})["result"]["tool"], expected)
+
+    @unittest.skipUnless(find_spec("langgraph"), "LangGraph kurulu değil")
+    def test_sales_does_not_read_stock(self):
+        # Reproduce a model that requests the stock tool for every question.
+        model = Mock()
+        router = model.bind_tools.return_value
+        router.invoke.return_value.tool_calls = [dict(name=TOOL, args={})]
+        graph = build_graph(model=model)
+        result = graph.invoke({"question": "Hangi ürünlerin stoğu kritik?"})["result"]
+        self.assertEqual(result["tool"], TOOL)
+        self.assertEqual(result["data"], check_stock_risk())
+        for question in ["En çok satılan 5 ürün hangisi?", "Kritik stokların satışları nasıl?",
+                         "En çok satılan ürünlerin stokları kritik mi?", "Merhaba"]:
+            with self.subTest(question=question):
+                result = graph.invoke({"question": question})["result"]
+                self.assertIsNone(result["tool"])
+                self.assertEqual(result["data"], [])
+        router.invoke.assert_called_once()
