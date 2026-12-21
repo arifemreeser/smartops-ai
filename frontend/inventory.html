@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartOps AI | Inventory Management</title>
+<!-- Design: Inventory Management Dashboard by Praveen Kumar C, Figma Community,
+https://www.figma.com/community/file/1200315869750662232/inventory-management-dashboard
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adaptations: SmartOps AI brand, Turkish labels and integration with live stock and Agent APIs.
+No imitation of a proprietary application: the design is a CC BY 4.0 resource. -->
+<style>
+:root{--blue:#1570ef;--blue-2:#4c8cf5;--green:#12b76a;--orange:#e9a23b;--red:#d92d20;--ink:#383e49;--body:#5d6679;--muted:#858d9d;--line:#e8eaed;--bg:#f0f1f3;--white:#fff;--side:260px;--header:82px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #1570ef;outline-offset:2px}a{color:var(--blue);text-decoration:none}.sidebar{position:fixed;inset:0 auto 0 0;z-index:10;width:var(--side);background:#fff;border-right:1px solid var(--line);padding:24px 20px;display:flex;flex-direction:column;overflow-y:auto}.brand{display:flex;align-items:center;gap:10px;margin:7px 0 42px 10px;letter-spacing:-.5px;color:#1570ef;font-size:21px;font-weight:700}.brand-mark{width:34px;height:34px;position:relative;display:block}.brand-mark:before,.brand-mark:after{content:"";position:absolute;width:21px;height:21px;border-radius:3px;transform:rotate(35deg)}.brand-mark:before{left:2px;top:9px;background:#1bc3d2}.brand-mark:after{left:11px;top:3px;background:#1570ef;mix-blend-mode:multiply}.nav-group{display:flex;flex-direction:column;gap:8px}.nav-group button{border:0;background:transparent;display:flex;align-items:center;gap:15px;color:var(--body);min-height:49px;padding:12px 14px;text-align:left;border-radius:7px;font-weight:500}.nav-group button:hover{background:#f6f8fb}.nav-group button.active{color:var(--blue);background:#f1f6ff}.nav-group button .ic{width:22px;height:22px;flex:none}.nav-bottom{margin-top:auto;padding-top:25px}.license{color:#8e96a3;font-size:10px;line-height:1.45;margin:18px 12px 0}.license a{color:#667085}.shell{margin-left:var(--side)}.topbar{height:var(--header);display:flex;align-items:center;gap:20px;justify-content:space-between;padding:0 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.search{display:flex;align-items:center;border:1px solid #d0d5dd;border-radius:5px;height:45px;width:min(440px,47%);padding:0 14px;gap:10px;color:#858d9d;background:#fff}.search input{border:0;outline:none;min-width:0;flex:1;color:var(--ink);font-size:14px;background:white}.search:focus-within{border-color:var(--blue)}.search input::placeholder{color:var(--muted)}.tools{display:flex;align-items:center;gap:18px}.dataset{padding:9px 11px;color:#475467;background:white;border:1px solid #d0d5dd;border-radius:6px;max-width:190px}.backend-status{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:var(--body)}.dot{height:8px;width:8px;display:inline-block;background:#98a2b3;border-radius:50%}.dot.ok{background:#12b76a}.dot.bad{background:#d92d20}.avatar{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:#e8f1ff;color:#1570ef;font-weight:650;border-radius:50%;flex:none}.ic{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.workspace{padding:24px;max-width:1760px;margin:auto}.dashboard-grid{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(0,1fr);gap:22px}.card{background:#fff;border-radius:8px;padding:20px 22px;min-width:0;box-shadow:0 1px 2px rgba(16,24,40,.025)}.card-title{font-size:18px;font-weight:600;margin:0 0 21px;line-height:1.3;letter-spacing:-.2px}.metric-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.metric-board.two{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{min-width:0;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;border-right:1px solid #f0f1f3;min-height:73px}.metric:last-child{border-right:0}.metric-icon{width:33px;height:33px;border-radius:6px;display:flex;align-items:center;justify-content:center}.metric-icon .ic{width:21px;height:21px}.metric-icon.blue{background:#e9f2ff;color:#1570ef}.metric-icon.purple{background:#eee8ff;color:#8b5cf6}.metric-icon.orange{background:#fff4e5;color:#e9a23b}.metric-icon.green{background:#e5f9ef;color:#12b76a}.metric-text{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;line-height:1.4;padding:0 4px}.metric-value{font-weight:600;color:#5d6679;font-size:15px;white-space:nowrap}.metric-label{color:#667085;font-size:12px;white-space:normal}.metric-board.two .metric-text{flex-direction:column;align-items:center;gap:4px}.caption{font-size:12px;color:var(--muted);margin:8px 0 0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.card-head .card-title{margin:0}.select-small,.outline{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #d0d5dd;background:#fff;border-radius:5px;color:#5d6679;font-weight:500;font-size:13px}.outline:hover,.select-small:hover{border-color:var(--blue)}.primary{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:5px;padding:10px 15px;font-weight:500}.primary:hover{background:#175cd3}.small{font-size:12px}.chart-box{height:236px;position:relative;margin-top:6px}.chart-box canvas{display:block;width:100%;height:100%}.legend{display:flex;justify-content:center;align-items:center;gap:14px;color:#667085;font-size:12px;margin-top:10px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}.legend .blue{background:#7ec9f5}.legend .green{background:#35c790}.legend .orange{background:#f8bd71}.legend .lineblue{background:#8ab4f8}.table-wrap{overflow:auto;width:100%}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th{font-weight:500;color:#667085;text-align:left;padding:13px 8px;border-bottom:1px solid #e4e7ec}td{color:#5d6679;border-bottom:1px solid #f0f1f3;padding:14px 8px}tbody tr:last-child td{border-bottom:0}td:first-child,th:first-child{padding-left:0}.status{font-weight:500;font-size:12px}.status.normal{color:#10a86a}.status.critical{color:#e9a23b}.status.empty{color:#d92d20}.low-item{display:flex;align-items:center;gap:12px;min-height:63px;padding:10px 0;border-bottom:1px solid #f0f1f3}.low-item:last-child{border:0}.item-icon{height:42px;width:42px;border:1px solid #edf0f4;border-radius:5px;background:#f7f9fc;color:#667085;display:flex;justify-content:center;align-items:center;flex:none}.low-name{min-width:0;flex:1}.low-name b{font-size:13px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.low-name span{font-size:12px;color:#858d9d}.low-tag{font-size:11px;background:#fef3f2;border-radius:16px;padding:5px 9px;color:#d92d20;white-space:nowrap}.low-tag.warn{background:#fff4e5;color:#b45309}.text-btn{background:none;border:none;color:var(--blue);font-size:12px;padding:3px 0;white-space:nowrap}.text-btn:hover{text-decoration:underline}.page-title{font-size:20px;font-weight:600;margin:0}.section{margin-bottom:22px}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:15px}.filter{border:1px solid #d0d5dd;border-radius:6px;padding:10px 12px;background:#fff;color:var(--body)}.notice{border:1px solid #d1e9ff;border-radius:6px;background:#eff8ff;color:#175cd3;padding:12px 16px;line-height:1.5}.error{border-color:#fecdca;background:#fef3f2;color:#b42318}.hidden{display:none!important}.empty-state{color:var(--muted);text-align:center;padding:32px 5px;font-size:14px}.view{display:none}.view.active{display:block}.upload-box{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:25px;border:1px dashed #d0d5dd;border-radius:7px}.upload-box input{max-width:100%}.chat-box{height:395px;overflow:auto;padding:10px 0;display:flex;flex-direction:column;gap:15px}.message{max-width:90%;padding:12px 16px;border-radius:7px;background:#f3f5f8;white-space:pre-wrap;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:#eaf2ff;color:#175cd3}.message.assistant{align-self:flex-start}.message small{display:block;color:var(--muted);margin-top:8px}.chat-form{display:flex;gap:10px;margin-top:12px}.chat-form input{flex:1;min-width:0;border:1px solid #d0d5dd;padding:12px;border-radius:6px}.toggle{display:flex;align-items:center;gap:7px;color:#667085;font-size:13px}.muted{color:#858d9d}.mobile-toggle{display:none}.loading{opacity:.65}
+@media(max-width:1100px){:root{--side:218px}.sidebar{padding-left:12px;padding-right:12px}.dashboard-grid{gap:15px;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.workspace{padding:18px}.card{padding:17px}.metric-text{gap:3px;flex-direction:column;align-items:center}.topbar{padding:0 18px}.tools{gap:10px}.metric-value{font-size:14px}.metric-label{font-size:11px}.card-title{font-size:16px}}
+@media(max-width:800px){:root{--side:0px;--header:68px}.sidebar{transform:translateX(-100%);width:245px;transition:transform .2s}.sidebar.open{transform:translateX(0);box-shadow:0 0 0 100vw rgba(16,24,40,.26)}.mobile-toggle{display:flex;border:0;background:white;color:#475467}.topbar{gap:10px}.dataset{max-width:130px}.backend-status{display:none}.avatar{width:32px;height:32px}.search{flex:1;width:auto}.dashboard-grid{grid-template-columns:1fr}.workspace{padding:14px}.card{padding:16px}.metric-board .metric-text{flex-direction:column}.chart-box{height:215px}.brand{margin-bottom:25px}}
+@media(max-width:450px){.topbar{padding:0 10px}.tools{gap:6px}.avatar{display:none}.metric-board:not(.two){grid-template-columns:repeat(2,1fr);row-gap:18px}.metric:nth-child(2){border:0}.search{padding:0 8px}.dataset{max-width:110px}}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span> SmartOps AI</div>
+  <nav class="nav-group" id="nav" aria-label="Ana menü"></nav>
+  <div class="nav-bottom">
+    <nav class="nav-group"><button data-view="settings"><span class="ic" data-icon="settings"></span>Ayarlar</button></nav>
+    <div class="license">Tasarım: <a href="https://www.figma.com/community/file/1200315869750662232/inventory-management-dashboard" target="_blank" rel="noopener">Inventory Management Dashboard</a><br>Praveen Kumar C · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · SmartOps uyarlaması</div>
+  </div>
+</aside>
+<div class="shell">
+<header class="topbar">
+  <button id="mobile-menu" class="mobile-toggle" aria-label="Menüyü aç"><span class="ic" data-icon="menu"></span></button>
+  <form class="search" id="global-search"><span class="ic" data-icon="search"></span><input id="global-query" type="search" placeholder="Ürün veya ürün kodu ara" aria-label="Ürün veya ürün kodu ara"></form>
+  <div class="tools"><select class="dataset" id="dataset" aria-label="Aktif veri seti"><option value="">Örnek veri seti</option></select><div class="backend-status"><span class="dot" id="health-dot"></span><span id="health-label">Bağlanıyor</span></div><div class="avatar" title="SmartOps AI">S</div></div>
+</header>
+<main class="workspace">
+  <div id="global-error" class="notice error hidden" role="alert"></div>
+  <section class="view active" id="view-dashboard">
+    <div class="dashboard-grid">
+      <article class="card"><h2 class="card-title">Stok Genel Bakış</h2><div class="metric-board" id="overview"></div></article>
+      <article class="card"><h2 class="card-title">Envanter Özeti</h2><div class="metric-board two" id="inventory-summary"></div></article>
+      <article class="card"><h2 class="card-title">Satın Alma Genel Bakış</h2><div class="metric-board" id="purchase"></div><p class="caption">Satın alma verisi henüz bağlanmadı.</p></article>
+      <article class="card"><h2 class="card-title">Ürün Özeti</h2><div class="metric-board two" id="products-summary"></div></article>
+      <article class="card"><div class="card-head"><h2 class="card-title">Stok ve Minimum Stok</h2><select id="bar-filter" class="select-small" aria-label="Grafik ürün sayısı"><option value="10">İlk 10 ürün</option><option value="5">İlk 5 ürün</option><option value="20">İlk 20 ürün</option></select></div><div class="chart-box"><canvas id="bar-chart" aria-label="Mevcut ve minimum stok grafiği" role="img"></canvas></div><div class="legend"><span><i class="blue"></i>Mevcut stok</span><span><i class="green"></i>Minimum stok</span></div></article>
+      <article class="card"><div class="card-head"><h2 class="card-title">Stok Seviyesi</h2></div><div class="chart-box"><canvas id="line-chart" aria-label="Ürün bazında stok seviyesi grafiği" role="img"></canvas></div><div class="legend"><span><i class="lineblue"></i>Mevcut</span><span><i class="orange"></i>Minimum</span></div></article>
+      <article class="card"><div class="card-head"><h2 class="card-title">Ürün Stokları</h2><button class="text-btn" data-nav="inventory">Tümünü gör</button></div><div class="table-wrap" id="dashboard-table"></div></article>
+      <article class="card"><div class="card-head"><h2 class="card-title">Düşük Stoklu Ürünler</h2><button class="text-btn" data-nav="inventory" data-filter="risk">Tümünü gör</button></div><div id="low-list"></div></article>
+    </div>
+  </section>
+  <section class="view" id="view-inventory">
+    <div class="card section"><h2 class="card-title">Genel Envanter</h2><div class="metric-board" id="inventory-overview"></div></div>
+    <div class="card"><div class="toolbar"><h2 class="page-title">Ürünler</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="product-filter" class="filter" type="search" placeholder="Ürün ara" aria-label="Ürün ara"><select id="status-filter" class="filter" aria-label="Stok durumu"><option value="all">Tüm durumlar</option><option value="risk">Kritik ve tükenen</option><option value="normal">Normal</option><option value="critical">Kritik</option><option value="empty">Tükendi</option></select><button id="export-csv" class="outline">CSV indir</button><button data-nav="data" class="primary">CSV yükle</button></div></div><div id="product-table" class="table-wrap"></div><p id="product-count" class="caption"></p></div>
+  </section>
+  <section class="view" id="view-data">
+    <div class="card section"><h2 class="card-title">Veri Yönetimi</h2><div class="upload-box"><p style="margin:0;color:#667085">Stok dosyasını CSV formatında yükleyin. En fazla 5 MB. Gerekli sütunlar: product_id, product_name, current_stock, min_stock.</p><input type="file" id="csv-file" accept=".csv,text/csv" aria-label="Stok CSV dosyası"><div style="display:flex;gap:12px;flex-wrap:wrap"><button id="upload-button" class="primary">Yükle ve aktif et</button><button id="sample-download" class="outline">Örnek CSV indir</button></div><div id="upload-result" role="status"></div></div></div>
+    <div class="card"><h2 class="card-title">Aktif Veri Seti</h2><div class="table-wrap" id="data-table"></div></div>
+  </section>
+  <section class="view" id="view-ai">
+    <div class="card"><div class="card-head"><h2 class="card-title">AI Assistant</h2><button id="clear-chat" class="outline small">Sohbeti temizle</button></div><div class="notice">Aktif veri setinden kritik stok sorgulayabilirsiniz. Tahmin ve satış araçları hazır oldukça Agent'a eklenecek.</div><div id="chat-box" class="chat-box" aria-live="polite"></div><label class="toggle"><input type="checkbox" id="demo-mode"> Demo modu (LLM olmadan)</label><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="2000" placeholder="Hangi ürünlerin stoğu kritik?" required><button id="send-chat" class="primary">Gönder</button></form></div>
+  </section>
+  <section class="view" id="view-reports"><div class="card"><h2 class="card-title">Raporlar / Talep Tahmini</h2><div class="notice">Talep tahmini henüz bağlı değil. Satış verisi ve analiz araçları tamamlandığında gerçek raporlar burada gösterilecek.</div><button data-nav="inventory" class="outline" style="margin-top:18px">Stok raporunu görüntüle</button></div></section>
+  <section class="view" id="view-suppliers"><div class="card"><h2 class="card-title">Tedarikçiler</h2><div class="notice">Tedarikçi veri kaynağı henüz tanımlı değil.</div></div></section>
+  <section class="view" id="view-orders"><div class="card"><h2 class="card-title">Siparişler</h2><div class="notice">Sipariş kayıtları ve yeniden sipariş aracı henüz bağlı değil.</div></div></section>
+  <section class="view" id="view-settings"><div class="card"><h2 class="card-title">Ayarlar</h2><p>FastAPI bağlantısı: <span id="settings-status">Kontrol ediliyor</span></p><p>API dokümantasyonu: <a href="/docs" target="_blank" rel="noopener">Swagger / OpenAPI</a></p><button id="refresh" class="primary">Verileri yenile</button></div></section>
+</main>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const icons = {
+  home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4"/>',
+  report:'<path d="M8 3h7l5 5v13H4V3h4M14 3v6h6M8 16v-3m4 3v-5m4 5v-2"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0112 0v2M16 5a3 3 0 010 6m2 3a5 5 0 013 5"/>',
+  cart:'<path d="M3 4h2l2.8 11h10.5l2.6-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+  store:'<path d="M3 10l2-6h14l2 6M3 10v3a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0v-3M5 16v5h14v-5M10 21v-5h4v5"/>',
+  ai:'<path d="M12 2l1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7zM19 15v6m-3-3h6"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2l2 3 3-.4 2.4 2.4-.4 3 3 2-3 2 .4 3-2.4 2.4-3-.4-2 3-2-3-3 .4L4.6 17l.4-3-3-2 3-2-.4-3L7 4.6l3 .4z"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/>',
+  sales:'<path d="M4 20V4m0 16h17M8 15l4-5 4 3 5-7"/>',
+  money:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h1m10 0h1"/>',
+  alert:'<path d="M12 3L2 21h20L12 3zM12 9v5m0 3h.01"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  truck:'<path d="M3 5h12v12H3zM15 9h4l3 4v4h-7"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
+};
+const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[name]||icons.box)+'</svg>';
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const menu=[['dashboard','home','Dashboard'],['inventory','box','Envanter'],['reports','report','Raporlar'],['suppliers','users','Tedarikçiler'],['orders','cart','Siparişler'],['data','store','Veri Yönetimi'],['ai','ai','AI Assistant']];
+$('nav').innerHTML=menu.map(([id,ico,name])=>'<button data-view="'+id+'" class="'+(id==='dashboard'?'active':'')+'"><span class="ic">'+icon(ico)+'</span>'+name+'</button>').join('');
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const state={page:'dashboard',dataset:'',datasets:new Map(),products:[],summary:null,chat:new Map(),loading:false,request:0};
+function info(message, isError=false){const e=$('global-error');e.textContent=message||'';e.classList.toggle('hidden',!message);e.classList.toggle('error',isError);}
+async function api(path,options={}){
+  let res;
+  try{res=await fetch(path,options);}catch(error){throw new Error("Backend'e bağlanılamadı.");}
+  let data;try{data=await res.json()}catch(error){throw new Error("API geçerli JSON döndürmedi.");}
+  if(!res.ok)throw new Error(typeof data.detail==='string'?data.detail:JSON.stringify(data.detail||data));
+  return data;
+}
+function param(dataset=state.dataset){return dataset?'?dataset_id='+encodeURIComponent(dataset):'';}
+function health(ok){
+  $('health-dot').className='dot '+(ok?'ok':'bad');$('health-label').textContent=ok?'Bağlı':'Bağlantı yok';
+  $('settings-status').textContent=ok?'Aktif':'Bağlantı yok';
+}
+function nav(page,filter){
+  if(!document.getElementById('view-'+page))return;
+  state.page=page;
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='view-'+page));
+  document.querySelectorAll('[data-view]').forEach(e=>{const active=e.dataset.view===page;e.classList.toggle('active',active);if(active)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});
+  $('sidebar').classList.remove('open');if(filter)$('status-filter').value=filter;
+  if(page==='inventory')renderProducts();
+  if(page==='data')renderData();
+  if(page==='ai')renderChat();
+  if(page==='dashboard')requestAnimationFrame(drawCharts);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view],[data-nav]');if(b)nav(b.dataset.view||b.dataset.nav,b.dataset.filter);});
+$('mobile-menu').onclick=()=> $('sidebar').classList.toggle('open');
+$('global-search').onsubmit=e=>{e.preventDefault();$('product-filter').value=$('global-query').value;$('status-filter').value='all';nav('inventory');};
+function format(n){return typeof n==='number'?new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n):n??'—'}
+function metric([label,value,color,ico]){return '<div class="metric"><div class="metric-icon '+color+'"><span class="ic">'+icon(ico)+'</span></div><div class="metric-text"><span class="metric-value">'+esc(format(value))+'</span><span class="metric-label">'+esc(label)+'</span></div></div>';}
+function setMetrics(id,items){$(id).innerHTML=items.map(metric).join('')}
+function productStatus(r){return r.current_stock===0?'empty':r.current_stock<=r.min_stock?'critical':'normal'}
+const statusText={empty:'Tükendi',critical:'Kritik',normal:'Normal'};
+function renderTable(rows,compact=false){
+  if(!rows.length)return '<div class="empty-state">Ürün bulunamadı.</div>';
+  return '<table><thead><tr><th>Ürünler</th>'+(compact?'':'<th>Ürün kodu</th>')+'<th>Mevcut stok</th><th>Minimum stok</th><th>Durum</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.product_name)+'</td>'+(compact?'':'<td>'+esc(r.product_id)+'</td>')+'<td>'+esc(format(r.current_stock))+'</td><td>'+esc(format(r.min_stock))+'</td><td><span class="status '+productStatus(r)+'">'+statusText[productStatus(r)]+'</span></td></tr>').join('')+'</tbody></table>';
+}
+function filtered(){
+  const q=$('product-filter').value.trim().toLocaleLowerCase('tr-TR'),s=$('status-filter').value;
+  return state.products.filter(r=>(!q||(r.product_id+' '+r.product_name).toLocaleLowerCase('tr-TR').includes(q))&&(s==='all'||(s==='risk'?productStatus(r)!=='normal':productStatus(r)===s)));
+}
+function renderProducts(){const rows=filtered();$('product-table').innerHTML=renderTable(rows);$('product-count').textContent=rows.length+' / '+state.products.length+' ürün';}
+function renderData(){$('data-table').innerHTML=renderTable(state.products);}
+$('product-filter').oninput=renderProducts;$('status-filter').onchange=renderProducts;
+function render(){
+  const s=state.summary||{};
+  const kpi=[['Ürün çeşidi',s.total_products,'blue','box'],['Toplam stok',s.total_stock,'purple','store'],['Kritik ürün',s.critical_products,'orange','alert'],['Tükenen',s.out_of_stock,'green','cart']];
+  setMetrics('overview',kpi);setMetrics('inventory-overview',kpi);
+  setMetrics('inventory-summary',[['Stokta bulunan adet',s.total_stock,'orange','box'],['Normal ürün',s.normal_products,'blue','check']]);
+  setMetrics('purchase',[['Satın alma','—','blue','cart'],['Maliyet','—','green','money'],['İptal','—','purple','report'],['İade','—','orange','truck']]);
+  setMetrics('products-summary',[['Toplam ürün',s.total_products,'blue','box'],['Kritik oran',s.risk_percentage==null?'—':'%'+format(s.risk_percentage),'orange','alert']]);
+  $('dashboard-table').innerHTML=renderTable(state.products.slice(0,5),true);
+  const low=(s.critical_details||[]).slice(0,4);
+  $('low-list').innerHTML=low.length?low.map(r=>'<div class="low-item"><div class="item-icon"><span class="ic">'+icon('box')+'</span></div><div class="low-name"><b>'+esc(r.product_name)+'</b><span>Kalan: '+esc(r.current_stock)+' adet</span></div><span class="low-tag '+(Number(r.current_stock)===0?'':'warn')+'">'+(Number(r.current_stock)===0?'Tükendi':'Düşük')+'</span></div>').join(''):'<div class="empty-state">'+(state.summary?'Kritik stok yok.':'Veri bekleniyor.')+'</div>';
+  renderProducts();renderData();if(state.page==='dashboard')requestAnimationFrame(drawCharts);
+}
+async function refresh(){
+  const seq=++state.request,dataset=state.dataset;
+  info('');
+  try{const h=await api('/health');health(h.status==='healthy');}catch(e){if(seq!==state.request)return;health(false);info('FastAPI çalışmıyor: '+e.message,true);state.summary=null;state.products=[];render();return;}
+  try{
+    const [s,p]=await Promise.all([api('/api/analytics/summary'+param(dataset)),api(dataset?'/ui/products'+param(dataset):'/api/products')]);
+    if(seq!==state.request)return;
+    state.summary=s; state.products=p.data.map(r=>({...r,current_stock:Number(r.current_stock),min_stock:Number(r.min_stock)}));
+    render();
+  }catch(e){if(seq!==state.request)return;state.summary=null;state.products=[];info(e.message,true);render();}
+}
+function downloadCsv(text,name){const url=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function quote(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+$('export-csv').onclick=()=>downloadCsv('product_id,product_name,current_stock,min_stock\n'+filtered().map(r=>['product_id','product_name','current_stock','min_stock'].map(k=>quote(r[k])).join(',')).join('\n'),'smartops-stok.csv');
+$('sample-download').onclick=()=>downloadCsv('product_id,product_name,current_stock,min_stock\nP01,Klavye,4,5\nP02,Fare,12,6\n','ornek-stok.csv');
+$('dataset').onchange=()=>{state.dataset=$('dataset').value;refresh();renderChat()};
+$('refresh').onclick=refresh;
+$('upload-button').onclick=async()=>{
+  const button=$('upload-button'),file=$('csv-file').files[0],result=$('upload-result');result.textContent='';
+  if(!file){result.textContent='Önce CSV dosyasını seçin.';return;}if(!file.size||file.size>5*1024*1024){result.textContent='Dosya boş veya 5 MB sınırını aşıyor.';return;}
+  button.disabled=true;button.textContent='Yükleniyor...';
+  try{const form=new FormData();form.append('file',file);const data=await api('/api/upload',{method:'POST',body:form});
+    state.datasets.set(data.dataset_id,data.filename);const option=document.createElement('option');option.value=data.dataset_id;option.textContent=data.filename;$('dataset').append(option);$('dataset').value=data.dataset_id;state.dataset=data.dataset_id;
+    result.textContent=data.product_count+' ürün yüklendi. '+data.critical_stock_count+' kritik ürün.';await refresh();renderChat();
+  }catch(e){result.textContent=e.message;}finally{button.disabled=false;button.textContent='Yükle ve aktif et';}
+};
+function messages(dataset=state.dataset){if(!state.chat.has(dataset))state.chat.set(dataset,[]);return state.chat.get(dataset);}
+function renderChat(){const rows=messages(),box=$('chat-box');box.innerHTML=rows.length?rows.map(m=>'<div class="message '+m.role+'">'+esc(m.text)+(m.tool?'<small>Kullanılan araç: '+esc(m.tool)+'</small>':'')+'</div>').join(''):'<div class="empty-state">Bir stok sorusu ile konuşmaya başlayın.</div>';box.scrollTop=box.scrollHeight;}
+$('clear-chat').onclick=()=>{state.chat.set(state.dataset,[]);renderChat()};
+$('chat-form').onsubmit=async e=>{
+  e.preventDefault();const question=$('chat-input').value.trim();if(!question)return;
+  const dataset=state.dataset,history=messages(dataset),button=$('send-chat');history.push({role:'user',text:question});$('chat-input').value='';button.disabled=true;button.textContent='Analiz ediliyor...';renderChat();
+  const body={message:question,demo:$('demo-mode').checked};if(dataset)body.dataset_id=dataset;
+  try{const result=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});history.push({role:'assistant',text:result.answer||'Yanıt alınamadı.',tool:result.tool});}
+  catch(e){history.push({role:'assistant',text:e.message});}
+  finally{button.disabled=false;button.textContent='Gönder';if(state.dataset===dataset)renderChat();}
+};
+function prepare(canvas){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return null;const dpr=window.devicePixelRatio||1;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);return {ctx,w:rect.width,h:rect.height};}
+function drawCharts(){drawBar();drawLine()}
+function axes(c,rows){
+  const {ctx,w,h}=c;const pad={l:35,r:12,t:9,b:37};const bw=w-pad.l-pad.r,bh=h-pad.t-pad.b;
+  const peak=Math.max(1,...rows.flatMap(r=>[r.current_stock,r.min_stock]));const step=Math.max(1,Math.ceil(peak/4));const max=step*4;
+  ctx.font='11px -apple-system, sans-serif';ctx.textAlign='right';ctx.fillStyle='#858d9d';ctx.strokeStyle='#edf0f3';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=pad.t+bh-bh*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(step*i),pad.l-7,y+3);}
+  return {pad,bw,bh,max,y:v=>pad.t+bh-(v/max)*bh};
+}
+function drawBar(){const c=prepare($('bar-chart'));if(!c)return;const rows=state.products.slice(0,Number($('bar-filter').value));const {ctx}=c;if(!rows.length){ctx.fillStyle='#858d9d';ctx.fillText('Veri bekleniyor',10,25);return;}
+  const a=axes(c,rows),group=a.bw/rows.length,bw=Math.min(17,group*.29);
+  rows.forEach((r,i)=>{const x=a.pad.l+group*(i+.5);[[r.current_stock,'#7ec9f5',-bw-2],[r.min_stock,'#35c790',2]].forEach(([v,col,offset])=>{ctx.fillStyle=col;ctx.fillRect(x+offset,a.y(v),bw,Math.max(0,a.y(0)-a.y(v)));});ctx.fillStyle='#858d9d';ctx.textAlign='center';ctx.font=(rows.length>12?'9':'10')+'px -apple-system,sans-serif';if(group>20||i%2===0)ctx.fillText(String(r.product_id).slice(0,8),x,a.pad.t+a.bh+20);});
+}
+function drawLine(){const c=prepare($('line-chart'));if(!c)return;const rows=state.products.slice(0,10),{ctx}=c;if(!rows.length){ctx.fillStyle='#858d9d';ctx.fillText('Veri bekleniyor',10,25);return;}
+  const a=axes(c,rows),step=rows.length>1?a.bw/(rows.length-1):0;
+  [['current_stock','#8ab4f8'],['min_stock','#f8bd71']].forEach(([key,col])=>{ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.beginPath();rows.forEach((r,i)=>{const x=a.pad.l+step*i,y=a.y(r[key]);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();rows.forEach((r,i)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(a.pad.l+step*i,a.y(r[key]),2.5,0,Math.PI*2);ctx.fill()});});
+  ctx.fillStyle='#858d9d';ctx.font='10px -apple-system,sans-serif';ctx.textAlign='center';rows.forEach((r,i)=>{if(rows.length<=5||i%2===0)ctx.fillText(String(r.product_id).slice(0,7),a.pad.l+step*i,a.pad.t+a.bh+20)});
+}
+$('bar-filter').onchange=drawBar;
+window.addEventListener('resize',()=>{if(state.page==='dashboard')drawCharts()});
+render();renderChat();refresh();
+</script>
+</body>
+</html>
