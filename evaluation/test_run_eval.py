@@ -2,8 +2,10 @@
 
 Repo kök klasöründen:  python3 -m unittest -v
 """
+import csv
 import io
 import json
+import re
 import unittest
 from contextlib import redirect_stdout
 from importlib.util import find_spec
@@ -11,22 +13,37 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from agent import TOOL
+from agent import TOOL, TOOLS
 from evaluation import run_eval
-from prompts.build_prompt import PROMPTS, ROOT, STRATEGIES, build_prompt
+from prompts.build_prompt import CURRENT, PROMPTS, ROOT, STRATEGIES, build_prompt
 
 HAS_LANGGRAPH = find_spec("langgraph") is not None
 HOLDOUT = Path(run_eval.__file__).parent / "holdout_dataset.json"
-ALL_CRITICAL = ["P03", "P04", "P01"]  # stock.csv'deki kritik ürünler
+SMALL_STOCK = ("product_id,product_name,current_stock,min_stock\n"
+               "3291636,Su Terazisi Pro,0,1\n3288848,Tornavida Seti Yeşil,86,19\n")
+
+
+def project_products():
+    with open(run_eval.DATA / "products.csv", encoding="utf-8") as file:
+        return {row["sku"]: row["product_name"] for row in csv.DictReader(file)}
+
+
+def dataset_text():
+    """Golden ve kontrol setindeki bütün sorular ve senaryoya özel stok verileri."""
+    items = run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)
+    return items, " ".join(s["question"] + " " + s.get("stock_csv", "") for s in items)
 GOOD = {"tool": TOOL, "answer": "USB kablo (P03) — 0 adet, eşik 8",
         "data": [dict(product_id="P03", product_name="USB kablo", current_stock=0, min_stock=8)]}
+SALES = {"tool": "analyze_sales", "answer": "23843 • PAPER CRAFT — 80995 adet",
+         "data": [dict(stock_code="23843", description="PAPER CRAFT", quantity=80995, period="2010-12-01 – 2011-12-09")]}
 
 
 class FakeModel:
     """Gelen promptu kaydeden sahte model.
 
-    'geçersiz' geçen soruda parametreli (geçersiz) çağrı yapar, 'kritik' geçen soruda aracı
-    doğru çağırır, diğerlerinde aracı çağırmaz ama metne uydurma bir sayı yazar.
+    'geçersiz' geçen soruda parametreli (geçersiz) çağrı yapar, 'kritik' geçen soruda kritik
+    stok aracını, 'satış' geçen soruda satış aracını doğru çağırır; diğerlerinde araç çağırmaz
+    ama metne uydurma bir sayı yazar.
     """
 
     def __init__(self):
@@ -43,6 +60,8 @@ class FakeModel:
             return SimpleNamespace(tool_calls=[dict(name=TOOL, args={"path": "x"})], content="")
         if "kritik" in question:
             return SimpleNamespace(tool_calls=[dict(name=TOOL, args={})], content="")
+        if "satış" in question:
+            return SimpleNamespace(tool_calls=[dict(name="analyze_sales", args={})], content="")
         return SimpleNamespace(tool_calls=[], content="Depoda 42 ürün var.")
 
 
@@ -53,26 +72,42 @@ def scenario(**changes):
 
 class TestPrompts(unittest.TestCase):
     def test_strategies(self):
-        zero, few = build_prompt("zero_shot"), build_prompt("few_shot")
+        zero, few = build_prompt("v4_zero_shot"), build_prompt("v4_few_shot")
         self.assertTrue(few.startswith(zero))
         self.assertIn("# Örnek kararlar", few)
         self.assertNotIn("# Örnek kararlar", zero)
-        self.assertIn("# Karar adımları", build_prompt("v2"))
+        self.assertIn("# Karar adımları", zero)
         # baseline, agent.py'nin modele gönderdiği metnin birebir aynısı olmalı.
         self.assertEqual(build_prompt("baseline"), (ROOT / "prompt.txt").read_text(encoding="utf-8"))
+        self.assertEqual(CURRENT[0], "baseline")
         for strategy in STRATEGIES:
             self.assertIn(TOOL, build_prompt(strategy))
+        for strategy in CURRENT:  # bugünkü stratejiler agent'taki bütün araçları tanıtmalı
+            for tool in TOOLS:
+                with self.subTest(strategy=strategy, tool=tool):
+                    self.assertIn(tool, build_prompt(strategy))
         with self.assertRaises(ValueError):
             build_prompt("olmayan")
 
-    def test_examples_do_not_leak_test_questions(self):
-        # Test soruları örneklere sızarsa skor yapay olarak yükselir.
+    def test_prompts_do_not_leak_test_questions(self):
+        # Test soruları promptlara sızarsa skor yapay olarak yükselir.
         questions = [s["question"] for s in run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)]
-        for name in ["examples.md", "examples_v2.md"]:
-            examples = (PROMPTS / name).read_text(encoding="utf-8").casefold()
+        for path in sorted(PROMPTS.glob("*.md")):
+            text = path.read_text(encoding="utf-8").casefold()
             for question in questions:
-                with self.subTest(file=name, question=question):
-                    self.assertNotIn(question.casefold(), examples)
+                with self.subTest(file=path.name, question=question):
+                    self.assertNotIn(question.casefold(), text)
+
+    def test_prompt_examples_use_other_products(self):
+        # Bugünkü promptlardaki ürün kodları ve adları test setlerinde geçmemeli.
+        _, tests = dataset_text()
+        names = project_products().values()
+        for strategy in CURRENT:
+            prompt = build_prompt(strategy)
+            used = re.findall(r"\b\d{7}\b", prompt) + [name for name in names if name in prompt]
+            for item in used:
+                with self.subTest(strategy=strategy, item=item):
+                    self.assertNotIn(item, tests)
 
 
 class TestDataset(unittest.TestCase):
@@ -82,19 +117,43 @@ class TestDataset(unittest.TestCase):
         categories = {s["category"] for s in scenarios}
         for needed in ["normal", "stok sıfır", "aşırı stok", "belirsiz", "eksik veri", "kapsam dışı"]:
             self.assertIn(needed, categories)
+        # agent'taki her araç en az bir senaryoda beklenmeli.
+        self.assertEqual({s["expected_tool"] for s in scenarios} - {None}, set(TOOLS))
+
+    def test_scenario_products_exist(self):
+        # Sorulardaki ürün kodları proje veri setinde olmalı; "bilinmeyen ürün" senaryosu hariç.
+        products = project_products()
+        items, _ = dataset_text()
+        for item in items:
+            codes = re.findall(r"\b\d{7}\b", item["question"] + " " + item.get("stock_csv", ""))
+            for code in codes + item.get("expected_products", []):
+                with self.subTest(id=item["id"], code=code):
+                    if item["category"] == "bilinmeyen ürün":
+                        self.assertNotIn(code, products)
+                    else:
+                        self.assertIn(code, products)
+
+    def test_default_stock_is_project_data(self):
+        # stock_csv yoksa agent'ın proje stok dosyası kullanılır (içeriği scripts/ testlerinde doğrulanır).
+        with TemporaryDirectory() as folder:
+            self.assertEqual(run_eval.stock_path({"id": "X"}, folder), run_eval.DATA / "agent_stock.csv")
+            own = run_eval.stock_path({"id": "Y", "stock_csv": SMALL_STOCK}, folder)
+            self.assertEqual(own.read_text(encoding="utf-8"), SMALL_STOCK)
 
     def test_holdout_is_separate(self):
         golden = {s["question"].casefold() for s in run_eval.load_dataset()}
         holdout = run_eval.load_dataset(HOLDOUT)
         self.assertGreaterEqual(len(holdout), 10)
         self.assertFalse(golden & {s["question"].casefold() for s in holdout})
+        self.assertGreaterEqual(len({s["expected_tool"] for s in holdout} - {None}), 4)
 
     def test_invalid_dataset(self):
         duplicate = dict(id="A", category="c", question="q", expected_tool=None)
         with TemporaryDirectory() as folder:
             path = Path(folder) / "dataset.json"
             for data in [[{"id": "X"}], [duplicate, duplicate],
-                         [{**duplicate, "expect_error": True, "expected_products": ["P01"]}]]:
+                         [{**duplicate, "expect_error": True, "expected_products": ["P01"]}],
+                         [{**duplicate, "expected_tool": "olmayan_arac"}]]:
                 path.write_text(json.dumps(data), encoding="utf-8")
                 with self.subTest(data=data), self.assertRaises(ValueError):
                     run_eval.load_dataset(path)
@@ -109,6 +168,68 @@ class TestScoring(unittest.TestCase):
                     {**GOOD, "data": [{**row, "current_stock": "0"}]}]:
             with self.subTest(result=bad):
                 self.assertTrue(run_eval.format_problems(bad))
+
+    def test_format_per_tool(self):
+        self.assertEqual(run_eval.format_problems(SALES), [])
+        traced = {**SALES, "agents": ["Data"]}  # araç çalıştıysa rol listesi de gelir
+        self.assertEqual(run_eval.format_problems(traced), [])
+        self.assertTrue(run_eval.format_problems({**SALES, "agents": "Data"}))
+        self.assertTrue(run_eval.format_problems({**SALES, "extra": 1}))
+        for tool in run_eval.ROW_KEYS:  # agent'taki her aracın satır kontrolü tanımlı olmalı
+            self.assertIn(tool, TOOLS)
+        self.assertEqual(set(run_eval.ROW_KEYS), set(TOOLS))
+        unknown = {"tool": "forecast_demand", "answer": "12345Z için satış bulunamadı.",
+                   "data": [{"stock_code": "12345Z", "error": "No completed-month sales found"}]}
+        self.assertEqual(run_eval.format_problems(unknown), [])  # veride olmayan kod: hata satırı geçerli
+        self.assertEqual(run_eval.format_problems({"tool": None, "answer": "Yardım", "data": []}), [])
+        for bad in [{**SALES, "data": [{"stock_code": "23843"}]},  # satış satırında alan eksik
+                    {**SALES, "tool": "yeni_arac"},  # değerlendirmenin bilmediği araç
+                    {**SALES, "tool": "evaluate_stock_risk"}]:  # satış satırı risk aracına uymaz
+            with self.subTest(result=bad):
+                self.assertTrue(run_eval.format_problems(bad))
+
+    def test_values_and_messages(self):
+        sales = scenario(expected_tool="analyze_sales", expected_products=["23843"],
+                         expected_values=[{"quantity": 80995}])
+        self.assertTrue(run_eval.evaluate(sales, SALES)["passed"])
+        wrong = run_eval.evaluate({**sales, "expected_values": [{"quantity": 1}]}, SALES)
+        self.assertFalse(wrong["checks"]["data"])
+        self.assertTrue(any("quantity" in reason for reason in wrong["reasons"]))
+        helped = {"tool": None, "answer": "Stok negatif olamaz.", "data": []}
+        message = scenario(expected_tool=None, expected_products=[], answer_contains="NEGATİF")
+        self.assertTrue(run_eval.evaluate(message, helped)["checks"]["message"])  # büyük/küçük harf fark etmez
+        other = run_eval.evaluate({**message, "answer_contains": "ayraçsız"}, helped)
+        self.assertFalse(other["passed"])
+        self.assertTrue(other["checks"]["tool"])  # araç kararı doğru, yalnızca mesaj yanlış
+        self.assertIsNone(run_eval.evaluate(scenario(), GOOD)["checks"]["message"])
+
+    def test_long_report_lists_first_50(self):
+        # Advisor raporu metinde ilk 50 ürünü yazar; gerisi yalnızca data'da olur.
+        rows = [dict(stock_code=f"{3000000 + i}", description="X", forecast_month="2026-12", window_used=3,
+                     forecast_next_month_qty=5, current_stock=0, risk_level="High",
+                     recommended_order_qty=6, days_left=0) for i in range(60)]
+        ids = [row["stock_code"] for row in rows]
+        report = {"tool": "recommend_orders", "data": rows, "agents": ["Data", "Forecast", "Advisor"],
+                  "answer": "\n".join(ids[:50]) + "\nİlk 50 ürün gösteriliyor."}
+        case = scenario(expected_tool="recommend_orders", expected_products=ids)
+        self.assertTrue(run_eval.evaluate(case, report)["passed"])
+        short = {**report, "answer": "\n".join(ids[:49])}  # 50. ürün metinde yok
+        self.assertFalse(run_eval.evaluate(case, short)["checks"]["data"])
+
+    def test_pending_data_check(self):
+        # Araç henüz yeni veriyi okumuyorsa yalnızca araç seçimi, format ve mesaj ölçülür.
+        pending = {**scenario(expected_tool="analyze_sales", check_data=False)}
+        del pending["expected_products"]
+        result = run_eval.evaluate(pending, SALES)
+        self.assertTrue(result["passed"])
+        self.assertIsNone(result["checks"]["data"])
+        self.assertTrue(result["data_pending"])
+        self.assertFalse(run_eval.evaluate(pending, {**SALES, "tool": TOOL})["passed"])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "dataset.json"
+            path.write_text(json.dumps([{**pending, "expected_products": ["1"]}]), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                run_eval.load_dataset(path)
 
     def test_evaluate(self):
         self.assertTrue(run_eval.evaluate(scenario(), GOOD)["passed"])
@@ -152,27 +273,32 @@ class TestRun(unittest.TestCase):
         scenarios = run_eval.load_dataset()
         model = run_eval.make_model("mock", scenarios)
         results = run_eval.run_scenarios(scenarios, run_eval.make_runner(model))
-        # Kusursuz model aracı gereksiz yere hiç çağırmaz: araçsız senaryoların hepsi geçmeli.
+        # Kusursuz model aracı gereksiz yere hiç çağırmaz: araçsız senaryolarda araç kararı doğru olmalı.
         for item, result in zip(scenarios, results):
             if item["expected_tool"] is None:
-                self.assertTrue(result["passed"], result)
+                self.assertTrue(result["checks"]["tool"], result)
 
     @unittest.skipUnless(HAS_LANGGRAPH, "LangGraph kurulu değil")
     def test_compare_prompts(self):
         scenarios = [scenario(id="A", question="Kritik stoklar?"),
                      scenario(id="B", question="Merhaba", expected_tool=None),
-                     scenario(id="C", question="geçersiz kritik çağrı")]
+                     scenario(id="C", question="geçersiz kritik çağrı"),
+                     scenario(id="D", question="85123A satış adedi", expected_tool="analyze_sales"),
+                     # Kural katmanı bu soruyu modele hiç sormaz; tek başına ölçümde atlanır.
+                     scenario(id="E", question="85123A stok riski", expected_tool=None, prompt_layer=False)]
         model = FakeModel()
         table = run_eval.compare_prompts(model, scenarios)
-        self.assertEqual(list(table), list(STRATEGIES))
-        self.assertEqual(model.tools[0]["function"]["name"], TOOL)  # agent.py'deki şema yakalandı
-        self.assertEqual(set(model.prompts), {build_prompt(s) for s in STRATEGIES})
-        summary = run_eval.prompt_summary(table["few_shot"])
+        self.assertEqual(list(table), CURRENT)
+        self.assertEqual([t["function"]["name"] for t in model.tools], list(TOOLS))  # agent.py'deki şemalar
+        self.assertEqual(set(model.prompts), {build_prompt(s) for s in CURRENT})
+        self.assertEqual([r["id"] for r in table["v4_few_shot"]], ["A", "B", "C", "D"])
+        self.assertEqual(table["v4_few_shot"][3]["got"], "analyze_sales")
+        summary = run_eval.prompt_summary(table["v4_few_shot"])
         self.assertEqual((summary["correct"], summary["total"], summary["invalid"], summary["invented"]),
-                         (2, 3, 1, 1))
+                         (3, 4, 1, 1))
         self.assertGreaterEqual(summary["median_seconds"], 0)
         logged = []
-        run_eval.compare_prompts(FakeModel(), scenarios[:1], ["zero_shot"], log=logged.append)
+        run_eval.compare_prompts(FakeModel(), scenarios[:1], ["v4_zero_shot"], log=logged.append)
         self.assertEqual(len(logged), 1)  # canlı ölçümde her cevaptan sonra ilerleme satırı
         with TemporaryDirectory() as folder:
             md, _ = run_eval.write_report("live", [], table, folder, "sahte-model")
@@ -182,25 +308,26 @@ class TestRun(unittest.TestCase):
 
     @unittest.skipUnless(HAS_LANGGRAPH, "LangGraph kurulu değil")
     def test_prompt_swap_through_agent_graph(self):
-        scenarios = [scenario(id="A", question="Kritik stoklar?", expected_products=ALL_CRITICAL),
+        scenarios = [scenario(id="A", question="Kritik stoklar?", expected_products=["3291636"],
+                              stock_csv=SMALL_STOCK),
                      scenario(id="B", question="Merhaba", expected_tool=None, expected_products=[])]
         # Arif'in grafiği prompt.txt gönderse de modele seçilen strateji gitmeli.
         model = FakeModel()
-        system = run_eval.system_with_prompts(model, scenarios, ["zero_shot"], {})
-        self.assertEqual(model.prompts, [build_prompt("zero_shot")])  # "Merhaba" filtreye takıldı
-        self.assertTrue(all(r["passed"] for r in system["zero_shot"]))
+        system = run_eval.system_with_prompts(model, scenarios, ["v4_zero_shot"], {})
+        self.assertEqual(model.prompts, [build_prompt("v4_zero_shot")])  # "Merhaba" filtreye takıldı
+        self.assertTrue(all(r["passed"] for r in system["v4_zero_shot"]))
         # compare_prompts'tan sonra filtreli akış modele yeni soru sormaz; cevaplar cache'ten gelir.
         model, cache = FakeModel(), {}
-        run_eval.compare_prompts(model, scenarios, ["v2"], cache=cache)
+        run_eval.compare_prompts(model, scenarios, ["v4_few_shot"], cache=cache)
         asked = len(model.prompts)
-        run_eval.system_with_prompts(model, scenarios, ["v2"], cache)
+        run_eval.system_with_prompts(model, scenarios, ["v4_few_shot"], cache)
         self.assertEqual(len(model.prompts), asked)
         with TemporaryDirectory() as folder:
-            md, js = run_eval.write_report("live", system["zero_shot"], {"zero_shot": []}, folder,
+            md, js = run_eval.write_report("live", system["v4_zero_shot"], {"v4_zero_shot": []}, folder,
                                            system_table=system, name="live_holdout", dataset=HOLDOUT)
             self.assertEqual(md.name, "live_holdout_rapor.md")
             self.assertIn("holdout_dataset.json", md.read_text(encoding="utf-8"))
-            self.assertEqual(json.loads(js.read_text(encoding="utf-8"))["with_filter"]["zero_shot"]["failed"], [])
+            self.assertEqual(json.loads(js.read_text(encoding="utf-8"))["with_filter"]["v4_zero_shot"]["failed"], [])
 
 
 if __name__ == "__main__":

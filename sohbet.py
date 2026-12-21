@@ -6,7 +6,7 @@ from agent import build_graph, chat
 
 def run(ask):
     print("Örnekler • Kritik stoklar? | En çok satılan 5 ürün hangisi?")
-    print("85123A talep tahmini | 85123A stok 1000 risk nedir? | 85123A:1000, 85099B:15000")
+    print("3393525 talep tahmini | 3393525 stok 1000 risk nedir? | 3393525:1000, 3333332:20000")
     print("Çıkmak için Enter'a bas.")
     while True:
         try:

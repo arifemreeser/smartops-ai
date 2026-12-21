@@ -3,7 +3,8 @@
 import csv
 from pathlib import Path
 
-SAMPLE = Path(__file__).resolve().parents[1] / "demo_stock.csv"
+# Proje veri seti (Kaggle Product Backorder) — scripts/build_relational_dataset.py üretir.
+SAMPLE = Path(__file__).resolve().parents[1] / "data" / "agent_stock.csv"
 
 
 def inventory(path):

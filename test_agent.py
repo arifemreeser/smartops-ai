@@ -12,7 +12,9 @@ class TestAgent(unittest.TestCase):
     def test_demo(self):
         result = chat("Hangi ürünlerin stoğu kritik?", demo=True)
         self.assertEqual(result["tool"], TOOL)
-        self.assertEqual([r["product_id"] for r in result["data"]], ["23166","85123A"])
+        ids = [r["product_id"] for r in result["data"]]
+        self.assertEqual(len(ids), 56)
+        self.assertEqual(ids[:3], ["3291636", "3318441", "3408418"])
 
     def test_unsupported(self):
         for q in ["Sipariş ver", "Önümüzdeki ay stok riski nedir?", "Merhaba"]:
@@ -69,24 +71,25 @@ class TestRetail(unittest.TestCase):
     def test_retail_analytics_integration(self):
         from agent import evaluate_retail_stock_risk, get_retail_batch_report
 
-        single = evaluate_retail_stock_risk("85123A", current_stock=1000, lead_time_months=1.0)
+        single = evaluate_retail_stock_risk("3393525", current_stock=1000, lead_time_months=1.0)
         self.assertIn("risk_level", single)
-        self.assertEqual(single["recommended_order_qty"], 2628)
+        self.assertEqual(single["recommended_order_qty"], 1490)
 
         batch = get_retail_batch_report([
-            {"stock_code": "85123A", "current_stock": 1000, "lead_time_months": 1.0},
-            {"stock_code": "85099B", "current_stock": 15000, "lead_time_months": 1.0},
+            {"stock_code": "3393525", "current_stock": 1000, "lead_time_months": 1.0},
+            {"stock_code": "3333332", "current_stock": 20000, "lead_time_months": 1.0},
         ])
         self.assertEqual(batch[0]["risk_level"], "High")
+        self.assertEqual(batch[1]["risk_level"], "Low")
 
     def test_all_routes(self):
         import json
         for question, tool in [
             ("En çok satılan 5 ürün hangisi?", "analyze_sales"),
-            ("85123A kaç adet satıldı?", "analyze_sales"),
-            ("85123A talep tahmini", "forecast_demand"),
-            ("85123A stok 1000 risk nedir?", "evaluate_stock_risk"),
-            ("85123A:1000, 85099B:15000", "get_batch_stock_report"),
+            ("3393525 kaç adet satıldı?", "analyze_sales"),
+            ("3393525 talep tahmini", "forecast_demand"),
+            ("3393525 stok 1000 risk nedir?", "evaluate_stock_risk"),
+            ("3393525:1000, 3333332:20000", "get_batch_stock_report"),
         ]:
             with self.subTest(q=question):
                 result = chat(question, demo=True)
@@ -95,41 +98,45 @@ class TestRetail(unittest.TestCase):
                 json.dumps(result, allow_nan=False)
         top = chat("En çok satılan 5 ürün hangisi?", demo=True)["data"]
         self.assertEqual(len(top), 5)
-        self.assertEqual((top[0]["stock_code"], top[0]["quantity"]), ("23843", 80995))
-        self.assertEqual(chat("85123A talep tahmini", demo=True)["data"][0]["forecast_month"], "2011-12")
+        self.assertEqual((top[0]["stock_code"], top[0]["quantity"]), ("3393525", 18928))
+        self.assertEqual(chat("3393525 talep tahmini", demo=True)["data"][0]["forecast_month"], "2026-12")
 
     def test_missing_invalid_and_unknown(self):
-        for q in ["85123A risk?", "85123A stok -10 risk?", "85123A sipariş ver",
-                  "En çok satılan 99 ürün", "85123A:10, 85123A:15", "85123A stok 1.000 risk"]:
+        for q in ["3393525 risk?", "3393525 stok -10 risk?", "3393525 sipariş ver",
+                  "En çok satılan 99 ürün", "3393525:10, 3393525:15", "3393525 stok 1.000 risk"]:
             self.assertIsNone(chat(q, demo=True)["tool"], q)
         self.assertIn("error", chat("999999X talep tahmini", demo=True)["data"][0])
 
     def test_months_and_cache(self):
         from agent import load_retail_monthly_sales, forecast_demand
         with TemporaryDirectory() as folder:
-            p = Path(folder) / "sample.csv"
-            p.write_text("StockCode,Description,Quantity,InvoiceDate,UnitPrice\n"
-                         "00123,A,4,1/1/11 8:00,1\n00123,B,2,1/2/11 8:00,1\n"
-                         "00123,B,-1,1/2/11 8:00,1\n00123,B,100,1/2/11 8:00,0\n"
-                         "00123,B,3,3/31/11 8:00,1\n00123,B,90,4/21/11 8:00,1\n")
+            p, names = Path(folder) / "sales.csv", Path(folder) / "products.csv"
+            names.write_text("sku,product_name,category\n00123,A,X\n")
+            # Geçersiz satırlar (eksi adet, sıfır fiyat) sayılmaz; Mart'ta geçerli satış yok → 0.
+            p.write_text("sku,date,quantity_sold,unit_price\n"
+                         "00123,2026-01-01,4,1\n00123,2026-02-01,2,1\n"
+                         "00123,2026-02-01,-1,1\n00123,2026-03-01,100,0\n"
+                         "00123,2026-04-01,3,1\n")
             def forecast():
-                return forecast_demand(load_retail_monthly_sales(p), "00123")
-            self.assertEqual(forecast()["forecast_next_month_qty"], 3)
-            p.write_text(p.read_text().replace(",4,1/1", ",10,1/1"))
-            self.assertEqual(forecast()["forecast_next_month_qty"], 5)
+                return forecast_demand(load_retail_monthly_sales(p, names), "00123")
+            result = forecast()
+            self.assertEqual((result["forecast_month"], result["description"]), ("2026-05", "A"))
+            self.assertEqual(result["forecast_next_month_qty"], 2)  # (2 + 0 + 3) / 3 yukarı
+            p.write_text(p.read_text().replace(",3,1\n", ",10,1\n"))
+            self.assertEqual(forecast()["forecast_next_month_qty"], 4)  # dosya değişince önbellek yenilenir
 
     def test_graph_routes_and_fallback(self):
         model = Mock()
         graph = build_graph(model=model)
         router = model.bind_tools.return_value
         for q in ["Kritik stoklar?", "En çok satılan 5 ürün hangisi?",
-                  "85123A talep tahmini", "85123A stok 1000 risk nedir?",
-                  "85123A:1000,85099B:15000"]:
+                  "3393525 talep tahmini", "3393525 stok 1000 risk nedir?",
+                  "3393525:1000,3333332:20000"]:
             expected = chat(q, demo=True)
             self.assertIsNotNone(expected["tool"])
             router.invoke.return_value.tool_calls = [dict(name=expected["tool"], args={})]
             self.assertEqual(graph.invoke({"question": q})["result"], expected)
         router.invoke.side_effect = ConnectionError()
-        result = graph.invoke({"question": "85123A talep tahmini"})["result"]
+        result = graph.invoke({"question": "3393525 talep tahmini"})["result"]
         self.assertIn("Kurallı mod", result["answer"])
-        self.assertEqual(result["data"][0]["forecast_next_month_qty"], 3023)
+        self.assertEqual(result["data"][0]["forecast_next_month_qty"], 2075)

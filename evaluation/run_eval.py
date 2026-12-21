@@ -1,16 +1,17 @@
 """SmartOps AI değerlendirme scripti (Sıla • Prompt Engineering & Evaluation).
 
-Golden dataset'teki her senaryoyu Arif'in agent'ında çalıştırır ve dört şeyi kontrol eder:
-  1. Doğru araç seçildi mi?
-  2. Yanıt {tool, answer, data} formatına uyuyor mu?
-  3. Ürün listesi beklenenle aynı mı, cevap metni bu ürünleri anıyor mu?
-  4. Bozuk veride sistem çökmeden anlaşılır hata (ValueError) veriyor mu?
-Live modda ayrıca üç prompt stratejisi, kelime filtresi olmadan doğrudan modelde karşılaştırılır.
+Golden dataset'teki her senaryoyu Arif'in agent'ında çalıştırır ve beş şeyi kontrol eder:
+  1. Agent'taki araçlardan doğru olanı mı seçildi (ya da hiç araç çağrılmaması mı gerekiyordu)?
+  2. Yanıt {tool, answer, data} (+ isteğe bağlı agents) formatına, data satırları o aracın alanlarına uyuyor mu?
+  3. Ürünler ve önemli sayılar (adet, tahmin, risk, gün) beklenenle aynı mı, cevap metni ürünleri anıyor mu?
+  4. Hatalı girişte kullanıcıya doğru yönlendirme mesajı gösteriliyor mu?
+  5. Bozuk stok dosyasında sistem çökmeden anlaşılır hata (ValueError) veriyor mu?
+Live modda ayrıca prompt stratejileri hem tek başına hem Arif'in kural katmanıyla birlikte karşılaştırılır.
 
 Repo kök klasöründen çalıştır:
-    python3 -m evaluation.run_eval --mode demo           # model yok, yalnızca Arif'in kelime filtresi
-    python3 -m evaluation.run_eval --mode mock           # sahte "kusursuz" model + gerçek LangGraph akışı
-    .venv/bin/python -m evaluation.run_eval --mode live  # gerçek Ollama modeli
+    .venv/bin/python -m evaluation.run_eval --mode demo   # model yok, yalnızca Arif'in kural katmanı
+    .venv/bin/python -m evaluation.run_eval --mode mock   # sahte "kusursuz" model + gerçek LangGraph akışı
+    .venv/bin/python -m evaluation.run_eval --mode live   # gerçek Ollama modeli
 """
 import argparse
 import json
@@ -31,23 +32,44 @@ ROOT = HERE.parent
 if str(ROOT) not in sys.path:  # "python3 evaluation/run_eval.py" biçiminde de çalışsın
     sys.path.insert(0, str(ROOT))
 
-from agent import STOCK, TOOL, build_graph, chat, valid_call  # noqa: E402  Arif'in kodu, değiştirilmez
-from prompts.build_prompt import STRATEGIES, build_prompt  # noqa: E402
+from agent import STOCK, TOOL, TOOLS, build_graph, chat, valid_call  # noqa: E402  Arif'in agent'ı
+from prompts.build_prompt import CURRENT, STRATEGIES, build_prompt  # noqa: E402
 
 DATASET = HERE / "golden_dataset.json"
 REPORTS = HERE / "reports"
+# Proje veri seti: Kaggle Product Backorder'dan 4 ilişkisel CSV (scripts/build_relational_dataset.py).
+# Senaryoda stock_csv yoksa agent'ın stok dosyası (data/agent_stock.csv) kullanılır.
+DATA = ROOT / "data"
 OLLAMA = "http://127.0.0.1:11434"
 ANSWER_KEYS = {"tool", "answer", "data"}
-ROW_KEYS = {"product_id", "product_name", "current_stock", "min_stock"}
+OPTIONAL_KEYS = {"agents"}  # araç çalıştıysa hangi rollerin (Data, Forecast, Advisor) çalıştığı
+STOCK_ROW = {"product_id", "product_name", "current_stock", "min_stock"}
+FORECAST_ROW = {"stock_code", "description", "forecast_month", "window_used", "forecast_next_month_qty"}
+ADVICE_ROW = FORECAST_ROW | {"current_stock", "risk_level", "recommended_order_qty", "days_left"}
+ROW_KEYS = {  # araç → her data satırında bulunması gereken alanlar
+    "check_stock_risk": STOCK_ROW,
+    "analyze_sales": {"stock_code", "description", "quantity", "period"},
+    "forecast_demand": FORECAST_ROW,
+    "evaluate_stock_risk": ADVICE_ROW,
+    "get_batch_stock_report": ADVICE_ROW,
+    "stockout_30d": ADVICE_ROW,
+    "recommend_orders": ADVICE_ROW,
+    "inventory_forecast": ADVICE_ROW,
+}
+ERROR_ROW = {"stock_code", "error"}  # veride bulunmayan ürün kodu için dönen satır
+# Advisor raporu cevap metninde en fazla 50 ürün yazar ("İlk 50 ürün gösteriliyor."); tamamı data'dadır.
+SHOWN = 50
+REPORT_TOOLS = {tool for tool, keys in ROW_KEYS.items() if keys == ADVICE_ROW}
 MODES = {
-    "demo": "Model yok; yalnızca Arif'in kelime filtresi (kurallı demo).",
-    "mock": "Sahte 'kusursuz' model + gerçek LangGraph akışı. Kalan hatalar modelden değil koddan gelir.",
-    "live": "Gerçek Ollama modeli + prompt.txt; Arif'in agent'ı olduğu gibi.",
+    "demo": "Model yok; yalnızca Arif'in kural katmanı (kurallı demo).",
+    "mock": "Sahte 'kusursuz' model + gerçek LangGraph akışı. Kalan hatalar modelden değil kurallardan gelir.",
+    "live": "Gerçek Ollama modeli; Arif'in agent'ı olduğu gibi (prompt.txt).",
 }
 CHECKS = {
     "tool": "Doğru araç seçimi",
     "format": "Format uyumu",
     "data": "Veri doğruluğu ve tutarlılık",
+    "message": "Doğru yönlendirme mesajı",
     "error": "Hata yönetimi",
 }
 
@@ -67,11 +89,18 @@ def load_dataset(path=DATASET):
         seen.add(scenario["id"])
         if scenario.get("expect_error") and scenario.get("expected_products"):
             raise ValueError(f"{scenario['id']}: hata beklenen senaryoda ürün listesi olmaz")
+        if scenario["expected_tool"] is not None and scenario["expected_tool"] not in TOOLS:
+            raise ValueError(f"{scenario['id']}: agent'ta olmayan araç {scenario['expected_tool']}")
+        if scenario.get("check_data") is False and (scenario.get("expected_products") or scenario.get("expected_values")):
+            raise ValueError(f"{scenario['id']}: veri kontrolü kapalı senaryoda beklenen ürün veya değer olmaz")
     return scenarios
 
 
 def stock_path(scenario, folder):
-    """Senaryonun kendi stok verisi varsa geçici CSV'ye yazar, yoksa stock.csv'yi kullanır."""
+    """Senaryonun kendi stok verisini geçici CSV'ye yazar; yoksa agent'ın proje stok dosyasını verir.
+
+    Proje stok dosyası data/agent_stock.csv'dir (inventory + products; eksi stok 0 yazılır).
+    """
     if "stock_csv" not in scenario:
         return STOCK
     path = Path(folder) / f"{scenario['id']}.csv"
@@ -110,7 +139,7 @@ def ollama_model():
     if name not in models and f"{name}:latest" not in models:
         raise SystemExit(f"{name} modeli yok. Önce 'ollama pull {name}' çalıştır.")
     from langchain_ollama import ChatOllama
-    return ChatOllama(model=name, base_url=OLLAMA, temperature=0)
+    return ChatOllama(model=name, base_url=OLLAMA, temperature=0, client_kwargs={"trust_env": False})
 
 
 def make_model(mode, scenarios):
@@ -136,21 +165,55 @@ def describe(error):
 
 
 def format_problems(result):
-    """Yanıtın Ebrar'ın API'siyle anlaşılan {tool, answer, data} formatına uyup uymadığına bakar."""
-    if not isinstance(result, dict) or set(result) != ANSWER_KEYS:
-        return ["Yanıt yalnızca tool, answer ve data alanlarından oluşmalı."]
+    """Yanıtın Ebrar'ın API'sinin döndürdüğü {tool, answer, data} formatına uyup uymadığına bakar.
+
+    Araç çalıştıysa agents alanı da gelir (ör. ["Data", "Forecast"]). data satırlarının alanları
+    araca göre değişir (ROW_KEYS). Kritik stok satırları stok CSV başlıklarıyla birebir aynı
+    olmalı; diğer araçlarda gerekli alanların bulunması yeterlidir.
+    """
+    if not isinstance(result, dict) or not ANSWER_KEYS <= set(result) <= ANSWER_KEYS | OPTIONAL_KEYS:
+        return ["Yanıt tool, answer, data (ve isteğe bağlı agents) alanlarından oluşmalı."]
     problems = []
-    if result["tool"] is not None and not isinstance(result["tool"], str):
-        problems.append("tool bir araç adı ya da null olmalı.")
+    if "agents" in result and (not isinstance(result["agents"], list)
+                               or not all(isinstance(a, str) for a in result["agents"])):
+        problems.append("agents rol adlarından oluşan bir liste olmalı.")
+    tool, data = result["tool"], result["data"]
+    if tool is not None and tool not in ROW_KEYS:
+        problems.append(f"Bilinmeyen araç: {tool}. Değerlendirmenin ROW_KEYS listesi güncellenmeli.")
     if not isinstance(result["answer"], str) or not result["answer"].strip():
         problems.append("answer boş olmayan bir metin olmalı.")
-    data = result["data"]
-    if not isinstance(data, list):
-        problems.append("data bir liste olmalı.")
-    elif any(not isinstance(row, dict) or set(row) != ROW_KEYS for row in data):
-        problems.append("data satırları stock.csv başlıklarıyla aynı dört anahtara sahip olmalı.")
-    elif any(not isinstance(row["current_stock"], int) or not isinstance(row["min_stock"], int) for row in data):
-        problems.append("current_stock ve min_stock tam sayı olmalı.")
+    if not isinstance(data, list) or any(not isinstance(row, dict) for row in data):
+        problems.append("data sözlüklerden oluşan bir liste olmalı.")
+    elif tool == TOOL:
+        if any(set(row) != STOCK_ROW for row in data):
+            problems.append("check_stock_risk satırları stok CSV başlıklarıyla aynı dört anahtara sahip olmalı.")
+        elif any(not isinstance(row["current_stock"], int) or not isinstance(row["min_stock"], int) for row in data):
+            problems.append("current_stock ve min_stock tam sayı olmalı.")
+    elif tool in ROW_KEYS:
+        broken = [row for row in data if not (ROW_KEYS[tool] <= set(row) or ERROR_ROW <= set(row))]
+        if broken:
+            problems.append(f"{tool} satırında eksik alan: {', '.join(sorted(ROW_KEYS[tool] - set(broken[0])))}.")
+    return problems
+
+
+def fold(text):
+    """Büyük/küçük harf farkını kaldırır. "İ".casefold() fazladan nokta işareti üretir; o da silinir."""
+    return str(text).casefold().replace("\u0307", "")
+
+
+def row_id(row):
+    """Kritik stok satırında product_id, satış verisi satırlarında stock_code."""
+    return str(row.get("product_id", row.get("stock_code")))
+
+
+def value_problems(rows, expected_values):
+    """expected_values: sırayla her satırda kontrol edilecek alanlar, ör. [{"quantity": 80995}]."""
+    problems = []
+    for index, expected in enumerate(expected_values):
+        row = rows[index] if index < len(rows) else {}
+        for key, value in expected.items():
+            if row.get(key) != value:
+                problems.append(f"{index + 1}. satırda {key}: beklenen {value}, gelen {row.get(key)}.")
     return problems
 
 
@@ -175,19 +238,33 @@ def evaluate(scenario, result=None, error=None):
         if not checks["tool"]:
             reasons.append(f"Beklenen araç: {scenario['expected_tool'] or 'yok'}; seçilen: {got_tool or 'yok'}.")
         checks["data"] = False
-        if not problems:
-            ids = [row["product_id"] for row in result["data"]]
+        if scenario.get("check_data") is False:
+            # Araç henüz yeni veri setini okumuyor (ör. satış ve tahmin eski retail dosyasından);
+            # yalnızca araç seçimi, format ve mesaj ölçülür.
+            checks["data"] = None
+        elif not problems:
+            ids = [row_id(row) for row in result["data"]]
             expected = scenario.get("expected_products", [])
-            unmentioned = [pid for pid in ids if pid not in result["answer"]]
-            checks["data"] = ids == expected and not unmentioned
+            listed = ids[:SHOWN] if got_tool in REPORT_TOOLS else ids
+            unmentioned = [pid for pid in listed if pid not in result["answer"]]
+            wrong_values = value_problems(result["data"], scenario.get("expected_values", []))
+            checks["data"] = ids == expected and not unmentioned and not wrong_values
             if checks["tool"] and ids != expected:
                 reasons.append(f"Beklenen ürünler: {', '.join(expected) or 'yok'}; gelen: {', '.join(ids) or 'yok'}.")
+            if checks["tool"]:
+                reasons += wrong_values
             if unmentioned:
                 reasons.append(f"Cevap metni şu ürünleri anmıyor: {', '.join(unmentioned)}.")
+        if scenario.get("answer_contains"):
+            answer = result.get("answer") if isinstance(result, dict) else ""
+            checks["message"] = fold(scenario["answer_contains"]) in fold(answer)
+            if not checks["message"]:
+                reasons.append(f"Cevapta “{scenario['answer_contains']}” bekleniyordu; gelen: “{answer}”.")
     applied = [value for value in checks.values() if value is not None]
     return dict(id=scenario["id"], category=scenario["category"], question=scenario["question"],
                 expected_tool=scenario["expected_tool"], expect_error=bool(scenario.get("expect_error")),
                 got_tool=got_tool, passed=all(applied), checks=checks, reasons=reasons,
+                data_pending=scenario.get("check_data") is False,
                 answer=result.get("answer") if isinstance(result, dict) else None, error=describe(error))
 
 
@@ -273,37 +350,47 @@ class PromptSwap:
         return self.cache[key][0]
 
 
-def compare_prompts(model, scenarios, strategies=tuple(STRATEGIES), log=None, cache=None):
-    """Her prompt stratejisini kelime filtresi olmadan doğrudan modelde dener.
+def model_choice(calls):
+    """Modelin seçtiği araç: tek, agent'ta tanımlı ve argümansız çağrı; değilse None."""
+    name = calls[0].get("name") if len(calls) == 1 and isinstance(calls[0], dict) else None
+    return name if name and valid_call(calls, name) else None
 
-    Böylece yalnızca promptun etkisi ölçülür. Bozuk veri senaryolarında da doğru karar
-    'aracı çağır'dır; hata, araç çalıştıktan sonra gelir. Her cevabın süresi de kaydedilir.
+
+def compare_prompts(model, scenarios, strategies=tuple(CURRENT), log=None, cache=None):
+    """Her prompt stratejisini Arif'in kural katmanı olmadan doğrudan modelde dener.
+
+    Böylece yalnızca promptun etkisi ölçülür: model araçlardan doğru olanı mı seçiyor, yoksa
+    araç gerekmeyen soruda çağrı yapmıyor mu? Bozuk veri senaryolarında da doğru karar aracı
+    çağırmaktır; hata, araç çalıştıktan sonra gelir. prompt_layer: false olan senaryoları kural
+    katmanı modele hiç sormaz (ör. eksik stok miktarı); bunlar burada atlanır.
     """
     cache = {} if cache is None else cache
     tools = agent_tool_schemas()
+    asked = [s for s in scenarios if s.get("prompt_layer", True)]
     table = {}
     for strategy in strategies:
         prompt = build_prompt(strategy)
         router = PromptSwap(model, prompt, cache).bind_tools(tools)
         rows = []
-        for scenario in scenarios:
+        for scenario in asked:
             message = router.invoke([("system", prompt), ("human", scenario["question"])])
             seconds = cache[(prompt, scenario["question"])][1]
             calls = list(getattr(message, "tool_calls", None) or [])
-            got = TOOL if valid_call(calls) else None
+            got = model_choice(calls)
             rows.append(dict(id=scenario["id"], category=scenario["category"],
                              expected=scenario["expected_tool"], got=got, ok=got == scenario["expected_tool"],
                              invalid_call=bool(calls) and got is None, seconds=seconds,
                              invented_numbers=invented_numbers(scenario["question"],
                                                                getattr(message, "content", ""))))
             if log:
-                log(f"  {strategy:<10} {scenario['id']} {'✓' if rows[-1]['ok'] else '✗'} {seconds} sn")
+                log(f"  {strategy:<13} {scenario['id']} {'✓' if rows[-1]['ok'] else '✗'} "
+                    f"{got or 'yok'} {seconds} sn")
         table[strategy] = rows
     return table
 
 
 def system_with_prompts(model, scenarios, strategies, cache):
-    """Her stratejiyi Arif'in kelime filtresi ve LangGraph akışıyla birlikte (uçtan uca) çalıştırır.
+    """Her stratejiyi Arif'in kural katmanı ve LangGraph akışıyla birlikte (uçtan uca) çalıştırır.
 
     compare_prompts'tan sonra çağrılırsa modele yeni soru gitmez; cevaplar cache'ten gelir.
     """
@@ -325,8 +412,10 @@ def prompt_lines(prompt_table, system_table=None):
     strategies = list(prompt_table)
     system_table = system_table or {}
     lines = ["", "## Prompt stratejileri", "",
-             "- **Tek başına:** soru kelime filtresi olmadan doğrudan modele sorulur; yalnızca promptun etkisi.",
-             "- **Filtreyle birlikte:** strateji Arif'in agent'ında (kelime filtresi + LangGraph + araç) "
+             "- **Tek başına:** soru Arif'in kural katmanı (filtre) olmadan doğrudan modele sorulur; "
+             "yalnızca promptun etkisi. Kural katmanının modele hiç sormadığı senaryolar "
+             "(prompt_layer: false) burada yoktur.",
+             "- **Filtreyle birlikte:** strateji Arif'in agent'ında (kural katmanı + LangGraph + araç) "
              "uçtan uca çalışır; genel başarı.", "",
              "| Strateji | Tek başına: doğru araç | Filtreyle birlikte | Geçersiz araç çağrısı | "
              "Sayı uydurma şüphesi | Ortanca süre | Prompt uzunluğu |", "|---|---|---|---|---|---|---|"]
@@ -380,6 +469,11 @@ def write_report(mode, results, prompt_table=None, out=REPORTS, model_name=None,
     lines += ["", "## Başarısız senaryolar ve nedenleri", ""]
     lines += [f"- **{r['id']}** ({r['category']}) “{r['question']}” — {' '.join(r['reasons'])}"
               for r in failed] or ["Yok."]
+    pending = [r["id"] for r in results if r.get("data_pending")]
+    if pending:
+        lines += ["", "## Veri kontrolü bekleyen senaryolar", "",
+                  "Bu araçlar henüz yeni veri setini okumuyor (satış ve tahmin eski retail dosyasından geliyor). "
+                  "Şimdilik yalnızca araç seçimi, format ve mesaj ölçülüyor: " + ", ".join(pending) + "."]
     if prompt_table:
         lines += prompt_lines(prompt_table, system_table)
     md = out / f"{name}_rapor.md"
@@ -409,7 +503,7 @@ def print_results(mode, results, prompt_table=None, system_table=None):
             s = prompt_summary(rows)
             system = (system_table or {}).get(strategy)
             combined = pct(*summarize(system)["Genel başarı"]) if system else "—"
-            print(f"  {strategy:<10} tek başına {pct(s['correct'], s['total'])} · filtreyle birlikte {combined} · "
+            print(f"  {strategy:<13} tek başına {pct(s['correct'], s['total'])} · filtreyle birlikte {combined} · "
                   f"geçersiz çağrı {s['invalid']} · sayı uydurma şüphesi {s['invented']} · "
                   f"ortanca {s['median_seconds']} sn")
 
@@ -419,8 +513,11 @@ def main(argv=None):
     parser.add_argument("--mode", choices=list(MODES), default="demo", help="demo, mock veya live")
     parser.add_argument("--dataset", default=DATASET, help="Senaryo dosyası (JSON)")
     parser.add_argument("--out", default=REPORTS, help="Raporların yazılacağı klasör")
+    parser.add_argument("--strategies", nargs="+", choices=list(STRATEGIES), default=CURRENT,
+                        help="Canlı modda denenecek promptlar (baseline her zaman eklenir)")
     args = parser.parse_args(argv)
     scenarios = load_dataset(args.dataset)
+    strategies = ["baseline"] + [s for s in dict.fromkeys(args.strategies) if s != "baseline"]
     # Varsayılan dışındaki veri setleri ayrı dosyaya yazılır: live_holdout_dataset_rapor.md gibi.
     name = args.mode if Path(args.dataset).resolve() == DATASET else f"{args.mode}_{Path(args.dataset).stem}"
     log = (lambda message: print(message, flush=True)) if args.mode == "live" else None
@@ -428,11 +525,11 @@ def main(argv=None):
     try:
         model = make_model(args.mode, scenarios)
         if args.mode == "live":
-            log(f"Canlı ölçüm: {len(STRATEGIES)} prompt stratejisi × {len(scenarios)} senaryo, "
+            log(f"Canlı ölçüm: {', '.join(strategies)} × {len(scenarios)} senaryo, "
                 "sonra aynı cevaplarla filtreli uçtan uca akış.")
             cache = {}
-            prompt_table = compare_prompts(model, scenarios, log=log, cache=cache)
-            system_table = system_with_prompts(model, scenarios, STRATEGIES, cache)
+            prompt_table = compare_prompts(model, scenarios, strategies, log=log, cache=cache)
+            system_table = system_with_prompts(model, scenarios, strategies, cache)
             results = system_table["baseline"]  # sistem bugünkü haliyle: Arif'in prompt.txt'si
         else:
             results = run_scenarios(scenarios, make_runner(model))

@@ -177,7 +177,7 @@ def show_table(df, height=None):
 
 def page_header(section, description):
     current = st.session_state.get("source_choice", SAMPLE)
-    name = "Örnek stok verisi" if current == SAMPLE else st.session_state.datasets[current]["filename"]
+    name = "Proje veri seti" if current == SAMPLE else st.session_state.datasets[current]["filename"]
     st.markdown(
         '<div class="section-top"><span class="breadcrumb">SmartOps AI / '
         + html.escape(section) + '</span><span class="source-pill">'
@@ -283,7 +283,7 @@ with st.sidebar:
     options = [SAMPLE] + list(st.session_state.datasets)
     st.selectbox(
         "Aktif veri seti", options, key="source_choice",
-        format_func=lambda value: "Örnek stok verisi" if value == SAMPLE
+        format_func=lambda value: "Proje veri seti" if value == SAMPLE
         else f'{st.session_state.datasets[value]["filename"]} · {value[:6]}',
     )
     if st.button("Verileri yenile", width="stretch"):
@@ -425,7 +425,7 @@ elif page == "AI Assistant":
     current=st.session_state.get("source_choice", SAMPLE)
     messages=st.session_state.chat_history.setdefault(current,[])
     with st.container(border=True):
-        st.caption("Stoklar seçili dosyadan, satışlar 2010–2011 arşivinden gelir. Örnek soru • Önümüzdeki 30 günde hangi ürünlerin stokları tükenebilir?")
+        st.caption("Stoklar seçili dosyadan, satışlar proje veri setinden (Mart–Kasım 2026) gelir. Örnek soru • Önümüzdeki 30 günde hangi ürünlerin stokları tükenebilir?")
         demo=st.toggle("Demo modu (LLM olmadan)", value=False)
         if st.button("Bu veri setinin sohbetini temizle"):
             messages.clear()
@@ -456,11 +456,11 @@ elif page == "AI Assistant":
             st.rerun()
 
 elif page == "Talep Tahmini":
-    page_header("Talep Tahmini", "Aralık 2011 için tarihsel senaryo • 30 günlük ay ve %20 güvenlik payı")
+    page_header("Talep Tahmini", "Aralık 2026 tahmini • 30 günlük ay ve %20 güvenlik payı")
     try:
         report=api("GET","/api/analytics/forecast",params=dataset_params())
         rows=report["data"]
-        st.caption("Örnek stok miktarları kullanılıyor." if not dataset_params() else "Yüklenen stoklarla eşleşen ürünler gösteriliyor.")
+        st.caption("Proje veri setinin stokları kullanılıyor." if not dataset_params() else "Yüklenen stoklarla eşleşen ürünler gösteriliyor.")
         if not rows:
             st.warning(report["answer"])
         else:

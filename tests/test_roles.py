@@ -15,26 +15,26 @@ def test_routes():
 def test_live_data_demo():
     sales = chat(CASES[3][0], demo=True)
     assert sales["agents"] == ["Data"]
-    assert chat("85123A talep tahmini", demo=True)["agents"] == ["Data", "Forecast"]
+    assert chat("3393525 talep tahmini", demo=True)["agents"] == ["Data", "Forecast"]
     out = chat(CASES[14][0], demo=True)
     order = chat(CASES[16][0], demo=True)
-    assert len(out["data"]) == 7
-    assert len(order["data"]) == 10
+    assert len(out["data"]) == 57
+    assert len(order["data"]) == 64
     assert out["agents"] == order["agents"] == ["Data", "Forecast", "Advisor"]
     assert all(r["days_left"] <= 30 for r in out["data"])
     assert all(r["recommended_order_qty"] > 0 for r in order["data"])
     assert (
-        next(r for r in order["data"] if r["stock_code"] == "85123A")[
+        next(r for r in order["data"] if r["stock_code"] == "3382725")[
             "recommended_order_qty"
         ]
-        == 2628
+        == 558
     )
 
 
 def test_dataset_isolation(tmp_path):
     client = TestClient(main.app)
     with patch.object(main, "UPLOAD_DIR", tmp_path):
-        stock = "product_id,product_name,current_stock,min_stock\n85123A,A,3023,10\nX88,Unknown,2,1\n"
+        stock = "product_id,product_name,current_stock,min_stock\n3393525,A,2075,10\nX88,Unknown,2,1\n"
         uid = client.post(
             "/api/upload", files={"file": ("my.csv", stock, "text/csv")}
         ).json()["dataset_id"]
@@ -45,4 +45,4 @@ def test_dataset_isolation(tmp_path):
             "/api/chat", json={"message": CASES[14][0], "demo": True, "dataset_id": uid}
         ).json()
         assert result["data"] == data["data"]
-        assert len(client.get("/api/analytics/forecast").json()["data"]) == 20
+        assert len(client.get("/api/analytics/forecast").json()["data"]) == 250

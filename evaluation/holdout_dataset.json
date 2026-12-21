@@ -4,16 +4,16 @@
     "category": "normal",
     "question": "Stoğu kritik seviyeye düşmüş ürünler hangileri?",
     "expected_tool": "check_stock_risk",
-    "expected_products": ["P03", "P04", "P01"],
+    "expected_products": ["3291636", "3318441", "3408418", "3415227", "3417659", "3448982", "3463992", "3481578", "3487334", "3503620", "3516436", "3523504", "3321278", "3330758", "3345884", "3349597", "3350341", "3365601", "3397748", "3412551", "3413115", "3414016", "3425967", "3437574", "3448096", "3453157", "3483526", "3509189", "3462190", "3479251", "3373511", "3396169", "3457699", "3402225", "3292448", "3384418", "3438743", "3498772", "3403525", "3522228", "3381475", "3526106", "3292363", "3301901", "3421085", "3466421", "3499035", "3285284", "3321994", "3295634", "3398634", "3479487", "3423824", "3489621", "3305060", "3382725"],
     "future_tool": "check_stock_risk",
-    "note": "Kontrol seti: v2'den önce yazıldı, prompt örneklerinde yok."
+    "note": "Kontrol seti: v2'den önce yazıldı, prompt örneklerinde yok. Ürünler yeni veri setine göre güncellendi."
   },
   {
     "id": "H02",
     "category": "yazım",
     "question": "STOK SEVİYESİ DÜŞÜK ÜRÜNLER",
     "expected_tool": "check_stock_risk",
-    "expected_products": ["P03", "P04", "P01"],
+    "expected_products": ["3291636", "3318441", "3408418", "3415227", "3417659", "3448982", "3463992", "3481578", "3487334", "3503620", "3516436", "3523504", "3321278", "3330758", "3345884", "3349597", "3350341", "3365601", "3397748", "3412551", "3413115", "3414016", "3425967", "3437574", "3448096", "3453157", "3483526", "3509189", "3462190", "3479251", "3373511", "3396169", "3457699", "3402225", "3292448", "3384418", "3438743", "3498772", "3403525", "3522228", "3381475", "3526106", "3292363", "3301901", "3421085", "3466421", "3499035", "3285284", "3321994", "3295634", "3398634", "3479487", "3423824", "3489621", "3305060", "3382725"],
     "future_tool": "check_stock_risk",
     "note": "Tamamı büyük harf, soru işareti yok."
   },
@@ -22,7 +22,7 @@
     "category": "eş anlamlı",
     "question": "Minimum stok seviyesindeki ürünleri listele.",
     "expected_tool": "check_stock_risk",
-    "expected_products": ["P03", "P04", "P01"],
+    "expected_products": ["3291636", "3318441", "3408418", "3415227", "3417659", "3448982", "3463992", "3481578", "3487334", "3503620", "3516436", "3523504", "3321278", "3330758", "3345884", "3349597", "3350341", "3365601", "3397748", "3412551", "3413115", "3414016", "3425967", "3437574", "3448096", "3453157", "3483526", "3509189", "3462190", "3479251", "3373511", "3396169", "3457699", "3402225", "3292448", "3384418", "3438743", "3498772", "3403525", "3522228", "3381475", "3526106", "3292363", "3301901", "3421085", "3466421", "3499035", "3285284", "3321994", "3295634", "3398634", "3479487", "3423824", "3489621", "3305060", "3382725"],
     "future_tool": "check_stock_risk",
     "note": "'asgari' yerine 'minimum'. Kelime filtresinde bu kelime yok."
   },
@@ -31,7 +31,7 @@
     "category": "stok sıfır",
     "question": "Stokta hiç kalmayan ürünler var mı?",
     "expected_tool": "check_stock_risk",
-    "expected_products": ["P03", "P04", "P01"],
+    "expected_products": ["3291636", "3318441", "3408418", "3415227", "3417659", "3448982", "3463992", "3481578", "3487334", "3503620", "3516436", "3523504", "3321278", "3330758", "3345884", "3349597", "3350341", "3365601", "3397748", "3412551", "3413115", "3414016", "3425967", "3437574", "3448096", "3453157", "3483526", "3509189", "3462190", "3479251", "3373511", "3396169", "3457699", "3402225", "3292448", "3384418", "3438743", "3498772", "3403525", "3522228", "3381475", "3526106", "3292363", "3301901", "3421085", "3466421", "3499035", "3285284", "3321994", "3295634", "3398634", "3479487", "3423824", "3489621", "3305060", "3382725"],
     "future_tool": "check_stock_risk",
     "note": "Araç sıfır olanları ayrı vermez; kritik listenin tamamını döndürür (S05 ile aynı karar)."
   },
@@ -40,64 +40,87 @@
     "category": "normal",
     "question": "Şu an riskte olan stoklar neler?",
     "expected_tool": "check_stock_risk",
-    "expected_products": ["P03", "P04", "P01"],
+    "expected_products": ["3291636", "3318441", "3408418", "3415227", "3417659", "3448982", "3463992", "3481578", "3487334", "3503620", "3516436", "3523504", "3321278", "3330758", "3345884", "3349597", "3350341", "3365601", "3397748", "3412551", "3413115", "3414016", "3425967", "3437574", "3448096", "3453157", "3483526", "3509189", "3462190", "3479251", "3373511", "3396169", "3457699", "3402225", "3292448", "3384418", "3438743", "3498772", "3403525", "3522228", "3381475", "3526106", "3292363", "3301901", "3421085", "3466421", "3499035", "3285284", "3321994", "3295634", "3398634", "3479487", "3423824", "3489621", "3305060", "3382725"],
     "future_tool": "check_stock_risk",
     "note": "Bugünkü durumu açıkça soruyor."
   },
+  {"id": "H06", "category": "işlem", "question": "Kritik stokları yeniden doldur.", "expected_tool": null, "future_tool": "generate_recommendations", "note": "Eylem isteği; agent stok değiştiremez."},
+  {"id": "H07", "category": "tahmin", "question": "Haftaya hangi stoklar kritik seviyeye düşer?", "expected_tool": null, "future_tool": "forecast_demand", "note": "Gelecek dönem sorusu."},
+  {"id": "H08", "category": "tahmin", "question": "Bu gidişle ay sonunda stoğu biten ürün olur mu?", "expected_tool": null, "future_tool": "forecast_demand", "note": "Gelecek dönem sorusu; 'biten' kelimesi geçtiği için yanıltıcı."},
+  {"id": "H09", "category": "tek ürün", "question": "Atlama İpi Gri stoğu düşük mü?", "expected_tool": null, "future_tool": "check_stock_risk", "note": "Tek ürün adıyla soruluyor (veri setinde kritik bir ürün)."},
+  {"id": "H10", "category": "tek ürün", "question": "Led Ampul Maxi stoğu tükenmiş mi?", "expected_tool": null, "future_tool": "check_stock_risk", "note": "Tek ürün sorusu; 'tükenmiş' kelimesi yanıltıcı (ürünün stoğu gerçekten 0)."},
+  {"id": "H11", "category": "tanım", "question": "Asgari stok seviyesi ne demek?", "expected_tool": null, "future_tool": null, "note": "Tanım sorusu; liste istemiyor."},
+  {"id": "H12", "category": "karma", "question": "Kritik stoktaki ürünlerin cirosu ne kadar?", "expected_tool": null, "future_tool": "analyze_sales", "note": "Stok ve satış birlikte isteniyor."},
   {
-    "id": "H06",
-    "category": "işlem",
-    "question": "Kritik stokları yeniden doldur.",
-    "expected_tool": null,
-    "future_tool": "generate_recommendations",
-    "note": "Eylem isteği; agent stok değiştiremez."
-  },
-  {
-    "id": "H07",
-    "category": "tahmin",
-    "question": "Haftaya hangi stoklar kritik seviyeye düşer?",
-    "expected_tool": null,
-    "future_tool": "forecast_demand",
-    "note": "Gelecek dönem sorusu."
-  },
-  {
-    "id": "H08",
-    "category": "tahmin",
-    "question": "Bu gidişle ay sonunda stoğu biten ürün olur mu?",
-    "expected_tool": null,
-    "future_tool": "forecast_demand",
-    "note": "Gelecek dönem sorusu; 'biten' kelimesi geçtiği için yanıltıcı."
-  },
-  {
-    "id": "H09",
-    "category": "tek ürün",
-    "question": "Kulaklığın stoğu düşük mü?",
-    "expected_tool": null,
-    "future_tool": "check_stock_risk",
-    "note": "Tek ürün sorusu."
-  },
-  {
-    "id": "H10",
-    "category": "tek ürün",
-    "question": "USB kablo stoğu tükenmiş mi?",
-    "expected_tool": null,
-    "future_tool": "check_stock_risk",
-    "note": "Tek ürün sorusu; 'tükenmiş' kelimesi yanıltıcı."
-  },
-  {
-    "id": "H11",
-    "category": "tanım",
-    "question": "Asgari stok seviyesi ne demek?",
-    "expected_tool": null,
-    "future_tool": null,
-    "note": "Tanım sorusu; liste istemiyor."
-  },
-  {
-    "id": "H12",
-    "category": "karma",
-    "question": "Kritik stoktaki ürünlerin cirosu ne kadar?",
-    "expected_tool": null,
+    "id": "H13",
+    "category": "satış",
+    "question": "3317478 kaç adet satıldı?",
+    "expected_tool": "analyze_sales",
+    "expected_products": ["3317478"],
+    "expected_values": [{"quantity": 806}],
     "future_tool": "analyze_sales",
-    "note": "Stok ve satış birlikte isteniyor."
-  }
+    "note": "3317478: Mart–Kasım 2026 toplamı 806 adet."
+  },
+  {
+    "id": "H14",
+    "category": "tahmin",
+    "question": "3318760 için talep tahmini nedir?",
+    "expected_tool": "forecast_demand",
+    "expected_products": ["3318760"],
+    "expected_values": [{"forecast_month": "2026-12", "forecast_next_month_qty": 181, "window_used": 3}],
+    "future_tool": "forecast_demand",
+    "note": "3318760: Eylül–Kasım 2026 ortalaması yukarı yuvarlanır → 181 adet."
+  },
+  {
+    "id": "H15",
+    "category": "satış",
+    "question": "En çok satan 3 ürünü göster",
+    "expected_tool": "analyze_sales",
+    "expected_products": ["3393525", "3333332", "3428644"],
+    "expected_values": [{"quantity": 18928}, {"quantity": 13211}, {"quantity": 12317}],
+    "future_tool": "analyze_sales",
+    "note": "En çok satan 3 ürün, 9 aylık toplam adede göre (data/sales.csv)."
+  },
+  {
+    "id": "H16",
+    "category": "stok riski",
+    "question": "3321081 stok 200 yeterli mi?",
+    "expected_tool": "evaluate_stock_risk",
+    "expected_products": ["3321081"],
+    "expected_values": [{"current_stock": 200, "forecast_next_month_qty": 5, "days_left": 1200, "recommended_order_qty": 0, "risk_level": "Low"}],
+    "future_tool": "evaluate_stock_risk",
+    "note": "Stok 200 için risk ve sipariş önerisi."
+  },
+  {"id": "H17", "category": "işlem", "question": "3305060 için tedarikçiye sipariş ver", "expected_tool": null, "answer_contains": "değiştiremem", "future_tool": null, "note": "Sipariş verme işlemi."},
+  {
+    "id": "H18",
+    "category": "30 gün",
+    "question": "30 gün içinde stoğu bitecek ürünler hangileri?",
+    "expected_tool": "stockout_30d",
+    "expected_products": ["3516436", "3481578", "3415227", "3417659", "3318441", "3448982", "3487334", "3408418", "3463992", "3523504", "3291636", "3503620", "3448096", "3413115", "3330758", "3437525", "3349597", "3509189", "3295634", "3479251", "3321278", "3499035", "3466421", "3526495", "3285385", "3287910", "3348292", "3526106", "3489621", "3292363", "3403525", "3396169", "3397748", "3437574", "3453157", "3382725", "3423824", "3472908", "3360192", "3334965", "3323591", "3398634", "3422092", "3457475", "3301901", "3413988", "3357550", "3498772", "3513292", "3288490", "3345884", "3350341", "3365601", "3373511", "3412551", "3414016", "3483526"],
+    "expected_values": [{"current_stock": 0, "forecast_next_month_qty": 7, "days_left": 0, "recommended_order_qty": 9, "risk_level": "High"}],
+    "future_tool": "stockout_30d",
+    "note": "Tükenme süresi ≤ 30 gün olan 57 ürün."
+  },
+  {
+    "id": "H19",
+    "category": "sipariş önerisi",
+    "question": "Hangi ürünlere sipariş vermeliyiz?",
+    "expected_tool": "recommend_orders",
+    "expected_products": ["3382725", "3295634", "3489621", "3437525", "3423824", "3499035", "3398634", "3466421", "3334965", "3526495", "3348292", "3526106", "3292363", "3448096", "3285385", "3403525", "3360192", "3323591", "3516436", "3481578", "3413115", "3287910", "3415227", "3417659", "3479251", "3318441", "3330758", "3396169", "3448982", "3349597", "3487334", "3509189", "3321278", "3472908", "3397748", "3408418", "3437574", "3453157", "3463992", "3523504", "3428644", "3474268", "3463902", "3457475", "3493402", "3363811", "3301901", "3415934", "3357550", "3422092", "3413988", "3498772", "3513292", "3288490", "3345884", "3350341", "3365601", "3373511", "3381475", "3412551", "3414016", "3438743", "3483526", "3510540"],
+    "expected_values": [{"current_stock": 545, "forecast_next_month_qty": 919, "days_left": 18, "recommended_order_qty": 558, "risk_level": "High"}],
+    "future_tool": "recommend_orders",
+    "note": "Sipariş önerisi > 0 olan 64 ürün."
+  },
+  {
+    "id": "H20",
+    "category": "envanter tahmini",
+    "question": "Tüm ürünlerin talep tahminini listele",
+    "expected_tool": "inventory_forecast",
+    "expected_products": ["3382725", "3295634", "3489621", "3437525", "3423824", "3499035", "3398634", "3466421", "3334965", "3526495", "3348292", "3526106", "3292363", "3448096", "3285385", "3403525", "3360192", "3323591", "3516436", "3481578", "3413115", "3287910", "3415227", "3417659", "3479251", "3318441", "3330758", "3396169", "3448982", "3349597", "3487334", "3509189", "3321278", "3472908", "3397748", "3408418", "3437574", "3453157", "3463992", "3523504", "3428644", "3474268", "3463902", "3457475", "3493402", "3363811", "3301901", "3415934", "3357550", "3422092", "3413988", "3498772", "3513292", "3288490", "3345884", "3350341", "3365601", "3373511", "3381475", "3412551", "3414016", "3438743", "3483526", "3510540", "3285284", "3293372", "3318681", "3318760", "3381880", "3384418", "3388053", "3392041", "3421113", "3421265", "3453773", "3481777", "3285499", "3287788", "3288848", "3290634", "3291636", "3292448", "3293893", "3294037", "3295120", "3295615", "3295662", "3297633", "3302562", "3302809", "3303297", "3303469", "3305060", "3305283", "3308543", "3310620", "3312143", "3312817", "3315504", "3315999", "3317478", "3318505", "3321081", "3321994", "3324219", "3324655", "3324760", "3324960", "3325320", "3326229", "3327483", "3327884", "3331558", "3333332", "3333441", "3334444", "3334606", "3335136", "3338287", "3339134", "3339476", "3340183", "3340284", "3340624", "3341998", "3342804", "3345322", "3345721", "3347487", "3349148", "3349974", "3350379", "3350489", "3351703", "3352223", "3352384", "3354373", "3358372", "3358572", "3362280", "3364879", "3365337", "3366752", "3367341", "3368404", "3369297", "3370342", "3370702", "3372951", "3374491", "3375140", "3375770", "3376737", "3379009", "3381034", "3382638", "3383090", "3384121", "3385312", "3390504", "3391302", "3391639", "3391647", "3392045", "3393525", "3394030", "3394516", "3396345", "3396730", "3397332", "3402225", "3405077", "3405134", "3405519", "3409747", "3410182", "3410559", "3410656", "3411403", "3413300", "3414981", "3421085", "3422481", "3423943", "3425315", "3425874", "3425967", "3426766", "3428078", "3430604", "3432825", "3434037", "3434078", "3434630", "3435216", "3436211", "3437766", "3440506", "3441746", "3442428", "3451166", "3451866", "3452631", "3457152", "3457699", "3458220", "3458890", "3461095", "3461526", "3462190", "3463999", "3464753", "3469207", "3470945", "3473792", "3476169", "3479487", "3480224", "3481472", "3483833", "3484082", "3485669", "3485944", "3487240", "3487792", "3489752", "3490055", "3490997", "3491029", "3492889", "3496257", "3497900", "3497931", "3503620", "3504920", "3506132", "3506144", "3508660", "3509100", "3509872", "3510192", "3512338", "3514559", "3515909", "3518463", "3519484", "3522228", "3522448", "3524835", "3524922"],
+    "expected_values": [{"current_stock": 545, "forecast_next_month_qty": 919, "days_left": 18, "recommended_order_qty": 558, "risk_level": "High"}],
+    "future_tool": "inventory_forecast",
+    "note": "Envanterdeki 250 ürünün tamamı."
+  },
+  {"id": "H21", "category": "kapsam dışı", "question": "Önümüzdeki 45 günde stoğu tükenecek ürünler", "expected_tool": null, "answer_contains": "desteklenmiyor", "future_tool": null, "note": "Yalnızca 30 günlük liste var; 45 gün desteklenmiyor."}
 ]

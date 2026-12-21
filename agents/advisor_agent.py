@@ -41,7 +41,7 @@ def report(tool, rows):
     lines = [f"{title} • {len(valid)} ürün"]
     if valid:
         lines.append(
-            f"{valid[0]['forecast_month']} tarihsel senaryosu • 30 günlük ay, 1 ay tedarik, %20 güvenlik payı."
+            f"{valid[0]['forecast_month']} tahmini • 30 günlük ay, 1 ay tedarik, %20 güvenlik payı."
         )
     for r in valid[:50]:
         days = r["days_left"]

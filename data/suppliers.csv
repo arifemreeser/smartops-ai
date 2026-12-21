@@ -1,0 +1,251 @@
+sku,supplier_id,supplier_name,lead_time,perf_6_month_avg,pieces_past_due,unit_cost
+3285284,SUP05,Anka Ticaret,2,0.86,51,121.85
+3285385,SUP01,Atlas Endüstriyel Tedarik,2,0.94,0,377.35
+3285499,SUP08,Pusula Ticaret,8,0.05,0,191.34
+3287788,SUP05,Anka Ticaret,8,0.86,0,390.54
+3287910,SUP03,Ege Toptan Ticaret,8,0.97,0,307.94
+3288490,SUP01,Atlas Endüstriyel Tedarik,2,0.97,0,213.44
+3288848,SUP06,Toros Tedarik,8,0.7,0,294.73
+3290634,SUP07,Delta İthalat,8,0.69,0,132.45
+3291636,SUP02,Kuzey Lojistik,9,0.94,0,307.15
+3292363,SUP07,Delta İthalat,3,0.58,0,344.95
+3292448,SUP05,Anka Ticaret,12,0.73,0,341.94
+3293372,SUP03,Ege Toptan Ticaret,12,0.94,0,243.94
+3293893,SUP02,Kuzey Lojistik,8,0.99,0,359.04
+3294037,SUP04,Marmara Dağıtım,2,0.88,0,629.94
+3295120,SUP01,Atlas Endüstriyel Tedarik,5,0.99,0,161.94
+3295615,SUP01,Atlas Endüstriyel Tedarik,8,0.97,0,92.74
+3295634,SUP03,Ege Toptan Ticaret,12,0.93,448,151.85
+3295662,SUP03,Ege Toptan Ticaret,2,0.98,0,400.14
+3297633,SUP06,Toros Tedarik,12,0.87,0,272.74
+3301901,SUP02,Kuzey Lojistik,2,0.97,0,179.74
+3302562,SUP01,Atlas Endüstriyel Tedarik,8,0.98,0,286.64
+3302809,SUP07,Delta İthalat,3,0.41,0,393.23
+3303297,SUP06,Toros Tedarik,8,0.78,0,146.95
+3303469,SUP05,Anka Ticaret,8,0.79,0,414.73
+3305060,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,195.95
+3305283,SUP07,Delta İthalat,8,0.48,0,59.93
+3308543,SUP03,Ege Toptan Ticaret,8,0.96,0,170.33
+3310620,SUP06,Toros Tedarik,8,0.85,0,58.94
+3312143,SUP04,Marmara Dağıtım,8,0.85,0,532.83
+3312817,SUP07,Delta İthalat,3,0.58,0,59.75
+3315504,SUP07,Delta İthalat,8,0.54,0,154.94
+3315999,SUP07,Delta İthalat,12,0.5,0,221.03
+3317478,SUP02,Kuzey Lojistik,8,0.93,0,172.75
+3318441,SUP07,Delta İthalat,8,0.02,0,153.23
+3318505,SUP08,Pusula Ticaret,8,0.02,18,172.74
+3318681,SUP01,Atlas Endüstriyel Tedarik,2,0.97,0,246.94
+3318760,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,1000.73
+3321081,SUP01,Atlas Endüstriyel Tedarik,2,0.9,0,1015.13
+3321278,SUP03,Ege Toptan Ticaret,8,0.98,0,575.94
+3321994,SUP03,Ege Toptan Ticaret,8,0.97,0,44.74
+3323591,SUP03,Ege Toptan Ticaret,2,0.94,0,227.85
+3324219,SUP01,Atlas Endüstriyel Tedarik,8,0.94,0,482.93
+3324655,SUP01,Atlas Endüstriyel Tedarik,8,1.0,0,142.75
+3324760,SUP05,Anka Ticaret,4,0.73,0,307.14
+3324960,SUP04,Marmara Dağıtım,8,0.85,0,896.64
+3325320,SUP06,Toros Tedarik,8,0.86,0,362.55
+3326229,SUP07,Delta İthalat,2,0.28,0,201.54
+3327483,SUP05,Anka Ticaret,8,0.86,0,127.94
+3327884,SUP06,Toros Tedarik,8,0.83,0,620.33
+3330758,SUP05,Anka Ticaret,8,0.71,0,94.44
+3331558,SUP01,Atlas Endüstriyel Tedarik,9,0.99,0,107.95
+3333332,SUP02,Kuzey Lojistik,2,1.0,0,44.33
+3333441,SUP02,Kuzey Lojistik,8,0.95,0,336.34
+3334444,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,266.54
+3334606,SUP08,Pusula Ticaret,9,0.58,0,36.75
+3334965,SUP02,Kuzey Lojistik,2,1.0,0,181.95
+3335136,SUP06,Toros Tedarik,4,0.73,0,201.35
+3338287,SUP07,Delta İthalat,8,0.66,0,152.44
+3339134,SUP03,Ege Toptan Ticaret,8,0.99,0,23.14
+3339476,SUP08,Pusula Ticaret,3,0.58,101,69.95
+3340183,SUP07,Delta İthalat,8,0.61,0,110.44
+3340284,SUP06,Toros Tedarik,2,0.87,0,313.83
+3340624,SUP02,Kuzey Lojistik,8,0.98,0,248.35
+3341998,SUP03,Ege Toptan Ticaret,8,0.99,0,464.92
+3342804,SUP02,Kuzey Lojistik,8,0.97,0,153.65
+3345322,SUP04,Marmara Dağıtım,3,0.75,0,809.95
+3345721,SUP03,Ege Toptan Ticaret,8,1.0,0,360.35
+3345884,SUP08,Pusula Ticaret,8,0.54,0,217.73
+3347487,SUP07,Delta İthalat,12,0.27,0,132.25
+3348292,SUP02,Kuzey Lojistik,2,1.0,0,30.55
+3349148,SUP02,Kuzey Lojistik,8,1.0,0,85.13
+3349597,SUP01,Atlas Endüstriyel Tedarik,8,0.91,0,32.35
+3349974,SUP05,Anka Ticaret,8,0.89,0,192.14
+3350341,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,87.35
+3350379,SUP04,Marmara Dağıtım,4,0.73,0,26.95
+3350489,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,324.74
+3351703,SUP01,Atlas Endüstriyel Tedarik,9,0.99,0,174.13
+3352223,SUP06,Toros Tedarik,4,0.73,0,197.03
+3352384,SUP05,Anka Ticaret,2,0.84,0,99.95
+3354373,SUP02,Kuzey Lojistik,8,0.98,0,162.34
+3357550,SUP02,Kuzey Lojistik,2,0.96,0,177.43
+3358372,SUP04,Marmara Dağıtım,2,0.76,0,116.55
+3358572,SUP04,Marmara Dağıtım,4,0.73,0,68.95
+3360192,SUP09,Yeni Ufuk Tedarik,8,,0,344.95
+3362280,SUP06,Toros Tedarik,8,0.83,0,91.15
+3363811,SUP04,Marmara Dağıtım,12,0.73,0,128.75
+3364879,SUP05,Anka Ticaret,8,0.85,0,176.75
+3365337,SUP08,Pusula Ticaret,12,0.48,0,107.95
+3365601,SUP03,Ege Toptan Ticaret,8,0.93,0,67.14
+3366752,SUP03,Ege Toptan Ticaret,8,0.95,0,208.94
+3367341,SUP02,Kuzey Lojistik,8,0.99,0,184.45
+3368404,SUP02,Kuzey Lojistik,8,0.97,0,175.45
+3369297,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,629.95
+3370342,SUP03,Ege Toptan Ticaret,8,0.95,0,396.74
+3370702,SUP02,Kuzey Lojistik,8,0.99,0,258.33
+3372951,SUP06,Toros Tedarik,8,0.88,0,216.15
+3373511,SUP08,Pusula Ticaret,12,0.68,0,145.13
+3374491,SUP03,Ege Toptan Ticaret,8,0.93,0,135.64
+3375140,SUP02,Kuzey Lojistik,8,0.97,0,98.54
+3375770,SUP02,Kuzey Lojistik,2,1.0,0,192.14
+3376737,SUP06,Toros Tedarik,9,0.84,0,422.03
+3379009,SUP03,Ege Toptan Ticaret,8,0.99,0,149.95
+3381034,SUP02,Kuzey Lojistik,2,0.98,0,244.95
+3381475,SUP02,Kuzey Lojistik,8,0.94,0,269.95
+3381880,SUP03,Ege Toptan Ticaret,2,0.99,0,419.93
+3382638,SUP06,Toros Tedarik,8,0.89,33,119.64
+3382725,SUP08,Pusula Ticaret,12,0.68,48,241.74
+3383090,SUP02,Kuzey Lojistik,8,1.0,0,239.94
+3384121,SUP01,Atlas Endüstriyel Tedarik,8,1.0,0,934.34
+3384418,SUP03,Ege Toptan Ticaret,2,0.99,0,27.55
+3385312,SUP06,Toros Tedarik,8,0.87,0,160.53
+3388053,SUP02,Kuzey Lojistik,8,0.97,0,328.55
+3390504,SUP04,Marmara Dağıtım,12,0.73,0,191.34
+3391302,SUP03,Ege Toptan Ticaret,8,1.0,0,220.45
+3391639,SUP05,Anka Ticaret,12,0.73,0,64.75
+3391647,SUP03,Ege Toptan Ticaret,8,0.98,0,321.55
+3392041,SUP08,Pusula Ticaret,8,0.55,0,252.95
+3392045,SUP01,Atlas Endüstriyel Tedarik,2,0.99,0,173.54
+3393525,SUP01,Atlas Endüstriyel Tedarik,8,0.98,0,150.35
+3394030,SUP06,Toros Tedarik,2,0.7,0,318.45
+3394516,SUP02,Kuzey Lojistik,8,0.99,0,263.94
+3396169,SUP02,Kuzey Lojistik,8,0.95,0,182.64
+3396345,SUP05,Anka Ticaret,8,0.7,0,79.24
+3396730,SUP02,Kuzey Lojistik,4,0.98,0,735.24
+3397332,SUP06,Toros Tedarik,2,0.82,0,101.15
+3397748,SUP01,Atlas Endüstriyel Tedarik,2,1.0,0,81.33
+3398634,SUP04,Marmara Dağıtım,8,0.89,0,151.73
+3402225,SUP03,Ege Toptan Ticaret,2,1.0,0,89.25
+3403525,SUP08,Pusula Ticaret,8,0.16,3,497.94
+3405077,SUP05,Anka Ticaret,12,0.73,0,233.94
+3405134,SUP08,Pusula Ticaret,12,0.46,0,63.55
+3405519,SUP03,Ege Toptan Ticaret,8,1.0,0,277.13
+3408418,SUP05,Anka Ticaret,2,0.85,0,196.05
+3409747,SUP07,Delta İthalat,8,0.5,0,502.42
+3410182,SUP08,Pusula Ticaret,8,0.36,0,448.73
+3410559,SUP03,Ege Toptan Ticaret,2,0.97,0,97.93
+3410656,SUP06,Toros Tedarik,12,0.73,0,430.63
+3411403,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,179.33
+3412551,SUP06,Toros Tedarik,14,0.89,0,285.95
+3413115,SUP07,Delta İthalat,8,0.0,20,89.54
+3413300,SUP06,Toros Tedarik,4,0.73,0,367.42
+3413988,SUP05,Anka Ticaret,9,0.7,0,526.44
+3414016,SUP08,Pusula Ticaret,8,0.37,0,610.34
+3414981,SUP03,Ege Toptan Ticaret,8,0.9,0,551.93
+3415227,SUP05,Anka Ticaret,8,0.79,0,201.54
+3415934,SUP03,Ege Toptan Ticaret,8,0.99,0,51.24
+3417659,SUP01,Atlas Endüstriyel Tedarik,8,0.97,0,586.43
+3421085,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,318.44
+3421113,SUP03,Ege Toptan Ticaret,8,0.9,0,224.33
+3421265,SUP08,Pusula Ticaret,8,0.0,0,147.15
+3422092,SUP01,Atlas Endüstriyel Tedarik,8,0.95,0,19.55
+3422481,SUP03,Ege Toptan Ticaret,2,0.94,0,22.42
+3423824,SUP06,Toros Tedarik,8,0.79,0,313.83
+3423943,SUP07,Delta İthalat,8,0.06,0,266.75
+3425315,SUP01,Atlas Endüstriyel Tedarik,2,1.0,0,241.13
+3425874,SUP02,Kuzey Lojistik,8,0.92,0,244.13
+3425967,SUP06,Toros Tedarik,8,0.7,0,214.54
+3426766,SUP02,Kuzey Lojistik,8,0.99,0,107.05
+3428078,SUP01,Atlas Endüstriyel Tedarik,2,0.99,0,510.53
+3428644,SUP01,Atlas Endüstriyel Tedarik,2,0.99,0,206.95
+3430604,SUP01,Atlas Endüstriyel Tedarik,8,1.0,0,286.64
+3432825,SUP03,Ege Toptan Ticaret,2,1.0,0,148.14
+3434037,SUP03,Ege Toptan Ticaret,12,0.92,0,89.25
+3434078,SUP04,Marmara Dağıtım,8,0.84,0,124.75
+3434630,SUP08,Pusula Ticaret,12,0.68,0,180.83
+3435216,SUP05,Anka Ticaret,4,0.73,0,656.93
+3436211,SUP08,Pusula Ticaret,9,0.58,0,41.94
+3437525,SUP01,Atlas Endüstriyel Tedarik,2,0.99,0,162.34
+3437574,SUP04,Marmara Dağıtım,4,0.89,0,264.55
+3437766,SUP02,Kuzey Lojistik,3,0.99,0,901.63
+3438743,SUP08,Pusula Ticaret,8,0.15,0,193.74
+3440506,SUP01,Atlas Endüstriyel Tedarik,8,1.0,0,121.74
+3441746,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,165.55
+3442428,SUP06,Toros Tedarik,8,0.87,0,199.95
+3448096,SUP01,Atlas Endüstriyel Tedarik,12,0.99,0,448.44
+3448982,SUP01,Atlas Endüstriyel Tedarik,2,0.99,0,475.93
+3451166,SUP05,Anka Ticaret,4,0.73,0,244.13
+3451866,SUP04,Marmara Dağıtım,8,0.81,0,112.15
+3452631,SUP03,Ege Toptan Ticaret,2,0.98,0,40.13
+3453157,SUP03,Ege Toptan Ticaret,2,0.97,0,303.33
+3453773,SUP04,Marmara Dağıtım,2,0.88,0,471.65
+3457152,SUP03,Ege Toptan Ticaret,14,0.98,0,299.94
+3457475,SUP04,Marmara Dağıtım,4,0.8,0,99.14
+3457699,SUP07,Delta İthalat,8,0.41,0,147.85
+3458220,SUP03,Ege Toptan Ticaret,12,0.93,0,263.14
+3458890,SUP04,Marmara Dağıtım,8,0.83,0,279.94
+3461095,SUP04,Marmara Dağıtım,12,0.73,0,173.54
+3461526,SUP05,Anka Ticaret,8,0.79,0,227.13
+3462190,SUP01,Atlas Endüstriyel Tedarik,2,0.98,0,399.53
+3463902,SUP05,Anka Ticaret,8,0.76,0,585.74
+3463992,SUP02,Kuzey Lojistik,8,0.99,0,81.84
+3463999,SUP07,Delta İthalat,8,0.64,0,343.03
+3464753,SUP04,Marmara Dağıtım,8,0.87,0,167.95
+3466421,SUP03,Ege Toptan Ticaret,8,0.95,0,237.93
+3469207,SUP03,Ege Toptan Ticaret,8,0.99,0,130.14
+3470945,SUP01,Atlas Endüstriyel Tedarik,8,0.94,0,397.75
+3472908,SUP03,Ege Toptan Ticaret,8,0.9,0,207.84
+3473792,SUP04,Marmara Dağıtım,4,0.73,0,156.35
+3474268,SUP04,Marmara Dağıtım,5,0.73,0,98.75
+3476169,SUP08,Pusula Ticaret,0,0.0,0,350.33
+3479251,SUP01,Atlas Endüstriyel Tedarik,8,1.0,0,211.63
+3479487,SUP05,Anka Ticaret,2,0.76,0,529.14
+3480224,SUP01,Atlas Endüstriyel Tedarik,8,1.0,0,120.53
+3481472,SUP03,Ege Toptan Ticaret,9,0.96,0,750.14
+3481578,SUP06,Toros Tedarik,12,0.73,0,197.55
+3481777,SUP06,Toros Tedarik,8,0.89,0,89.54
+3483526,SUP01,Atlas Endüstriyel Tedarik,8,0.99,0,158.05
+3483833,SUP08,Pusula Ticaret,2,0.38,0,165.53
+3484082,SUP03,Ege Toptan Ticaret,3,0.99,0,269.44
+3485669,SUP03,Ege Toptan Ticaret,9,0.99,0,202.45
+3485944,SUP02,Kuzey Lojistik,8,0.98,0,143.95
+3487240,SUP02,Kuzey Lojistik,8,0.97,0,558.83
+3487334,SUP07,Delta İthalat,8,0.65,0,561.55
+3487792,SUP02,Kuzey Lojistik,8,0.98,0,428.34
+3489621,SUP05,Anka Ticaret,2,0.89,156,142.75
+3489752,SUP07,Delta İthalat,8,0.41,0,248.13
+3490055,SUP05,Anka Ticaret,8,0.8,0,88.15
+3490997,SUP03,Ege Toptan Ticaret,9,0.94,0,452.34
+3491029,SUP08,Pusula Ticaret,8,0.0,0,307.94
+3492889,SUP02,Kuzey Lojistik,8,0.96,0,164.45
+3493402,SUP08,Pusula Ticaret,2,0.48,0,81.33
+3496257,SUP03,Ege Toptan Ticaret,8,0.99,0,49.63
+3497900,SUP04,Marmara Dağıtım,8,0.83,0,198.34
+3497931,SUP05,Anka Ticaret,12,0.73,0,411.55
+3498772,SUP04,Marmara Dağıtım,12,0.73,0,316.73
+3499035,SUP07,Delta İthalat,8,0.62,0,62.03
+3503620,SUP08,Pusula Ticaret,9,0.54,0,276.83
+3504920,SUP06,Toros Tedarik,8,0.88,0,428.93
+3506132,SUP03,Ege Toptan Ticaret,8,0.99,0,344.45
+3506144,SUP03,Ege Toptan Ticaret,4,0.98,0,268.74
+3508660,SUP01,Atlas Endüstriyel Tedarik,8,0.93,0,219.25
+3509100,SUP01,Atlas Endüstriyel Tedarik,8,0.98,0,45.85
+3509189,SUP02,Kuzey Lojistik,8,0.99,0,195.93
+3509872,SUP04,Marmara Dağıtım,4,0.73,0,319.53
+3510192,SUP03,Ege Toptan Ticaret,12,0.93,0,192.65
+3510540,SUP02,Kuzey Lojistik,2,0.95,0,344.45
+3512338,SUP04,Marmara Dağıtım,2,0.86,0,455.53
+3513292,SUP02,Kuzey Lojistik,2,0.99,0,260.34
+3514559,SUP02,Kuzey Lojistik,12,0.99,0,219.25
+3515909,SUP02,Kuzey Lojistik,2,0.9,0,287.95
+3516436,SUP08,Pusula Ticaret,2,0.66,0,61.94
+3518463,SUP02,Kuzey Lojistik,8,0.99,0,359.54
+3519484,SUP04,Marmara Dağıtım,2,0.85,0,225.44
+3522228,SUP04,Marmara Dağıtım,8,0.87,0,335.73
+3522448,SUP04,Marmara Dağıtım,8,0.78,0,331.13
+3523504,SUP07,Delta İthalat,8,0.16,0,296.74
+3524835,SUP04,Marmara Dağıtım,8,0.79,0,32.85
+3524922,SUP01,Atlas Endüstriyel Tedarik,2,1.0,0,93.95
+3526106,SUP07,Delta İthalat,12,0.0,0,140.53
+3526495,SUP09,Yeni Ufuk Tedarik,8,,0,499.14

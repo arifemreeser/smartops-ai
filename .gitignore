@@ -10,7 +10,11 @@ __pycache__/
 *.pem
 *.key
 uploads/
-data/
 *.csv
-!stock.csv
-!demo_stock.csv
+# Proje veri seti repoda: data/ altındaki tüm dosyalar (scripts/build_relational_dataset.py üretir)
+# ve kaynağı olan Kaggle test dosyası (17,5 MB), ekip veriyi yeniden üretebilsin diye.
+!data/*.csv
+!newdataset/Back_order_test.csv
+# Kaggle eğitim dosyası 122 MB: GitHub'ın 100 MB sınırını aşar ve projede kullanılmıyor.
+newdataset/Back_order_train.csv
+archive.zip

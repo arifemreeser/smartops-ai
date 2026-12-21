@@ -13,7 +13,6 @@ from agents.advisor_agent import advise, report
 
 from analytics_tools import (
     build_monthly_sales,
-    clean_retail_data,
     evaluate_stock_risk,
     forecast_demand,
     get_batch_stock_report,
@@ -21,26 +20,32 @@ from analytics_tools import (
 
 TOOL = "check_stock_risk"
 ROOT = Path(__file__).resolve().parent
-CLEANED_RETAIL = ROOT / "Online_Retail_Cleaned (1).csv"
-RAW_RETAIL = ROOT / "Online_Retail.csv"
+# Proje veri seti (Kaggle Product Backorder) — scripts/build_relational_dataset.py üretir.
+SALES_CSV = ROOT / "data" / "sales.csv"
+PRODUCTS_CSV = ROOT / "data" / "products.csv"
+MONTHS_TR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 
 
 @lru_cache(maxsize=2)
-def _read_retail(path, raw, modified_ns, size):
-    if raw:
-        df = clean_retail_data(str(path), None)
-    else:
-        df = pd.read_csv(path, dtype={"StockCode": "string"}, low_memory=False)
-    fields = {"StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice"}
-    if not fields.issubset(df.columns):
+def _read_sales(path, products, stamp):
+    """Aylık satışlar (sku, date, quantity_sold, unit_price) + ürün adları → araçların satış tablosu."""
+    sales = pd.read_csv(path, dtype={"sku": "string"})
+    names = pd.read_csv(products, dtype={"sku": "string"})
+    if not {"sku", "date", "quantity_sold", "unit_price"}.issubset(sales.columns) or not {
+        "sku",
+        "product_name",
+    }.issubset(names.columns):
         raise ValueError("Satış dosyasında eksik sütun var.")
-    df["StockCode"] = df["StockCode"].astype("string").str.strip()
-    df["Description"] = df["Description"].fillna("").astype(str).str.strip()
-    for key in ["UnitPrice", "Quantity"]:
-        df[key] = pd.to_numeric(df[key], errors="coerce")
-    df["InvoiceDate"] = pd.to_datetime(
-        df["InvoiceDate"], format="mixed", errors="coerce"
+    df = pd.DataFrame(
+        {
+            "StockCode": sales["sku"].str.strip(),
+            "Quantity": pd.to_numeric(sales["quantity_sold"], errors="coerce"),
+            "InvoiceDate": pd.to_datetime(sales["date"], format="%Y-%m-%d", errors="coerce"),
+            "UnitPrice": pd.to_numeric(sales["unit_price"], errors="coerce"),
+        }
     )
+    product_names = dict(zip(names["sku"].str.strip(), names["product_name"].astype(str).str.strip()))
+    df["Description"] = df["StockCode"].map(product_names).fillna("")
     df = df.dropna(subset=["StockCode", "InvoiceDate"])
     df = df[(df.StockCode != "") & (df.Quantity > 0) & (df.UnitPrice > 0)]
     if df.empty:
@@ -51,23 +56,20 @@ def _read_retail(path, raw, modified_ns, size):
         .agg(quantity=("Quantity", "sum"), description=("Description", "last"))
         .sort_values("quantity", ascending=False, kind="stable")
     )
-    period = f"{df.InvoiceDate.min():%d.%m.%Y} – {df.InvoiceDate.max():%d.%m.%Y}"
-    return build_monthly_sales(df), totals, period
+    first, last = df.InvoiceDate.min(), df.InvoiceDate.max()
+    period = f"{MONTHS_TR[first.month - 1]} {first.year} – {MONTHS_TR[last.month - 1]} {last.year}"
+    # Satışlar ay bazında kayıtlı; son ay tamamlanmış aydır, tahmine dahil edilir.
+    return build_monthly_sales(df, exclude_incomplete_last_month=False), totals, period
 
 
-def _retail(cleaned_path=CLEANED_RETAIL, raw_path=RAW_RETAIL):
-    path = Path(cleaned_path)
-    if path == CLEANED_RETAIL and not path.exists():
-        path = ROOT / "Online_Retail_Cleaned.csv"
-    raw = not path.exists()
-    if raw:
-        path = Path(raw_path)
-    stat = path.stat()
-    return _read_retail(path.resolve(), raw, stat.st_mtime_ns, stat.st_size)
+def _retail(path=SALES_CSV, products=PRODUCTS_CSV):
+    path, products = Path(path).resolve(), Path(products).resolve()
+    stamp = tuple((p.stat().st_mtime_ns, p.stat().st_size) for p in (path, products))
+    return _read_sales(path, products, stamp)
 
 
-def load_retail_monthly_sales(cleaned_path=CLEANED_RETAIL, raw_path=RAW_RETAIL):
-    return _retail(cleaned_path, raw_path)[0]
+def load_retail_monthly_sales(path=SALES_CSV, products=PRODUCTS_CSV):
+    return _retail(path, products)[0]
 
 
 def analyze_sales(limit=5, stock_code=None):
@@ -184,7 +186,7 @@ def parse_request(question):
                 re.I,
             )
             if not match:
-                return None, "Örnek toplu sorgu — 85123A:1000, 85099B:15000"
+                return None, "Örnek toplu sorgu — 3393525:1000, 3333332:20000"
             pairs.append(dict(stock_code=match[1], current_stock=int(match[2])))
         if len(pairs) > 50 or len({p["stock_code"] for p in pairs}) != len(pairs):
             return None, "En fazla 50 farklı kod gir."
@@ -218,7 +220,7 @@ def parse_request(question):
             if not qty:
                 return (
                     None,
-                    "Satış verisinde mevcut stok yok. Örnek — 85123A stok 1000 risk nedir?",
+                    "Satış verisinde mevcut stok yok. Örnek — 3393525 stok 1000 risk nedir?",
                 )
             amount = int(qty[1] or qty[2])
             if amount < 0:
@@ -282,7 +284,7 @@ def finish(state):
     elif tool == SALES:
         answer = "Ürün kodu bulunamadı."
         if rows:
-            answer = f"Brüt satış • {rows[0]['period']} (iadeler hariç)\n" + "\n".join(
+            answer = f"Satış • {rows[0]['period']}\n" + "\n".join(
                 f"{r['stock_code']} • {r['description']} — {r['quantity']} adet"
                 for r in rows
             )
@@ -297,7 +299,7 @@ def finish(state):
         if tool in (OUT, ORDER, REPORT):
             rows = filtered
     if state.get("sample"):
-        answer = "Örnek stok miktarları • " + answer
+        answer = "Proje veri seti • " + answer
     if state.get("fallback"):
         answer = "Ollama yanıt vermedi. Kurallı mod kullanıldı.\n" + answer
     return {"result": dict(tool=tool, data=rows, answer=answer, agents=state["trace"])}
