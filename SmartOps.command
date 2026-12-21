@@ -5,9 +5,6 @@ export PATH="/opt/homebrew/bin:/Library/Frameworks/Python.framework/Versions/3.1
 export OLLAMA_HOST=127.0.0.1:11434
 export SMARTOPS_MODEL=qwen2.5:7b
 export NO_PROXY=localhost,127.0.0.1
-if [[ "${1:-}" == "--demo" ]]; then
-  exec python3 sohbet.py --demo
-fi
 echo "1/4 • Python ortamı ve LangGraph"
 if [[ ! -x .venv/bin/python ]]; then
   if command -v python3.12 >/dev/null; then python3.12 -m venv .venv
@@ -15,6 +12,9 @@ if [[ ! -x .venv/bin/python ]]; then
 fi
 py=.venv/bin/python
 "$py" -m pip install --disable-pip-version-check -q -r requirements.txt
+if [[ "${1:-}" == "--demo" ]]; then
+  exec "$py" sohbet.py --demo
+fi
 "$py" -m unittest -v
 echo "2/4 • Ollama"
 if ! command -v ollama >/dev/null; then
