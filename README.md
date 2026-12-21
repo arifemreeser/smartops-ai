@@ -1,38 +1,41 @@
-# SmartOps AI • Arif / 1. hafta
+# SmartOps AI • Satış ve stok asistanı
 
-Python 3.12 ile proje klasöründe çalış. İlk hedef, kritik stok listesini bir araç çağrısıyla almak. Örnek veriler kurgusaldır.
+Mac’te proje klasöründe `./SmartOps.command` ile başlat. İlk kurulum Python 3.12, paketler ve Qwen 2.5 7B için yaklaşık 4,7 GB model indirmesi gerektirebilir. Model olmadan çalıştırmak için `./SmartOps.command --demo` kullan.
 
-## 1. Hesaplamayı model olmadan dene
+## Örnek sorular
 
-    python3 agent.py --demo "Hangi ürünlerin stoğu kritik?"
-    python3 agent.py --demo "En çok satılan 5 ürün hangisi?"
-    python3 -m unittest -v
+| Soru | Araç | Beklenen sonuç |
+| --- | --- | --- |
+| Kritik stoklar hangileri? | check_stock_risk | Örnek stock.csv dosyasından P03, P04, P01 |
+| En çok satılan 5 ürün hangisi? | analyze_sales | İlk sırada 23843, 80.995 adet |
+| 85123A kaç adet satıldı? | analyze_sales | Dönem boyunca brüt adet |
+| 85123A talep tahmini nedir? | forecast_demand | Aralık 2011 için 3.023 adet |
+| 85123A stok 1000 risk nedir? | evaluate_stock_risk | Yüksek risk, 2.628 adet öneri |
+| 85123A:1000, 85099B:15000 | get_batch_stock_report | Öncelik sırasıyla yüksek ve düşük risk |
 
-İlk soruda P03, P04 ve P01 beklenir. İkincisinde araç çağrılmaz. Demo basit anahtar kelimeler kullanır ve her soru biçimini anlayamaz. LangGraph yoksa grafik testi atlanır.
+Ürün kodunu CSV’deki harf büyüklüğüyle yaz. Stok adedi için binlik ayracı kullanma. Toplu rapor en fazla 50 farklı ürün kabul eder. Sorular birbirinden bağımsızdır. Agent sipariş oluşturmaz.
 
-## 2. Yerel modeli bağla
+## Hesaplama ve sınırlar
 
-Mac için https://ollama.com/download adresinden Ollama'yı kurup aç. Aşağıdaki komutlar internet bağlantısı gerektirir. Model indirmesi birkaç GB yer kaplayabilir.
+- Online_Retail_Cleaned (1).csv içindeki 01.12.2010–09.12.2011 döneminde miktarı ve fiyatı pozitif satırlar sayılır. İadeler düşülmez. Fatura numarası olmadığından iptal ve mükerrer kayıtlar kesin olarak ayırt edilemez.
+- Satış toplamına Aralık 2011'in ilk dokuz günü dahildir. Tahminde son kayıt ay sonuna gelmiyorsa o ay çıkarılır. Ürün kodu bazında ilk satıştan itibaren son üç takvim ayının ortalaması yukarı yuvarlanır. Aradaki satışsız aylar sıfır sayılır. Daha kısa geçmişte mevcut aylar kullanılır.
+- 85123A için Eylül, Ekim ve Kasım adetleri 2474, 1685 ve 4908. Öneri, tahmin × 1 ay × 1,20 sonucunun yukarı yuvarlanıp mevcut stoktan arındırılmasıyla hesaplanır. Negatif öneri sıfır olur. Bu tarihsel bir senaryodur.
+- stock.csv örnek envanterinde eşit ve eşik altı miktarlar kritik sayılır. Satış CSV’si güncel stok içermez. Ürün bazlı risk için stok miktarı soruda verilmelidir.
+- Tarih aralığı seçimi, ciro ve serbest biçimli tüm ifadeler desteklenmez.
 
-    python3 -m venv .venv
+## Entegrasyon ve test
+
+Python 3.12 ortamında aşağıdaki komutları çalıştır.
+
+    python3.12 -m venv .venv
     source .venv/bin/activate
     python -m pip install -r requirements.txt
-    ollama pull qwen2.5:7b
     python -m unittest -v
-    python agent.py "Hangi ürünlerin stoğu kritik?"
-    python agent.py "En çok satılan 5 ürün hangisi?"
+    python sohbet.py --demo
+    python sohbet.py
 
-Son iki komut canlı denemedir. Araç satırını ilk bölümdeki sonuçla karşılaştır. Grafik birim testi sahte model kullanır. Farklı bir araç çağırma destekli yerel model için SMARTOPS_MODEL ortam değişkenini ayarla.
+Son komut için Ollama’nın 127.0.0.1 üzerinde 11434 portunda çalışması ve qwen2.5:7b modelinin kurulu olması gerekir. SMARTOPS_MODEL ile farklı bir yerel model seçilebilir.
 
-## 3. Kodda izlenecek sıra
+Ebrar, API açılışında bir kez `graph = build_graph()` oluşturup her istek için `graph.invoke({"question": message})["result"]` çağırabilir. Alternatif olarak `chat(message, demo=True)` modeli atlar. Sonuç sözlüğünde tool, data ve answer bulunur. İstemciden dosya yolu alma. Mevcut satış kaynağı proje klasöründeki sabit CSV’dir.
 
-1. agent.py içindeki build_graph soruyu ve prompt.txt içeriğini Ollama'ya gönderir. CSV modelle paylaşılmaz.
-2. valid_call yalnızca tek ve parametresiz check_stock_risk çağrısını kabul eder. Diğer yanıtlar kapsam dışı dalına gider.
-3. execute sayıları doğrudan CSV'den alır. Sevinç ile kesinleştirilecek geçici kural current_stock <= min_stock. Bu liste geleceğe yönelik tahmin içermez.
-4. stock.csv içinde P04 stok miktarını 3 yerine 4 yapıp ilk komutu tekrarla. Monitör listeden çıkmalı. Testlerden önce değeri 3 yap.
-
-## 4. Ekip için entegrasyon önerisi
-
-- Sevinç, check_stock_risk(path) işlevini kendi hesabıyla değiştirebilir. Çıktı stock.csv başlıklarıyla aynı anahtarlara sahip sözlük listesidir. Geçmiş satışlar ayrı tutulur.
-- Ebrar, POST /chat için {"message":"Kritik stoklar hangileri?"} alıp sunucunun kullanıcıya ait yüklemeden belirlediği dosya yoluyla chat(message, path) çağırabilir. İstemciden dosya yolu alma. Yanıt alanları tool (ad veya null), answer (metin) ve data (liste). Bu paket API sunucusu içermez.
-- Sıla, prompt.txt taslağını ve iki örnek soruyu genişletebilir. Özellikle satış, gelecek dönem tahmini ve sipariş sorularında araç çağrılmadığını kontrol edin.
+Python sorudan izin verilen işlem ve girdileri çıkarır. LangGraph, Qwen’in tek parametresiz araç çağrısının işlemle eşleşmesini kontrol eder. Uyuşmazlıkta hesaplama yapılmaz. Ollama bağlantı veya sunucu hatası döndürürse yanıtta kurallı moda geçildiği belirtilir. CSV modele gönderilmez. Otomatik grafik testleri sahte modelle çalışır. Canlı testi ayrıca örnek sorularla yap ve kurallı mod uyarısı olmadığını kontrol et.

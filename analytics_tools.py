@@ -44,14 +44,14 @@ def build_monthly_sales(
     working_df["YearMonth"] = working_df["InvoiceDate"].dt.to_period("M")
 
     if exclude_incomplete_last_month and not working_df.empty:
-        max_period = working_df["YearMonth"].max()
-        max_date = working_df["InvoiceDate"].max()
-        if max_date.day < 15:
-            working_df = working_df[working_df["YearMonth"] < max_period].copy()
+        last = working_df["InvoiceDate"].max()
+        if not last.is_month_end:
+            working_df = working_df[working_df["YearMonth"] < last.to_period("M")]
 
+    # Description can change without a change in product identity.
     monthly_sales = working_df.groupby(
-        ["StockCode", "Description", "YearMonth"], as_index=False
-    )["Quantity"].sum()
+        ["StockCode", "YearMonth"], as_index=False
+    ).agg(Quantity=("Quantity", "sum"), Description=("Description", "last"))
     return monthly_sales
 
 
@@ -68,7 +68,10 @@ def forecast_demand(
             "error": f"StockCode '{code}' not found in monthly sales data.",
         }
 
-    recent_qty = sub.tail(window)["Quantity"]
+    # Include zero-sales months through the last complete dataset month.
+    end = monthly_df["YearMonth"].max()
+    months = pd.period_range(sub["YearMonth"].min(), end, freq="M")
+    recent_qty = sub.set_index("YearMonth")["Quantity"].reindex(months, fill_value=0).tail(window)
     avg_qty = float(recent_qty.mean())
     forecast_qty = int(np.ceil(avg_qty))
 
@@ -76,6 +79,7 @@ def forecast_demand(
         "stock_code": code,
         "description": str(sub["Description"].iloc[-1]),
         "months_observed": int(len(sub)),
+        "forecast_month": str(end + 1),
         "window_used": int(len(recent_qty)),
         "avg_monthly_qty": round(avg_qty, 2),
         "forecast_next_month_qty": forecast_qty,
