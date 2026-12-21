@@ -13,3 +13,4 @@ uploads/
 data/
 *.csv
 !stock.csv
+!demo_stock.csv

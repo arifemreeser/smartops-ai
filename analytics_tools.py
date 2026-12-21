@@ -49,19 +49,21 @@ def build_monthly_sales(
             working_df = working_df[working_df["YearMonth"] < last.to_period("M")]
 
     # Description can change without a change in product identity.
-    monthly_sales = working_df.groupby(
-        ["StockCode", "YearMonth"], as_index=False
-    ).agg(Quantity=("Quantity", "sum"), Description=("Description", "last"))
+    monthly_sales = working_df.groupby(["StockCode", "YearMonth"], as_index=False).agg(
+        Quantity=("Quantity", "sum"), Description=("Description", "last")
+    )
     return monthly_sales
 
 
-def forecast_demand(
-    monthly_df: pd.DataFrame, stock_code: str, window: int = 3
-) -> dict:
+def forecast_demand(monthly_df: pd.DataFrame, stock_code: str, window: int = 3) -> dict:
     code = str(stock_code).strip()
     window = max(1, int(window))
 
     sub = monthly_df[monthly_df["StockCode"] == code].sort_values("YearMonth")
+    return forecast_product(sub, code, monthly_df["YearMonth"].max(), window)
+
+
+def forecast_product(sub, code, end, window=3):
     if sub.empty:
         return {
             "stock_code": code,
@@ -69,9 +71,13 @@ def forecast_demand(
         }
 
     # Include zero-sales months through the last complete dataset month.
-    end = monthly_df["YearMonth"].max()
+
     months = pd.period_range(sub["YearMonth"].min(), end, freq="M")
-    recent_qty = sub.set_index("YearMonth")["Quantity"].reindex(months, fill_value=0).tail(window)
+    recent_qty = (
+        sub.set_index("YearMonth")["Quantity"]
+        .reindex(months, fill_value=0)
+        .tail(window)
+    )
     avg_qty = float(recent_qty.mean())
     forecast_qty = int(np.ceil(avg_qty))
 
@@ -98,6 +104,10 @@ def evaluate_stock_risk(
     if "error" in forecast_res:
         return forecast_res
 
+    return advise_stock(forecast_res, current_stock, lead_time_months, safety_buffer)
+
+
+def advise_stock(forecast_res, current_stock, lead_time_months=1.0, safety_buffer=0.2):
     safe_stock = max(0, int(current_stock))
     lead_time = max(0.1, float(lead_time_months))
     buffer_ratio = max(0.0, float(safety_buffer))
@@ -115,7 +125,9 @@ def evaluate_stock_risk(
     else:
         risk_level = "Low"
 
-    target_stock = int(np.ceil(forecast_qty * lead_time * (1.0 + buffer_ratio)))
+    target_stock = int(
+        np.ceil(round(forecast_qty * lead_time * (1.0 + buffer_ratio), 9))
+    )
     recommended_order_qty = max(0, target_stock - safe_stock)
 
     return {

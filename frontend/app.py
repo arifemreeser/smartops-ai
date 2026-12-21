@@ -172,7 +172,7 @@ def pretty_table(df):
 
 def show_table(df, height=None):
     kwargs = {"height": height} if height else {}
-    st.dataframe(pretty_table(df), hide_index=True, use_container_width=True, **kwargs)
+    st.dataframe(pretty_table(df), hide_index=True, width="stretch", **kwargs)
 
 
 def page_header(section, description):
@@ -217,7 +217,7 @@ def stock_chart(df):
         yaxis=dict(gridcolor="#EAECF0", title="Adet", rangemode="tozero"),
         xaxis=dict(tickangle=-30 if len(visible)>6 else 0),
     )
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     if len(df)>12:
         st.caption("Stok miktarı en yüksek 12 ürün gösteriliyor. Tüm ürünler Stok Analizi ekranında.")
 
@@ -244,7 +244,7 @@ def risk_chart(data):
         legend=dict(orientation="h",xanchor="center",x=.5,y=-.05),
         showlegend=True
     )
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar":False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar":False})
 
 
 def download_table(df, filename):
@@ -286,7 +286,7 @@ with st.sidebar:
         format_func=lambda value: "Örnek stok verisi" if value == SAMPLE
         else f'{st.session_state.datasets[value]["filename"]} · {value[:6]}',
     )
-    if st.button("Verileri yenile", use_container_width=True):
+    if st.button("Verileri yenile", width="stretch"):
         st.rerun()
     try:
         health = api("GET", "/health", timeout=3)
@@ -425,7 +425,7 @@ elif page == "AI Assistant":
     current=st.session_state.get("source_choice", SAMPLE)
     messages=st.session_state.chat_history.setdefault(current,[])
     with st.container(border=True):
-        st.caption("Mevcut Agent kritik stok sorgularını destekliyor. Satış, tahmin ve sipariş araçları eklenene kadar bu sorgular kapsam dışı kalabilir.")
+        st.caption("Stoklar seçili dosyadan, satışlar 2010–2011 arşivinden gelir. Örnek soru • Önümüzdeki 30 günde hangi ürünlerin stokları tükenebilir?")
         demo=st.toggle("Demo modu (LLM olmadan)", value=False)
         if st.button("Bu veri setinin sohbetini temizle"):
             messages.clear()
@@ -433,6 +433,8 @@ elif page == "AI Assistant":
         for item in messages:
             with st.chat_message(item["role"]):
                 st.write(item["text"])
+                if item.get("agents"):
+                    st.caption(" → ".join(item["agents"]))
                 if item.get("tool"):
                     st.caption(f'Kullanılan araç: {item["tool"]}')
                 if item.get("data"):
@@ -448,14 +450,31 @@ elif page == "AI Assistant":
             try:
                 with st.spinner("Agent analiz ediyor..."):
                     result=api("POST","/api/chat",json=payload,timeout=180)
-                messages.append({"role":"assistant","text":result.get("answer","Yanıt alınamadı."),"tool":result.get("tool"),"data":result.get("data",[])})
+                messages.append({"role":"assistant","text":result.get("answer","Yanıt alınamadı."),"tool":result.get("tool"),"agents":result.get("agents"),"data":result.get("data",[])})
             except ApiError as exc:
                 messages.append({"role":"assistant","text":str(exc)})
             st.rerun()
 
 elif page == "Talep Tahmini":
-    page_header("Talep Tahmini", "Gelecek dönem satış ve stok tükenme tahminleri")
-    with st.container(border=True):
-        st.info("Talep tahmini henüz backend'e bağlanmadı. Satış veri seti ve tahmin aracı tamamlandığında bu ekran gerçek tahminleri gösterecek.")
-        st.write("Planlanan analizler:")
-        st.markdown("- Ürün bazında talep tahmini\n- Tahmini stok tükenme süresi\n- Yeniden sipariş önerileri")
+    page_header("Talep Tahmini", "Aralık 2011 için tarihsel senaryo • 30 günlük ay ve %20 güvenlik payı")
+    try:
+        report=api("GET","/api/analytics/forecast",params=dataset_params())
+        rows=report["data"]
+        st.caption("Örnek stok miktarları kullanılıyor." if not dataset_params() else "Yüklenen stoklarla eşleşen ürünler gösteriliyor.")
+        if not rows:
+            st.warning(report["answer"])
+        else:
+            frame=pd.DataFrame(rows)
+            a,b,c=st.columns(3)
+            a.metric("Eşleşen ürün",len(frame))
+            b.metric("30 gün içinde tükenen",(frame.days_left<=30).sum().item())
+            c.metric("Sipariş önerilen",(frame.recommended_order_qty>0).sum().item())
+            if st.checkbox("Yalnızca sipariş önerilenler"):
+                frame=frame[frame.recommended_order_qty>0]
+            names={"stock_code":"Kod","description":"Ürün","current_stock":"Stok","forecast_next_month_qty":"Talep","days_left":"Kalan gün","recommended_order_qty":"Sipariş önerisi"}
+            st.dataframe(frame[list(names)].rename(columns=names),hide_index=True)
+            st.caption(" → ".join(report["agents"]))
+            if "Hesap dışı" in report["answer"]:
+                st.warning(report["answer"].splitlines()[-1])
+    except ApiError as exc:
+        st.error(str(exc))

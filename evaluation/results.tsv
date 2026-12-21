@@ -1,0 +1,21 @@
+question	expected	zero	few
+Kritik stoklar hangileri?	check_stock_risk	check_stock_risk	check_stock_risk
+Stoğu düşük ürünler?	check_stock_risk	check_stock_risk	check_stock_risk
+Hangi ürünlerin stoğu kritik?	check_stock_risk	check_stock_risk	check_stock_risk
+En çok satılan 5 ürün hangisi?	analyze_sales	analyze_sales	analyze_sales
+85123A kaç adet satıldı?	analyze_sales	analyze_sales	analyze_sales
+En çok satan 3 ürün	analyze_sales	analyze_sales	analyze_sales
+85123A talep tahmini	forecast_demand	forecast_demand	forecast_demand
+85099B gelecek ay talep tahmini nedir?	forecast_demand	forecast_demand	forecast_demand
+22197 için talep tahmini	forecast_demand	forecast_demand	forecast_demand
+85123A stok 1000 risk nedir?	evaluate_stock_risk	evaluate_stock_risk	evaluate_stock_risk
+85099B 15000 adet stok yeterli mi?	evaluate_stock_risk	rejected	evaluate_stock_risk
+22197 stok 3000 risk?	evaluate_stock_risk	evaluate_stock_risk	evaluate_stock_risk
+85123A:1000, 85099B:15000	get_batch_stock_report	rejected	get_batch_stock_report
+Toplu rapor 85123A:300, 22197:50	get_batch_stock_report	get_batch_stock_report	get_batch_stock_report
+Önümüzdeki 30 günde hangi ürünlerin stokları tükenebilir?	stockout_30d	stockout_30d	stockout_30d
+30 günlük stok riski nedir?	stockout_30d	rejected	stockout_30d
+Hangi ürünler için yeniden sipariş vermeliyim?	recommend_orders	recommend_orders	recommend_orders
+Sipariş önerileri nelerdir?	recommend_orders	recommend_orders	recommend_orders
+Envanter tahmini	inventory_forecast	inventory_forecast	inventory_forecast
+Tüm ürünler için talep tahmini	inventory_forecast	inventory_forecast	inventory_forecast
