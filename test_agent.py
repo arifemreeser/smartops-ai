@@ -64,3 +64,16 @@ class TestAgent(unittest.TestCase):
                 self.assertIsNone(result["tool"])
                 self.assertEqual(result["data"], [])
         router.invoke.assert_called_once()
+
+def test_retail_analytics_integration(self):
+    from agent import evaluate_retail_stock_risk, get_retail_batch_report
+
+    single = evaluate_retail_stock_risk("85123A", current_stock=1000, lead_time_months=1.0)
+    self.assertIn("risk_level", single)
+    self.assertEqual(single["recommended_order_qty"], 2628)
+
+    batch = get_retail_batch_report([
+        {"stock_code": "85123A", "current_stock": 1000, "lead_time_months": 1.0},
+        {"stock_code": "85099B", "current_stock": 15000, "lead_time_months": 1.0},
+    ])
+    self.assertEqual(batch[0]["risk_level"], "High")

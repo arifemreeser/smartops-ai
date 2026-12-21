@@ -120,3 +120,64 @@ if __name__ == "__main__":
     print("Kurallı demo" if args.demo else "LangGraph + Ollama")
     print("Araç:", result["tool"] or "yok")
     print(result["answer"])
+
+from analytics_tools import (
+    build_monthly_sales,
+    clean_retail_data,
+    evaluate_stock_risk,
+    forecast_demand,
+    get_batch_stock_report,
+)
+
+CLEANED_RETAIL = ROOT / "Online_Retail_Cleaned.csv"
+RAW_RETAIL = ROOT / "Online_Retail.csv"
+_MONTHLY_SALES_CACHE = None
+
+
+def load_retail_monthly_sales(cleaned_path=CLEANED_RETAIL, raw_path=RAW_RETAIL):
+    """Load cleaned retail data if present, otherwise clean raw CSV and build monthly sales."""
+    global _MONTHLY_SALES_CACHE
+    if _MONTHLY_SALES_CACHE is not None:
+        return _MONTHLY_SALES_CACHE
+
+    cleaned_file = Path(cleaned_path)
+    if cleaned_file.exists():
+        import pandas as pd
+        clean_df = pd.read_csv(cleaned_file)
+    else:
+        clean_df = clean_retail_data(str(raw_path), str(cleaned_file))
+
+    _MONTHLY_SALES_CACHE = build_monthly_sales(clean_df)
+    return _MONTHLY_SALES_CACHE
+
+
+def forecast_retail_demand(stock_code: str, window: int = 3):
+    monthly_df = load_retail_monthly_sales()
+    return forecast_demand(monthly_df, stock_code=stock_code, window=window)
+
+
+def evaluate_retail_stock_risk(
+    stock_code: str,
+    current_stock: int,
+    lead_time_months: float = 1.0,
+    safety_buffer: float = 0.2,
+    window: int = 3,
+):
+    monthly_df = load_retail_monthly_sales()
+    return evaluate_stock_risk(
+        monthly_df=monthly_df,
+        stock_code=stock_code,
+        current_stock=current_stock,
+        lead_time_months=lead_time_months,
+        safety_buffer=safety_buffer,
+        window=window,
+    )
+
+
+def get_retail_batch_report(stock_items: list, lead_time_months: float = 1.0):
+    monthly_df = load_retail_monthly_sales()
+    return get_batch_stock_report(
+        monthly_df=monthly_df,
+        stock_items=stock_items,
+        lead_time_months=lead_time_months,
+    )
