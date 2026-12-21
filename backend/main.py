@@ -6,12 +6,12 @@ from uuid import uuid4, UUID
 from fastapi import FastAPI, HTTPException, File, UploadFile
 from pydantic import BaseModel, Field
 
-from agent import chat, check_stock_risk
+from agent import chat, check_stock_risk, STOCK
 
 logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
-STOCK_FILE = ROOT / "stock.csv"
+STOCK_FILE = STOCK
 UPLOAD_DIR = ROOT / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
@@ -259,3 +259,9 @@ def analytics_summary(dataset_id: str | None = None):
             status_code=404,
             detail="Stok dosyası okunamadı."
         )
+
+
+@app.get("/api/analytics/forecast")
+def inventory_forecast(dataset_id: str | None = None):
+    """Deterministic report for the active dataset, independent of chat availability."""
+    return agent_chat(ChatRequest(message="Envanter tahmini",dataset_id=dataset_id,demo=True))

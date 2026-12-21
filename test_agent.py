@@ -12,7 +12,7 @@ class TestAgent(unittest.TestCase):
     def test_demo(self):
         result = chat("Hangi ürünlerin stoğu kritik?", demo=True)
         self.assertEqual(result["tool"], TOOL)
-        self.assertEqual([r["product_id"] for r in result["data"]], ["P03","P04","P01"])
+        self.assertEqual([r["product_id"] for r in result["data"]], ["23166","85123A"])
 
     def test_unsupported(self):
         for q in ["Sipariş ver", "Önümüzdeki ay stok riski nedir?", "Merhaba"]:

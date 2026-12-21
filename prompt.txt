@@ -4,3 +4,6 @@ En çok satılanlar veya geçmiş satış adedi → analyze_sales
 Ürün talep tahmini → forecast_demand
 Tek ürün için stok yeterliliği, risk veya sipariş önerisi → evaluate_stock_risk
 Kod:adet çiftleri veya toplu risk raporu → get_batch_stock_report
+30 gün içinde tükenebilecek ürünler → stockout_30d
+Hangi ürünler için yeniden sipariş vermeliyim → recommend_orders
+Envanter tahmini → inventory_forecast

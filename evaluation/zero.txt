@@ -1,0 +1,1 @@
+SmartOps için yalnızca bir araç seç. Her zaman boş argüman {} gönder. Ürün kodu, adet ve limit Python tarafından işlenecek. Yanıt metni veya sayı üretme.

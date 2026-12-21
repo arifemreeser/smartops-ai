@@ -1,4 +1,5 @@
 """SmartOps terminal sohbeti. Her soru bağımsız değerlendirilir."""
+import os
 import sys
 from agent import build_graph, chat
 
@@ -28,6 +29,6 @@ if __name__ == "__main__":
         print("Kurallı demo • Yapay zekâ kapalı")
         run(lambda question: chat(question, demo=True))
     else:
-        print("Canlı model • LangGraph ve Ollama")
+        print("LangGraph • Qwen CPU" if os.getenv("SMARTOPS_GGUF") else "LangGraph • Ollama")
         graph = build_graph()
         run(lambda question: graph.invoke({"question": question})["result"])
