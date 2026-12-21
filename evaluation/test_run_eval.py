@@ -16,6 +16,8 @@ from evaluation import run_eval
 from prompts.build_prompt import PROMPTS, ROOT, STRATEGIES, build_prompt
 
 HAS_LANGGRAPH = find_spec("langgraph") is not None
+HOLDOUT = Path(run_eval.__file__).parent / "holdout_dataset.json"
+ALL_CRITICAL = ["P03", "P04", "P01"]  # stock.csv'deki kritik ürünler
 GOOD = {"tool": TOOL, "answer": "USB kablo (P03) — 0 adet, eşik 8",
         "data": [dict(product_id="P03", product_name="USB kablo", current_stock=0, min_stock=8)]}
 
@@ -55,18 +57,22 @@ class TestPrompts(unittest.TestCase):
         self.assertTrue(few.startswith(zero))
         self.assertIn("# Örnek kararlar", few)
         self.assertNotIn("# Örnek kararlar", zero)
-        self.assertEqual(build_prompt("baseline"), (ROOT / "prompt.txt").read_text(encoding="utf-8").strip())
+        self.assertIn("# Karar adımları", build_prompt("v2"))
+        # baseline, agent.py'nin modele gönderdiği metnin birebir aynısı olmalı.
+        self.assertEqual(build_prompt("baseline"), (ROOT / "prompt.txt").read_text(encoding="utf-8"))
         for strategy in STRATEGIES:
             self.assertIn(TOOL, build_prompt(strategy))
         with self.assertRaises(ValueError):
             build_prompt("olmayan")
 
     def test_examples_do_not_leak_test_questions(self):
-        # Test soruları few-shot örneklerine sızarsa skor yapay olarak yükselir.
-        examples = (PROMPTS / "examples.md").read_text(encoding="utf-8").casefold()
-        for item in run_eval.load_dataset():
-            with self.subTest(id=item["id"]):
-                self.assertNotIn(item["question"].casefold(), examples)
+        # Test soruları örneklere sızarsa skor yapay olarak yükselir.
+        questions = [s["question"] for s in run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)]
+        for name in ["examples.md", "examples_v2.md"]:
+            examples = (PROMPTS / name).read_text(encoding="utf-8").casefold()
+            for question in questions:
+                with self.subTest(file=name, question=question):
+                    self.assertNotIn(question.casefold(), examples)
 
 
 class TestDataset(unittest.TestCase):
@@ -76,6 +82,12 @@ class TestDataset(unittest.TestCase):
         categories = {s["category"] for s in scenarios}
         for needed in ["normal", "stok sıfır", "aşırı stok", "belirsiz", "eksik veri", "kapsam dışı"]:
             self.assertIn(needed, categories)
+
+    def test_holdout_is_separate(self):
+        golden = {s["question"].casefold() for s in run_eval.load_dataset()}
+        holdout = run_eval.load_dataset(HOLDOUT)
+        self.assertGreaterEqual(len(holdout), 10)
+        self.assertFalse(golden & {s["question"].casefold() for s in holdout})
 
     def test_invalid_dataset(self):
         duplicate = dict(id="A", category="c", question="q", expected_tool=None)
@@ -167,6 +179,28 @@ class TestRun(unittest.TestCase):
             report = md.read_text(encoding="utf-8")
         self.assertIn("## Prompt stratejileri", report)
         self.assertIn("Ortanca süre", report)
+
+    @unittest.skipUnless(HAS_LANGGRAPH, "LangGraph kurulu değil")
+    def test_prompt_swap_through_agent_graph(self):
+        scenarios = [scenario(id="A", question="Kritik stoklar?", expected_products=ALL_CRITICAL),
+                     scenario(id="B", question="Merhaba", expected_tool=None, expected_products=[])]
+        # Arif'in grafiği prompt.txt gönderse de modele seçilen strateji gitmeli.
+        model = FakeModel()
+        system = run_eval.system_with_prompts(model, scenarios, ["zero_shot"], {})
+        self.assertEqual(model.prompts, [build_prompt("zero_shot")])  # "Merhaba" filtreye takıldı
+        self.assertTrue(all(r["passed"] for r in system["zero_shot"]))
+        # compare_prompts'tan sonra filtreli akış modele yeni soru sormaz; cevaplar cache'ten gelir.
+        model, cache = FakeModel(), {}
+        run_eval.compare_prompts(model, scenarios, ["v2"], cache=cache)
+        asked = len(model.prompts)
+        run_eval.system_with_prompts(model, scenarios, ["v2"], cache)
+        self.assertEqual(len(model.prompts), asked)
+        with TemporaryDirectory() as folder:
+            md, js = run_eval.write_report("live", system["zero_shot"], {"zero_shot": []}, folder,
+                                           system_table=system, name="live_holdout", dataset=HOLDOUT)
+            self.assertEqual(md.name, "live_holdout_rapor.md")
+            self.assertIn("holdout_dataset.json", md.read_text(encoding="utf-8"))
+            self.assertEqual(json.loads(js.read_text(encoding="utf-8"))["with_filter"]["zero_shot"]["failed"], [])
 
 
 if __name__ == "__main__":

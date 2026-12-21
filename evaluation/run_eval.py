@@ -249,21 +249,46 @@ def invented_numbers(question, text):
     return sorted(set(re.findall(r"\d+", str(text))) - set(re.findall(r"\d+", question)))
 
 
-def compare_prompts(model, scenarios, strategies=tuple(STRATEGIES), log=None):
+class PromptSwap:
+    """Arif'in agent'ını başka bir promptla çalıştırır, agent.py'ye dokunmadan.
+
+    build_graph modele her zaman prompt.txt'yi gönderir. Bu sarmalayıcı, modele giden system
+    mesajını seçilen stratejinin promptuyla değiştirir. Aynı (prompt, soru) çifti için modeli
+    tekrar çağırmamak üzere cevabı ve süresini cache'te tutar.
+    """
+
+    def __init__(self, model, prompt, cache):
+        self.model, self.prompt, self.cache = model, prompt, cache
+
+    def bind_tools(self, tools):
+        self.router = self.model.bind_tools(tools)
+        return self
+
+    def invoke(self, messages):
+        key = (self.prompt, messages[-1][1])
+        if key not in self.cache:
+            start = time.perf_counter()
+            message = self.router.invoke([("system", self.prompt), *messages[1:]])
+            self.cache[key] = (message, round(time.perf_counter() - start, 1))
+        return self.cache[key][0]
+
+
+def compare_prompts(model, scenarios, strategies=tuple(STRATEGIES), log=None, cache=None):
     """Her prompt stratejisini kelime filtresi olmadan doğrudan modelde dener.
 
     Böylece yalnızca promptun etkisi ölçülür. Bozuk veri senaryolarında da doğru karar
     'aracı çağır'dır; hata, araç çalıştıktan sonra gelir. Her cevabın süresi de kaydedilir.
     """
-    router = model.bind_tools(agent_tool_schemas())
+    cache = {} if cache is None else cache
+    tools = agent_tool_schemas()
     table = {}
     for strategy in strategies:
         prompt = build_prompt(strategy)
+        router = PromptSwap(model, prompt, cache).bind_tools(tools)
         rows = []
         for scenario in scenarios:
-            start = time.perf_counter()
             message = router.invoke([("system", prompt), ("human", scenario["question"])])
-            seconds = round(time.perf_counter() - start, 1)
+            seconds = cache[(prompt, scenario["question"])][1]
             calls = list(getattr(message, "tool_calls", None) or [])
             got = TOOL if valid_call(calls) else None
             rows.append(dict(id=scenario["id"], category=scenario["category"],
@@ -277,6 +302,15 @@ def compare_prompts(model, scenarios, strategies=tuple(STRATEGIES), log=None):
     return table
 
 
+def system_with_prompts(model, scenarios, strategies, cache):
+    """Her stratejiyi Arif'in kelime filtresi ve LangGraph akışıyla birlikte (uçtan uca) çalıştırır.
+
+    compare_prompts'tan sonra çağrılırsa modele yeni soru gitmez; cevaplar cache'ten gelir.
+    """
+    return {strategy: run_scenarios(scenarios, make_runner(PromptSwap(model, build_prompt(strategy), cache)))
+            for strategy in strategies}
+
+
 def prompt_summary(rows):
     # Süre için ortanca kullanılır: ilk çağrı promptu ilk kez işlediği için çok yavaştır ve ortalamayı bozar.
     return dict(correct=sum(r["ok"] for r in rows), total=len(rows),
@@ -287,17 +321,26 @@ def prompt_summary(rows):
 
 # ---------------------------------------------------------------- rapor
 
-def prompt_lines(prompt_table):
+def prompt_lines(prompt_table, system_table=None):
     strategies = list(prompt_table)
+    system_table = system_table or {}
     lines = ["", "## Prompt stratejileri", "",
-             "Kelime filtresi olmadan soru doğrudan modele sorulur; yalnızca promptun etkisi ölçülür.", "",
-             "| Strateji | Doğru araç | Geçersiz araç çağrısı | Sayı uydurma şüphesi | Ortanca süre | "
-             "Prompt uzunluğu |", "|---|---|---|---|---|---|"]
+             "- **Tek başına:** soru kelime filtresi olmadan doğrudan modele sorulur; yalnızca promptun etkisi.",
+             "- **Filtreyle birlikte:** strateji Arif'in agent'ında (kelime filtresi + LangGraph + araç) "
+             "uçtan uca çalışır; genel başarı.", "",
+             "| Strateji | Tek başına: doğru araç | Filtreyle birlikte | Geçersiz araç çağrısı | "
+             "Sayı uydurma şüphesi | Ortanca süre | Prompt uzunluğu |", "|---|---|---|---|---|---|---|"]
     for strategy in strategies:
         s = prompt_summary(prompt_table[strategy])
-        lines.append(f"| {strategy} | {pct(s['correct'], s['total'])} | {s['invalid']} | {s['invented']} | "
-                     f"{s['median_seconds']} sn | {len(build_prompt(strategy))} karakter |")
-    lines += ["", "| ID | Kategori | Beklenen | " + " | ".join(strategies) + " |",
+        system = system_table.get(strategy)
+        combined = pct(*summarize(system)["Genel başarı"]) if system else "—"
+        lines.append(f"| {strategy} | {pct(s['correct'], s['total'])} | {combined} | {s['invalid']} | "
+                     f"{s['invented']} | {s['median_seconds']} sn | {len(build_prompt(strategy))} karakter |")
+    if system_table:
+        lines += ["", "Filtreyle birlikte kaybedilen senaryolar:", ""]
+        lines += [f"- {strategy}: {', '.join(r['id'] for r in results if not r['passed']) or 'yok'}"
+                  for strategy, results in system_table.items()]
+    lines += ["", "Tek başına kararlar:", "", "| ID | Kategori | Beklenen | " + " | ".join(strategies) + " |",
               "|---|---|---|" + "---|" * len(strategies)]
     for rows in zip(*prompt_table.values()):
         cells = [f"{'✓' if r['ok'] else '✗'} {r['got'] or 'yok'}" for r in rows]
@@ -306,18 +349,23 @@ def prompt_lines(prompt_table):
     return lines
 
 
-def write_report(mode, results, prompt_table=None, out=REPORTS, model_name=None):
-    """Markdown raporu ve ayrıntılı JSON sonuçlarını yazar; iki dosyanın yolunu döndürür."""
+def write_report(mode, results, prompt_table=None, out=REPORTS, model_name=None, system_table=None,
+                 name=None, dataset=DATASET):
+    """Markdown raporu ve ayrıntılı JSON sonuçlarını yazar; iki dosyanın yolunu döndürür.
+
+    name verilmezse dosya adı moddan gelir: demo_rapor.md, live_rapor.md ...
+    """
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    name = name or mode
     summary = summarize(results)
     lines = [f"# SmartOps değerlendirme raporu — {mode} modu", "",
              f"- Tarih: {date.today().isoformat()}",
-             f"- Senaryo sayısı: {len(results)}",
+             f"- Veri seti: {Path(dataset).name} ({len(results)} senaryo)",
              f"- Mod: {MODES[mode]}"]
     if model_name:
         lines.append(f"- Model: {model_name}")
-    lines += ["", "## Özet", "", "| Ölçüt | Sonuç |", "|---|---|"]
+    lines += ["", "## Özet: sistem bugünkü haliyle", "", "| Ölçüt | Sonuç |", "|---|---|"]
     lines += [f"| {label} | {pct(*value)} |" for label, value in summary.items()]
     lines += ["", "## Kategorilere göre", "", "| Kategori | Geçen |", "|---|---|"]
     lines += [f"| {category} | {pct(*value)} |" for category, value in by_category(results).items()]
@@ -333,17 +381,20 @@ def write_report(mode, results, prompt_table=None, out=REPORTS, model_name=None)
     lines += [f"- **{r['id']}** ({r['category']}) “{r['question']}” — {' '.join(r['reasons'])}"
               for r in failed] or ["Yok."]
     if prompt_table:
-        lines += prompt_lines(prompt_table)
-    md = out / f"{mode}_rapor.md"
+        lines += prompt_lines(prompt_table, system_table)
+    md = out / f"{name}_rapor.md"
     md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    js = out / f"{mode}_sonuclar.json"
-    js.write_text(json.dumps(dict(mode=mode, date=date.today().isoformat(), model=model_name,
-                                  summary=summary, results=results, prompts=prompt_table),
+    systems = {strategy: dict(summary=summarize(rs), failed=[r["id"] for r in rs if not r["passed"]])
+               for strategy, rs in (system_table or {}).items()}
+    js = out / f"{name}_sonuclar.json"
+    js.write_text(json.dumps(dict(mode=mode, date=date.today().isoformat(), dataset=Path(dataset).name,
+                                  model=model_name, summary=summary, results=results, prompts=prompt_table,
+                                  with_filter=systems or None),
                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return md, js
 
 
-def print_results(mode, results, prompt_table=None):
+def print_results(mode, results, prompt_table=None, system_table=None):
     print(f"SmartOps değerlendirme • {mode} modu: {MODES[mode]}\n")
     for r in results:
         print(f"{'✓' if r['passed'] else '✗'} {r['id']}  {r['category']:<12} {r['question']}")
@@ -353,10 +404,12 @@ def print_results(mode, results, prompt_table=None):
     for label, value in summarize(results).items():
         print(f"{label:<30} {pct(*value)}")
     if prompt_table:
-        print("\nPrompt stratejileri (doğrudan model, kelime filtresi yok):")
+        print("\nPrompt stratejileri:")
         for strategy, rows in prompt_table.items():
             s = prompt_summary(rows)
-            print(f"  {strategy:<10} doğru araç {pct(s['correct'], s['total'])} · "
+            system = (system_table or {}).get(strategy)
+            combined = pct(*summarize(system)["Genel başarı"]) if system else "—"
+            print(f"  {strategy:<10} tek başına {pct(s['correct'], s['total'])} · filtreyle birlikte {combined} · "
                   f"geçersiz çağrı {s['invalid']} · sayı uydurma şüphesi {s['invented']} · "
                   f"ortanca {s['median_seconds']} sn")
 
@@ -368,18 +421,27 @@ def main(argv=None):
     parser.add_argument("--out", default=REPORTS, help="Raporların yazılacağı klasör")
     args = parser.parse_args(argv)
     scenarios = load_dataset(args.dataset)
+    # Varsayılan dışındaki veri setleri ayrı dosyaya yazılır: live_holdout_dataset_rapor.md gibi.
+    name = args.mode if Path(args.dataset).resolve() == DATASET else f"{args.mode}_{Path(args.dataset).stem}"
     log = (lambda message: print(message, flush=True)) if args.mode == "live" else None
+    prompt_table = system_table = None
     try:
         model = make_model(args.mode, scenarios)
-        if log:
-            log(f"Canlı ölçüm: {len(scenarios)} senaryo uçtan uca, sonra {len(STRATEGIES)} prompt stratejisi.")
-        results = run_scenarios(scenarios, make_runner(model), log)
-        prompt_table = compare_prompts(model, scenarios, log=log) if args.mode == "live" else None
+        if args.mode == "live":
+            log(f"Canlı ölçüm: {len(STRATEGIES)} prompt stratejisi × {len(scenarios)} senaryo, "
+                "sonra aynı cevaplarla filtreli uçtan uca akış.")
+            cache = {}
+            prompt_table = compare_prompts(model, scenarios, log=log, cache=cache)
+            system_table = system_with_prompts(model, scenarios, STRATEGIES, cache)
+            results = system_table["baseline"]  # sistem bugünkü haliyle: Arif'in prompt.txt'si
+        else:
+            results = run_scenarios(scenarios, make_runner(model))
     except ImportError as exc:
         parser.exit(1, f"{exc} — .venv içinde requirements.txt paketlerini kur ya da --mode demo kullan.\n")
-    print_results(args.mode, results, prompt_table)
+    print_results(args.mode, results, prompt_table, system_table)
     model_name = os.getenv("SMARTOPS_MODEL", "qwen2.5:7b") if args.mode == "live" else None
-    md, js = write_report(args.mode, results, prompt_table, args.out, model_name)
+    md, js = write_report(args.mode, results, prompt_table, args.out, model_name, system_table, name,
+                          args.dataset)
     print(f"\nRapor: {md}\nAyrıntılı sonuçlar: {js}")
     return results
 

@@ -1,10 +1,10 @@
 # SmartOps değerlendirme raporu — demo modu
 
 - Tarih: 2026-12-21
-- Senaryo sayısı: 20
+- Veri seti: golden_dataset.json (20 senaryo)
 - Mod: Model yok; yalnızca Arif'in kelime filtresi (kurallı demo).
 
-## Özet
+## Özet: sistem bugünkü haliyle
 
 | Ölçüt | Sonuç |
 |---|---|

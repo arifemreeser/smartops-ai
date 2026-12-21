@@ -1,6 +1,7 @@
 {
   "mode": "mock",
   "date": "2026-12-21",
+  "dataset": "golden_dataset.json",
   "model": null,
   "summary": {
     "Genel başarı": [
@@ -388,5 +389,6 @@
       "error": ""
     }
   ],
-  "prompts": null
+  "prompts": null,
+  "with_filter": null
 }

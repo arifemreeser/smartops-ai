@@ -1,10 +1,10 @@
 # SmartOps değerlendirme raporu — mock modu
 
 - Tarih: 2026-12-21
-- Senaryo sayısı: 20
+- Veri seti: golden_dataset.json (20 senaryo)
 - Mod: Sahte 'kusursuz' model + gerçek LangGraph akışı. Kalan hatalar modelden değil koddan gelir.
 
-## Özet
+## Özet: sistem bugünkü haliyle
 
 | Ölçüt | Sonuç |
 |---|---|

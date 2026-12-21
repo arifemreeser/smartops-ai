@@ -10,19 +10,27 @@ Agent'ın ana talimatı (system prompt) burada parçalara bölünmüş olarak du
 | `rules.md` | Veri uydurmama, araç çağırma ve yanıt formatı kuralları |
 | `tools.md` | Hangi soruda araç çağrılır; henüz araç olmayan konular |
 | `examples.md` | Örnek soru ve karar çiftleri (few-shot) |
+| `rules_v2.md`, `tools_v2.md`, `examples_v2.md` | v2 parçaları |
 | `build_prompt.py` | Parçaları birleştirip strateji üretir |
 
-## Üç strateji
+## Stratejiler
 
 | Strateji | İçerik |
 |---|---|
 | `baseline` | Arif'in kök klasördeki `prompt.txt` dosyası. Karşılaştırma için okunur, değiştirilmez. |
 | `zero_shot` | system + rules + tools (örneksiz) |
 | `few_shot` | system + rules + tools + examples (örnekli) |
+| `v2` | system + rules_v2 + tools_v2 + examples_v2 |
+
+v2, few_shot'ın canlı ölçümdeki hatalarına göre yazıldı:
+
+- Aşırı temkin azaltıldı. "Emin değilsen çağırma" kuralı kaldırıldı. Yerine "büyük harf ve Türkçe karaktersiz yazım normal sorudur" kuralı ve kritik stok için eş anlamlılar listesi eklendi.
+- Dört karar adımı eklendi: işlem mi, gelecek mi, tek ürün mü, liste dışı mı? Birine "evet" çıkarsa araç çağrılmaz.
+- Örnekler dengelendi: 7 "çağır", 9 "çağırma".
 
 Birleşmiş promptu görmek için repo kök klasöründen:
 
-    python3 -m prompts.build_prompt few_shot
+    python3 -m prompts.build_prompt v2
 
 ## Değişiklik yaparken
 

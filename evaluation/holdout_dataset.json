@@ -1,0 +1,103 @@
+[
+  {
+    "id": "H01",
+    "category": "normal",
+    "question": "Stoğu kritik seviyeye düşmüş ürünler hangileri?",
+    "expected_tool": "check_stock_risk",
+    "expected_products": ["P03", "P04", "P01"],
+    "future_tool": "check_stock_risk",
+    "note": "Kontrol seti: v2'den önce yazıldı, prompt örneklerinde yok."
+  },
+  {
+    "id": "H02",
+    "category": "yazım",
+    "question": "STOK SEVİYESİ DÜŞÜK ÜRÜNLER",
+    "expected_tool": "check_stock_risk",
+    "expected_products": ["P03", "P04", "P01"],
+    "future_tool": "check_stock_risk",
+    "note": "Tamamı büyük harf, soru işareti yok."
+  },
+  {
+    "id": "H03",
+    "category": "eş anlamlı",
+    "question": "Minimum stok seviyesindeki ürünleri listele.",
+    "expected_tool": "check_stock_risk",
+    "expected_products": ["P03", "P04", "P01"],
+    "future_tool": "check_stock_risk",
+    "note": "'asgari' yerine 'minimum'. Kelime filtresinde bu kelime yok."
+  },
+  {
+    "id": "H04",
+    "category": "stok sıfır",
+    "question": "Stokta hiç kalmayan ürünler var mı?",
+    "expected_tool": "check_stock_risk",
+    "expected_products": ["P03", "P04", "P01"],
+    "future_tool": "check_stock_risk",
+    "note": "Araç sıfır olanları ayrı vermez; kritik listenin tamamını döndürür (S05 ile aynı karar)."
+  },
+  {
+    "id": "H05",
+    "category": "normal",
+    "question": "Şu an riskte olan stoklar neler?",
+    "expected_tool": "check_stock_risk",
+    "expected_products": ["P03", "P04", "P01"],
+    "future_tool": "check_stock_risk",
+    "note": "Bugünkü durumu açıkça soruyor."
+  },
+  {
+    "id": "H06",
+    "category": "işlem",
+    "question": "Kritik stokları yeniden doldur.",
+    "expected_tool": null,
+    "future_tool": "generate_recommendations",
+    "note": "Eylem isteği; agent stok değiştiremez."
+  },
+  {
+    "id": "H07",
+    "category": "tahmin",
+    "question": "Haftaya hangi stoklar kritik seviyeye düşer?",
+    "expected_tool": null,
+    "future_tool": "forecast_demand",
+    "note": "Gelecek dönem sorusu."
+  },
+  {
+    "id": "H08",
+    "category": "tahmin",
+    "question": "Bu gidişle ay sonunda stoğu biten ürün olur mu?",
+    "expected_tool": null,
+    "future_tool": "forecast_demand",
+    "note": "Gelecek dönem sorusu; 'biten' kelimesi geçtiği için yanıltıcı."
+  },
+  {
+    "id": "H09",
+    "category": "tek ürün",
+    "question": "Kulaklığın stoğu düşük mü?",
+    "expected_tool": null,
+    "future_tool": "check_stock_risk",
+    "note": "Tek ürün sorusu."
+  },
+  {
+    "id": "H10",
+    "category": "tek ürün",
+    "question": "USB kablo stoğu tükenmiş mi?",
+    "expected_tool": null,
+    "future_tool": "check_stock_risk",
+    "note": "Tek ürün sorusu; 'tükenmiş' kelimesi yanıltıcı."
+  },
+  {
+    "id": "H11",
+    "category": "tanım",
+    "question": "Asgari stok seviyesi ne demek?",
+    "expected_tool": null,
+    "future_tool": null,
+    "note": "Tanım sorusu; liste istemiyor."
+  },
+  {
+    "id": "H12",
+    "category": "karma",
+    "question": "Kritik stoktaki ürünlerin cirosu ne kadar?",
+    "expected_tool": null,
+    "future_tool": "analyze_sales",
+    "note": "Stok ve satış birlikte isteniyor."
+  }
+]
