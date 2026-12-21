@@ -1,19 +1,12 @@
 """SmartOps terminal sohbeti. Her soru bağımsız değerlendirilir."""
 import sys
-from agent import TOOL, build_graph, chat, check_stock_risk
+from agent import build_graph, chat
 
 
 def run(ask):
-    expected = check_stock_risk()
-    for question, tool in [("Hangi ürünlerin stoğu kritik?", TOOL),
-                           ("En çok satılan 5 ürün hangisi?", None)]:
-        print(question, flush=True)
-        result = ask(question)
-        print("Araç:", result["tool"] or "yok")
-        print(result["answer"])
-        if result["tool"] != tool or result["data"] != (expected if tool else []):
-            raise RuntimeError(f"Kontrol başarısız. Beklenen araç = {tool}, sonuç = {result}")
-    print("İki kontrol de geçti. Kendi sorunu yazabilir veya çıkmak için Enter'a basabilirsin.")
+    print("Örnekler • Kritik stoklar? | En çok satılan 5 ürün hangisi?")
+    print("85123A talep tahmini | 85123A stok 1000 risk nedir? | 85123A:1000, 85099B:15000")
+    print("Çıkmak için Enter'a bas.")
     while True:
         try:
             question = input("Sen > ").strip()
@@ -21,7 +14,11 @@ def run(ask):
             return
         if not question or question.lower() in {"exit", "çıkış"}:
             return
-        result = ask(question)
+        try:
+            result = ask(question)
+        except (ValueError, OSError) as exc:
+            print("Veri hatası —", exc)
+            continue
         print("Araç:", result["tool"] or "yok")
         print(result["answer"])
 
