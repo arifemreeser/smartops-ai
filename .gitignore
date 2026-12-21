@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+uploads/
+data/
+*.csv
+!stock.csv
+
+!Online_Retail_Cleaned.csv
