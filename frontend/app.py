@@ -432,7 +432,8 @@ elif page == "AI Assistant":
             st.rerun()
         for item in messages:
             with st.chat_message(item["role"]):
-                st.write(item["text"])
+                # Markdown tek satır sonunu boşluk sayar; her satır ayrı görünsün diye sert satır sonu.
+                st.markdown(item["text"].replace("\n", "  \n"))
                 if item.get("agents"):
                     st.caption(" → ".join(item["agents"]))
                 if item.get("tool"):
