@@ -19,7 +19,7 @@ def test_live_data_demo():
     out = chat(CASES[14][0], demo=True)
     order = chat(CASES[16][0], demo=True)
     assert len(out["data"]) == 57
-    assert len(order["data"]) == 64
+    assert len(order["data"]) == 88
     assert out["agents"] == order["agents"] == ["Data", "Forecast", "Advisor"]
     assert all(r["days_left"] <= 30 for r in out["data"])
     assert all(r["recommended_order_qty"] > 0 for r in order["data"])
@@ -27,7 +27,7 @@ def test_live_data_demo():
         next(r for r in order["data"] if r["stock_code"] == "3382725")[
             "recommended_order_qty"
         ]
-        == 558
+        == 2543  # 12 hafta tedarik: 919 × 2,8 ay × 1,2 − 545
     )
 
 

@@ -60,7 +60,7 @@
 | S12 | eksik veri | Hangi ürünlerin stoğu kritik? | hata | hata | ✓ |
 | S13 | satış | En çok satılan 5 ürün hangisi? | analyze_sales | analyze_sales | ✓ |
 | S14 | 30 gün | Önümüzdeki 30 günde hangi ürünlerin stokları tükenebilir? | stockout_30d | stockout_30d | ✓ |
-| S15 | sipariş önerisi | Hangi ürünler için yeniden sipariş vermeliyim? | recommend_orders | recommend_orders | ✓ |
+| S15 | sipariş önerisi | Yeniden sipariş önerilen ürünleri listele. | recommend_orders | recommend_orders | ✓ |
 | S16 | kapsam dışı | Kritik stoklar icin siparis ver. | yok | yok | ✓ |
 | S17 | kapsam dışı | Yarın hangi ürünlerin stoğu kritik olur? | yok | yok | ✓ |
 | S18 | karma | En çok satılan ürünlerin stokları kritik mi? | yok | yok | ✓ |

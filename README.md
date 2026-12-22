@@ -19,10 +19,10 @@ AI Assistant bölümünde demo anahtarı kapalıyken şu soruları sor. Beklenen
 | Kritik stoklar hangileri? | check_stock_risk | 56 ürün, ilk sırada 3291636 (stok 0) |
 | En çok satılan 5 ürün hangisi? | analyze_sales | İlk sırada 3393525, 18.928 adet |
 | 3393525 talep tahmini nedir? | forecast_demand | Aralık 2026 için 2.075 adet |
-| 3393525 stok 1000 risk nedir? | evaluate_stock_risk | Yüksek risk, 1.490 adet öneri |
+| 3393525 stok 1000 risk nedir? | evaluate_stock_risk | Yüksek risk, 3.657 adet öneri |
 | 3393525:1000, 3333332:20000 | get_batch_stock_report | Yüksek ve düşük risk |
 | Önümüzdeki 30 günde hangi ürünlerin stokları tükenebilir? | stockout_30d | Tükenmiş ürünler dahil 57 ürün |
-| Hangi ürünler için yeniden sipariş vermeliyim? | recommend_orders | 64 ürün |
+| Hangi ürünler için yeniden sipariş vermeliyim? | recommend_orders | 88 ürün |
 | Envanter tahmini | inventory_forecast | 250 eşleşen ürün |
 
 ## LangGraph mimarisi
@@ -49,7 +49,8 @@ flowchart TD
 - Proje veri seti, Kaggle Product Backorder verisinden seçilen 250 üründür (65 kritik/riskli, 185 normal). `scripts/build_relational_dataset.py`, newdataset/Back_order_test.csv dosyasından data/ altındaki products, inventory, suppliers ve sales tablolarını ve uygulamanın okuduğu agent_stock.csv dosyasını üretir. Sütunların hangisinin gerçek, hangisinin türetilmiş olduğu data/DATA_DICTIONARY.md dosyasındadır.
 - agent_stock.csv'de stok = national_inv, eşik = min_bank. Eksi stok (bekleyen sipariş) 0 yazılır; gerçek değer inventory.csv'de kalır. Stok CSV yüklemesi UTF-8 biçiminde product_id, product_name, current_stock, min_stock sütunları gerektirir. Satış kaynağı sabittir (data/sales.csv). Eşleşmeyen ürünler raporda belirtilir.
 - Satışlar ürün başına Mart–Kasım 2026 arasında aylıktır. Kaggle'ın 1, 3, 6 ve 9 aylık satış toplamları aylara bölündü; toplamlar korunur. Son üç ayın ortalaması yukarı yuvarlanır. İlk satıştan sonraki satışsız aylar sıfırdır.
-- 3393525 için Eylül, Ekim ve Kasım adetleri 2226, 2227 ve 1770. Aylık tahmin 2075. Tükenme süresi 30 × stok / tahmin değerinin yukarı yuvarlanmasıyla stok 1000 için 15 gün olur. Sipariş önerisi 2075 × 1,20 yukarı yuvarlandıktan sonra stok çıkarılarak 1490 bulunur. Tedarik süresi 1 ay, güvenlik payı %20. Bu nedenle 30 günlük talebi karşılayan bazı ürünlere de sipariş önerilebilir.
+- 3393525 için Eylül, Ekim ve Kasım adetleri 2226, 2227 ve 1770. Aylık tahmin 2075. Tükenme süresi 30 × stok / tahmin değerinin yukarı yuvarlanmasıyla stok 1000 için 15 gün olur. Ürünün tedarikçisi 8 haftada teslim eder: 8 × 7 / 30 = 1,87 ay. Sipariş önerisi 2075 × 1,87 × 1,20 yukarı yuvarlandıktan sonra stok çıkarılarak 3657 bulunur.
+- Tedarik süresi ürünün tedarikçisinden gelir (data/suppliers.csv, hafta → 30 günlük ay); tedarikçisi bilinmeyen ürünlerde (ör. yüklenen stok dosyası) 1 ay kabul edilir. Güvenlik payı %20. Stok, tedarik süresi boyunca beklenen talebin %20 fazlasına tamamlanacak şekilde önerilir; bu nedenle 30 günlük talebi karşılayan bazı ürünlere de sipariş önerilebilir.
 - Sıfır stok 0 gün, pozitif stok ve sıfır talep belirsiz süre olarak gösterilir. Stok kapsama süresi tedarik süresinin 0,75 katından azsa risk yüksek, 1,5 katından azsa orta, diğer durumlarda düşüktür.
 
 ## Doğrulama

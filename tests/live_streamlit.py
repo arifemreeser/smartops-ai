@@ -7,7 +7,7 @@ at = AppTest.from_file(
 print("start", at.exception, at.error)
 at.radio[0].set_value("Talep Tahmini").run()
 print("forecast", at.exception, at.error, [r.value for r in at.metric])
-assert [r.value for r in at.metric] == ["250", "57", "64"]
+assert [r.value for r in at.metric] == ["250", "57", "88"]
 at.radio[0].set_value("AI Assistant").run()
 for q, expected in [
     ("En çok satılan 5 ürün hangisi?", "analyze_sales"),

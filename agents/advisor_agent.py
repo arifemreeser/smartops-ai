@@ -1,9 +1,27 @@
+import csv
+from functools import lru_cache
 from math import ceil
+from pathlib import Path
+
 from analytics_tools import advise_stock
+
+SUPPLIERS = Path(__file__).resolve().parents[1] / "data" / "suppliers.csv"
+DEFAULT_LEAD_MONTHS = 1.0  # tedarikçisi bilinmeyen ürün (ör. yüklenen stok dosyası)
+
+
+@lru_cache(maxsize=2)
+def lead_times(path=SUPPLIERS):
+    """sku → tedarik süresi (ay). Kaggle lead_time haftadır; 30 günlük ayla çevrilir (8 hafta → 1,87 ay)."""
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as file:
+            return {r["sku"]: round(float(r["lead_time"]) * 7 / 30, 2) for r in csv.DictReader(file)}
+    except (OSError, KeyError, ValueError):
+        return {}
 
 
 def advise(state):
     """Apply the same order policy to single, batch and inventory queries."""
+    leads = lead_times()
     rows = []
     for row in state["rows"]:
         if "error" in row:
@@ -11,7 +29,7 @@ def advise(state):
             continue
         stock = row["current_stock"]
         qty = row["forecast_next_month_qty"]
-        rec = advise_stock(row, stock)
+        rec = advise_stock(row, stock, leads.get(row["stock_code"], DEFAULT_LEAD_MONTHS))
         rec["days_left"] = 0 if not stock else ceil(stock * 30 / qty) if qty else None
         rows.append(rec)
     rows.sort(
@@ -41,7 +59,7 @@ def report(tool, rows):
     lines = [f"{title} • {len(valid)} ürün"]
     if valid:
         lines.append(
-            f"{valid[0]['forecast_month']} tahmini • 30 günlük ay, 1 ay tedarik, %20 güvenlik payı."
+            f"{valid[0]['forecast_month']} tahmini • 30 günlük ay, tedarik süresi tedarikçiden (bilinmiyorsa 1 ay), %20 güvenlik payı."
         )
     for r in valid[:50]:
         days = r["days_left"]
