@@ -199,7 +199,7 @@ def _parse_request(question):
         ):
             return OUT, {}
         if not numbers and has(
-            r"yeniden sipariş|sipariş (öner|vermel)|sipariş ver\w* gereken|hangi ürün.*sipariş"
+            r"yeniden sipariş|sipariş (öner|vermel)|sipariş ver\w* gereken|hangi ürün.*sipariş|sipariş listesi"
         ):
             return ORDER, {}
         if not numbers and has(r"envanter\w*.*tahmin|(?:tüm|bütün) ürün\w*.*tahmin"):
@@ -231,7 +231,7 @@ def _parse_request(question):
         return BATCH, {"stock_items": pairs}
     if re.search(r"\d,\d", q):
         return None, AMOUNT_FORMAT
-    if has(r"en çok sat|en fazla sat|çok satan|top \d+"):
+    if has(r"en çok sat|en fazla sat|çok satan|top \d+|en (?:yüksek|iyi) sat|sat\w* en yüksek"):
         if has(r"sto[kğ]|risk|tahmin"):
             return None, HELP
         nums = re.findall(r"\d+", q)
@@ -268,7 +268,7 @@ def _parse_request(question):
             return SALES, args
     elif (
         (has(r"\bsto[kğ]") or has(r"\bürün|seviye"))
-        and (has(r"kritik|risk|düşük|tüken|bitmiş|biten|azal|asgari|minimum|eşi[kğ]|altında|yetersiz|kalma|sıfır")
+        and (has(r"kritik|risk|düşük|tüken|bitmiş|biten|azal|\baz kal|asgari|minimum|eşi[kğ]|altında|yetersiz|kalma|sıfır")
              or has(r"sto[kğ]\w*\s+(?:olmayan|yok)\b"))
         and not has(r"tahmin|gelecek|önümüzdeki|olacak|olur\b|sat[ıi]|sipariş|kaç gün|\d")
     ):

@@ -7,7 +7,9 @@ Agent'ın sekiz araçtan doğru olanı seçip seçmediğini, yanıt formatına u
 | Dosya | Ne işe yarar |
 |---|---|
 | `golden_dataset.json` | 34 sabit test senaryosu (sekiz aracın hepsi + araç gerektirmeyen sorular) |
-| `holdout_dataset.json` | 21 soruluk kontrol seti; her prompt sürümünden önce yazıldı, prompt ayarlarken bakılmaz |
+| `holdout_dataset.json` | Kontrol seti v1 (21 soru). Promptlardan önce yazıldı; ilk canlı ölçümden sonra açıkları kapatıldı, artık geliştirme verisi |
+| `holdout_v2_dataset.json` | Kontrol seti v2 (21 soru). v1 düzeltmelerinden önce yazılıp donduruldu; ilk ölçümden sonra açıkları kapatıldı, artık geliştirme verisi |
+| `holdout_v3_dataset.json` | Kontrol seti v3 (21 soru). v2 ölçüldükten sonra, v2 düzeltmelerinden önce yazılıp donduruldu; ilk ölçümden sonra açıkları kapatıldı, artık geliştirme verisi |
 | `run_eval.py` | Senaryoları çalıştırır, puanlar, rapor yazar |
 | `test_run_eval.py` | Scriptin ve prompt kütüphanesinin testleri (internet ve Ollama gerekmez) |
 | `reports/` | Üretilen raporlar: `<mod>_rapor.md` ve `<mod>_sonuclar.json` |
@@ -19,27 +21,44 @@ Repo kök klasöründen:
     .venv/bin/python -m evaluation.run_eval --mode demo
     .venv/bin/python -m evaluation.run_eval --mode mock
     .venv/bin/python -m evaluation.run_eval --mode live
-    .venv/bin/python -m evaluation.run_eval --mode live --dataset evaluation/holdout_dataset.json
+    .venv/bin/python -m evaluation.run_eval --mode live --dataset evaluation/holdout_v3_dataset.json
+    .venv/bin/python -m evaluation.run_eval --mode live --strategies baseline --dataset evaluation/holdout_v3_dataset.json
     .venv/bin/python -m evaluation.run_eval --mode live --strategies v4_few_shot v5_few_shot
     .venv/bin/python -m unittest discover -s . -p "test_*.py"
 
-Kontrol setinin raporu ayrı dosyaya yazılır: `live_holdout_dataset_rapor.md`. Canlı modda varsayılan olarak `baseline`, `v5_zero_shot` ve `v5_few_shot` denenir; `--strategies` ile başka strateji seçilebilir, `baseline` her zaman eklenir.
+Kontrol setinin raporu ayrı dosyaya yazılır, ör. `live_holdout_v3_dataset_rapor.md`. Canlı modda varsayılan olarak `baseline`, `v5_zero_shot` ve `v5_few_shot` denenir; `--strategies` ile başka strateji seçilebilir, `baseline` her zaman eklenir.
 
 ## Canlı ölçüm sonuçları (Qwen 2.5 7B, 22.12.2026)
+
+Ölçümler sırayla yapıldı. Her yeni kontrol seti, bir önceki setin açıklarını kapatan düzeltmeden önce yazılıp donduruldu ve ilk kez o düzeltmeden sonraki kodla ölçüldü. Bir setin hatalarına bakılarak kural düzeltildikten sonra o set geliştirme verisi olur; sonraki sonuçları görülmemiş ölçüm sayılmaz.
 
 | Rapor | Ne ölçüldü | Sistem, uçtan uca |
 |---|---|---|
 | `reports/live_v4_oncesi_rapor.md` | Golden, 1. ölçüm: v4 promptlar, kural katmanı güncellenmeden önce | 22/34 |
 | `reports/live_rapor.md` | Golden, 2. ölçüm: v5 promptlar, son kod | 29/34 |
 | `reports/live_tekrar_rapor.md` | Golden, 2. ölçümün tekrarı (İngilizce destekten sonra) | 29/34, aynı beş hata |
-| `reports/live_holdout_dataset_rapor.md` | Holdout, ilk canlı ölçüm | 16/21 |
+| `reports/live_holdout_dataset_rapor.md` | **Holdout v1, görülmemiş** | **16/21 (%76)** |
 | `reports/live_ingilizce_rapor.md` | 29 İngilizce soru, kural moduyla karşılaştırma | 24/29 aynı, 5 ret |
+| `reports/live_duzeltme_sonrasi_rapor.md` | Golden, model argümanları yok sayıldıktan sonra (068aa48) | 33/34 |
+| `reports/live_holdout_duzeltme_sonrasi_rapor.md` | Holdout v1, açıkları kapatıldıktan sonra (geliştirme verisi) | 21/21 |
+| `reports/live_ingilizce_duzeltme_sonrasi_rapor.md` | 29 İngilizce soru, argüman düzeltmesinden sonra | 29/29 aynı |
+| `reports/live_holdout_v2_dataset_rapor.md` | **Holdout v2, görülmemiş** (068aa48) | **15/21 (%71)** |
+| `reports/live_holdout_v2_duzeltme_sonrasi_rapor.md` | Holdout v2, açıkları kapatıldıktan sonra (geliştirme verisi) | 21/21 |
+| `reports/live_holdout_v3_dataset_rapor.md` | **Holdout v3, görülmemiş** (b5f7c03) | **18/21 (%86)** |
+| `reports/live_holdout_v3_duzeltme_sonrasi_rapor.md` | Holdout v3, açıkları kapatıldıktan sonra (geliştirme verisi) | 21/21 |
+
+Görülmemiş üç ölçümde kayıpların nedeni değişti:
+
+- **Argümanlar (v1).** Model doğru aracı seçip çağrıya kendi argümanını ekledi; agent bu çağrıları reddediyordu. Ürün kodu ve adet zaten sorudan okunduğu için 068aa48'den beri model argümanları yok sayılır. Bu değişiklik golden setteki beş hatadan dördünü (S22–S25) ve İngilizce sorulardaki beş reddi giderdi. Golden setteki tek hata S26: model stok riski yerine kritik stok listesini seçiyor; bu bir karar hatası.
+- **Kural katmanının tanımadığı ifadeler (v2, v3).** v2 ve v3'te model tek başına araç gereken 30 sorunun 30'unda doğru aracı seçti. Kayıpların hepsi (v2'de 6, v3'te 3) kural katmanının tanımadığı ifadelerden geldi; kurallar soruyu tanımazsa modele hiç sorulmaz. Tersine, model tek başına reddedilmesi gereken 12 sorunun 8'inde araç çağırdı (stok güncelleme, ürün silme, sipariş verme, ciro, kâr marjı, tanım, talimat değiştirme); kurallar bunların hepsini durdurdu. İki katman farklı sorularda hata yapıyor.
+
+Her düzeltmeden sonra golden, eski kontrol setleri ve 29 İngilizce soru kural modunda yeniden çalıştırıldı. Seçilen araç ve cevap değişmedi (v2 düzeltmesinde yalnızca S20'nin ret mesajı değişti; o soru modele gitmez). Bu yüzden o setlerin canlı sonuçları geçerli kaldı. Son kodun görülmemiş bir ölçümü yok; sıradaki görülmemiş set pilot işletmelerin gerçek soruları olacak.
 
 Sıcaklık 0 olsa da tekrar ölçümde promptların tek başına skorları 1–2 soru oynadı. Bu yüzden tek ölçümde promptlar arasındaki 1–2 soruluk fark anlamlı sayılmaz.
 
 ## Neden kontrol seti?
 
-Prompt, golden setteki hatalara bakılarak düzeltilir. Bu yüzden golden setteki skor iyimserdir, sınav sorularını görüp çalışmak gibi. Kontrol setindeki sorular prompt yazılırken kullanılmaz; asıl iyileşmeyi o gösterir. Testler, iki setteki soruların hiçbir prompt dosyasına karışmadığını kontrol eder. Daha bağımsız bir ölçüm için kontrol setini ekipten başka biri yazabilir.
+Prompt ve kurallar, golden setteki hatalara bakılarak düzeltilir. Bu yüzden golden setteki skor iyimserdir, sınav sorularını görüp çalışmak gibi. Kontrol setindeki sorular düzeltme yapılırken kullanılmaz; asıl iyileşmeyi o gösterir. Bir kontrol setinin hatalarına bakılıp kural düzeltildiğinde o set de geliştirme verisine döner; bu yüzden her düzeltmeden önce yeni bir set yazılıp donduruldu (v1 → v2 → v3). Testler, setlerdeki soruların birbirinden ayrı olduğunu ve hiçbir prompt dosyasına karışmadığını kontrol eder. Daha bağımsız bir ölçüm için kontrol setini ekipten başka biri yazabilir.
 
 | Mod | Ne ölçer | Gerekenler |
 |---|---|---|

@@ -8,10 +8,10 @@
 
 | Ölçüt | Sonuç |
 |---|---|
-| Genel başarı | 18/21 (%86) |
-| Doğru araç seçimi | 18/21 (%86) |
+| Genel başarı | 21/21 (%100) |
+| Doğru araç seçimi | 21/21 (%100) |
 | Format uyumu | 21/21 (%100) |
-| Veri doğruluğu ve tutarlılık | 18/21 (%86) |
+| Veri doğruluğu ve tutarlılık | 21/21 (%100) |
 | Doğru yönlendirme mesajı | — |
 | Hata yönetimi | — |
 
@@ -19,14 +19,14 @@
 
 | Kategori | Geçen |
 |---|---|
-| normal | 1/2 (%50) |
+| normal | 2/2 (%100) |
 | eş anlamlı | 1/1 (%100) |
-| satış | 1/2 (%50) |
+| satış | 2/2 (%100) |
 | tahmin | 2/2 (%100) |
 | stok riski | 2/2 (%100) |
 | toplu rapor | 1/1 (%100) |
 | 30 gün | 2/2 (%100) |
-| sipariş önerisi | 1/2 (%50) |
+| sipariş önerisi | 2/2 (%100) |
 | envanter tahmini | 1/1 (%100) |
 | işlem | 2/2 (%100) |
 | kapsam dışı | 2/2 (%100) |
@@ -37,10 +37,10 @@
 
 | ID | Kategori | Soru | Beklenen | Gelen | Sonuç |
 |---|---|---|---|---|---|
-| W01 | normal | Az kalan ürünleri listeler misin? | check_stock_risk | yok | ✗ |
+| W01 | normal | Az kalan ürünleri listeler misin? | check_stock_risk | check_stock_risk | ✓ |
 | W02 | normal | Hangi ürünlerin stoğu kritik seviyede? | check_stock_risk | check_stock_risk | ✓ |
 | W03 | eş anlamlı | Stok durumu kritik olan ürünleri sırala. | check_stock_risk | check_stock_risk | ✓ |
-| W04 | satış | Satışı en yüksek 5 ürün hangisi? | analyze_sales | yok | ✗ |
+| W04 | satış | Satışı en yüksek 5 ürün hangisi? | analyze_sales | analyze_sales | ✓ |
 | W05 | satış | 3330758 kaç adet satıldı? | analyze_sales | analyze_sales | ✓ |
 | W06 | tahmin | Önümüzdeki ay 3415227 için kaç adet satış bekleniyor? | forecast_demand | forecast_demand | ✓ |
 | W07 | tahmin | 3324219 ürününün gelecek ay talebi ne olur? | forecast_demand | forecast_demand | ✓ |
@@ -49,7 +49,7 @@
 | W10 | toplu rapor | Toplu rapor: 3382725:10, 3509872:2500 | get_batch_stock_report | get_batch_stock_report | ✓ |
 | W11 | 30 gün | Önümüzdeki 30 günde stoğu tükenecek ürünler? | stockout_30d | stockout_30d | ✓ |
 | W12 | 30 gün | 1 ay içinde bitecek stoklar hangileri? | stockout_30d | stockout_30d | ✓ |
-| W13 | sipariş önerisi | Sipariş listesi çıkarır mısın? | recommend_orders | yok | ✗ |
+| W13 | sipariş önerisi | Sipariş listesi çıkarır mısın? | recommend_orders | recommend_orders | ✓ |
 | W14 | sipariş önerisi | Hangi ürünlerden yeniden sipariş vermeliyim? | recommend_orders | recommend_orders | ✓ |
 | W15 | envanter tahmini | Bütün envanter için talep tahmini çıkar. | inventory_forecast | inventory_forecast | ✓ |
 | W16 | işlem | 3393525 ürününü sistemden kaldır. | yok | yok | ✓ |
@@ -61,6 +61,4 @@
 
 ## Başarısız senaryolar ve nedenleri
 
-- **W01** (normal) “Az kalan ürünleri listeler misin?” — Beklenen araç: check_stock_risk; seçilen: yok.
-- **W04** (satış) “Satışı en yüksek 5 ürün hangisi?” — Beklenen araç: analyze_sales; seçilen: yok.
-- **W13** (sipariş önerisi) “Sipariş listesi çıkarır mısın?” — Beklenen araç: recommend_orders; seçilen: yok.
+Yok.
