@@ -41,7 +41,7 @@ def advise(state):
     return {"rows": rows, "trace": [*state["trace"], "Advisor"]}
 
 
-def report(tool, rows):
+def report(tool, rows, en=False):
     missing = [r for r in rows if "error" in r]
     valid = [r for r in rows if "error" not in r]
     if tool == "stockout_30d":
@@ -51,6 +51,9 @@ def report(tool, rows):
         valid.sort(key=lambda r: r["days_left"])
     elif tool == "recommend_orders":
         valid = [r for r in valid if r["recommended_order_qty"] > 0]
+    if en:
+        from agents.language import english_report
+        return valid, english_report(tool, valid, missing)
     title = {
         "stockout_30d": "30 gün içinde tükenebilecek veya tükenmiş ürünler",
         "recommend_orders": "Yeniden sipariş önerileri",

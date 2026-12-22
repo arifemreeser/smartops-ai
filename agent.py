@@ -1,3 +1,4 @@
+from agents.language import english, normalize
 import argparse
 from functools import lru_cache
 import pandas as pd
@@ -153,6 +154,27 @@ SINGLE = (
 
 
 def parse_request(question):
+    tool, args = _parse_request(normalize(question))
+    if not tool and english(question):
+        args = {
+            DEFINITION: "Stock is critical when it is at or below the minimum stock level.",
+            SINGLE: "Enter a product code to check a specific product.",
+            AMOUNT_FORMAT: "Enter stock as a whole number without separators.",
+            "Yalnızca analiz yapabilirim. Kayıtları değiştiremem.": "I can only analyze data. I cannot change records or place orders.",
+            "Özel dönem, oran veya fiyat sorgusu desteklenmiyor.": "Custom periods, rates and prices are not supported.",
+            "Sayı çok büyük.": "Number too large.",
+            "Örnek toplu sorgu — 3393525:1000, 3333332:20000": "Example batch report — 3393525:1000, 3333332:20000",
+            "En fazla 50 farklı kod gir.": "Enter up to 50 unique product codes.",
+            "1–50 arasında bir liste uzunluğu gir.": "Choose a list size from 1 to 50.",
+            "Tek ürün kodu gir veya toplu rapor için kod:stok çiftleri kullan.": "Use one code or code:stock pairs for a batch report.",
+            "Stok riskini hesaplamak için ürün kodu da gerekli.": "Include a product code to calculate stock risk.",
+            "Ürün kodunu ve stok miktarını açıkça belirt.": "Specify the product code and stock quantity separately.",
+            "Stok negatif olamaz.": "Stock cannot be negative.",
+        }.get(args, "Ask about low stock, best sellers, demand forecasts or reorder recommendations.")
+    return tool, args
+
+
+def _parse_request(question):
     """Only numeric inputs present in the question may reach the tools."""
     if not isinstance(question, str) or not question.strip():
         raise ValueError("Soru boş olamaz.")
@@ -285,11 +307,33 @@ class State(TypedDict, total=False):
 
 
 def finish(state):
+    en = english(state.get("question"))
     tool = state["selected"]
     if not tool:
         return {"result": no_tool(state["args"])}
     rows = state["rows"]
-    if tool == TOOL:
+    if en and tool == TOOL:
+        empty_only = re.search(r"\b(out of stock|zero stock|no stock)\b", state["question"], re.I)
+        if empty_only:
+            rows = [r for r in rows if r["current_stock"] == 0]
+        answer = "\n".join(
+            f"{r['product_name']} ({r['product_id']}) — {r['current_stock']} units, threshold: {r['min_stock']}"
+            for r in rows
+        ) or ("No products are out of stock." if empty_only else "No products at critical stock levels.")
+    elif en and tool == SALES:
+        answer = "Product code not found."
+        if rows:
+            period = rows[0]["period"]
+            for tr, name in zip(MONTHS_TR, "January February March April May June July August September October November December".split()):
+                period = period.replace(tr, name)
+            answer = f"Sales • {period}\n" + "\n".join(
+                f"{r['stock_code']} • {r['description']} — {r['quantity']} units" for r in rows)
+    elif en and tool == FORECAST:
+        r = rows[0]
+        answer = (f"No sales in completed months for {r['stock_code']}." if r.get("error") else
+                  f"{r['stock_code']} • {r['description']} — forecast for {r['forecast_month']}: "
+                  f"{r['forecast_next_month_qty']} units ({r['window_used']}-month average).")
+    elif tool == TOOL:
         answer = (
             "\n".join(
                 f"{r['product_name']} ({r['product_id']}) — {r['current_stock']} adet, eşik {r['min_stock']}"
@@ -311,13 +355,13 @@ def finish(state):
             f"{r['forecast_next_month_qty']} adet ({r['window_used']} aylık ortalama)."
         )
     else:
-        filtered, answer = report(tool, rows)
+        filtered, answer = report(tool, rows, en=en)
         if tool in (OUT, ORDER, REPORT):
             rows = filtered
     if state.get("sample"):
-        answer = "Proje veri seti • " + answer
+        answer = ("Project dataset • " if en else "Proje veri seti • ") + answer
     if state.get("fallback"):
-        answer = "Ollama yanıt vermedi. Kurallı mod kullanıldı.\n" + answer
+        answer = ("Ollama unavailable. Using rule-based mode.\n" if en else "Ollama yanıt vermedi. Kurallı mod kullanıldı.\n") + answer
     return {"result": dict(tool=tool, data=rows, answer=answer, agents=state["trace"])}
 
 
@@ -364,13 +408,23 @@ def build_graph(path=STOCK, model=None, *, demo=False, prompt_path=ROOT / "promp
         tool, args = parse_request(state["question"])
         if tool and not demo:
             try:
-                msg = router.invoke([("system", prompt), ("human", state["question"])])
+                question = state["question"]
+                if english(question):
+                    prompt_en = ("Choose exactly one tool and send empty arguments {}. "
+                                 "Use check_stock_risk for low stock, analyze_sales for sales, "
+                                 "forecast_demand for one demand forecast, evaluate_stock_risk for one stock risk, "
+                                 "get_batch_stock_report for code:quantity pairs, stockout_30d for 30-day stockouts, "
+                                 "recommend_orders for reorders, inventory_forecast for the whole inventory.")
+                    system = prompt + "\n" + prompt_en
+                else:
+                    system = prompt
+                msg = router.invoke([("system", system), ("human", question)])
             except (ConnectionError, TransportError, ResponseError):
                 return {"selected": tool, "args": args, "fallback": True}
             if not valid_call(msg.tool_calls, tool):
                 return {
                     "selected": None,
-                    "args": "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
+                    "args": "Could not verify the tool selection. Please rephrase." if english(question) else "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
                 }
         return {"selected": tool, "args": args}
 

@@ -305,6 +305,6 @@ def analytics_summary(dataset_id: str | None = None):
 
 
 @app.get("/api/analytics/forecast")
-def inventory_forecast(dataset_id: str | None = None):
+def inventory_forecast(dataset_id: str | None = None, lang: str = "tr"):
     """Deterministic report for the active dataset, independent of chat availability."""
-    return agent_chat(ChatRequest(message="Envanter tahmini",dataset_id=dataset_id,demo=True))
+    return agent_chat(ChatRequest(message="Inventory forecast" if lang == "en" else "Envanter tahmini",dataset_id=dataset_id,demo=True))

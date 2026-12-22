@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 from fastapi import HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse
 from backend import main
 
 app = main.app
@@ -12,7 +12,9 @@ HERE = Path(__file__).resolve().parent
 
 @app.get("/smartops", include_in_schema=False)
 def smartops_ui():
-    return FileResponse(HERE / "inventory.html", media_type="text/html")
+    html = (HERE / "inventory.html").read_text(encoding="utf-8")
+    catalog = (HERE / "en.json").read_text(encoding="utf-8").replace("<", r"\u003c")
+    return HTMLResponse(html.replace("/*translations*/{}", catalog))
 
 
 @app.get("/ui/products", include_in_schema=False)

@@ -5,10 +5,10 @@ at = AppTest.from_file(
     str(Path(__file__).resolve().parents[1] / "frontend/app.py"), default_timeout=150
 ).run()
 print("start", at.exception, at.error)
-at.radio[0].set_value("Talep Tahmini").run()
+at.radio(key="page_tr").set_value("Talep Tahmini").run()
 print("forecast", at.exception, at.error, [r.value for r in at.metric])
 assert [r.value for r in at.metric] == ["250", "57", "88"]
-at.radio[0].set_value("AI Assistant").run()
+at.radio(key="page_tr").set_value("AI Assistant").run()
 for q, expected in [
     ("En çok satılan 5 ürün hangisi?", "analyze_sales"),
     ("Önümüzdeki 30 günde hangi ürünlerin stokları tükenebilir?", "stockout_30d"),
