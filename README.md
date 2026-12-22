@@ -80,4 +80,4 @@ Proje klasöründe aşağıdaki komutları kullan.
     python -m playwright install chromium
     python -m pytest -q tests/test_ui.py
 
-Streamlit testi için Dashboard.command açık olmalı. Playwright ayrı bir Chromium süreci açar. [Prompt sonuçları](evaluation/results.tsv) aynı 20 desteklenen soruda Qwen 2.5 7B CPU ile örneksiz 17/20 ve örnekli 20/20 doğruluk gösterdi. Ölçüm beklenen araçla eşleşmeyi sınar. Soruların bir kısmı prompt örneklerine benzediği için bu oran yeni sorulara genellenemez.
+Streamlit testi için Dashboard.command açık olmalı. Playwright ayrı bir Chromium süreci açar. [Prompt sonuçları](evaluation/results.tsv) aynı 20 desteklenen soruda Qwen 2.5 7B CPU ile örneksiz 17/20 ve örnekli 20/20 doğruluk gösterdi. Ölçüm beklenen araçla eşleşmeyi sınar. Soruların bir kısmı prompt örneklerine benzediği için bu oran yeni sorulara genellenemez. Ollama ile canlı ölçüm sonuçları [evaluation/README.md](evaluation/README.md) dosyasında: golden 29/34, holdout 16/21; 29 İngilizce sorunun 24'ü kural moduyla aynı sonucu verdi, 5'i reddedildi.

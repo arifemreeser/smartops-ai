@@ -25,6 +25,18 @@ Repo kök klasöründen:
 
 Kontrol setinin raporu ayrı dosyaya yazılır: `live_holdout_dataset_rapor.md`. Canlı modda varsayılan olarak `baseline`, `v5_zero_shot` ve `v5_few_shot` denenir; `--strategies` ile başka strateji seçilebilir, `baseline` her zaman eklenir.
 
+## Canlı ölçüm sonuçları (Qwen 2.5 7B, 22.12.2026)
+
+| Rapor | Ne ölçüldü | Sistem, uçtan uca |
+|---|---|---|
+| `reports/live_v4_oncesi_rapor.md` | Golden, 1. ölçüm: v4 promptlar, kural katmanı güncellenmeden önce | 22/34 |
+| `reports/live_rapor.md` | Golden, 2. ölçüm: v5 promptlar, son kod | 29/34 |
+| `reports/live_tekrar_rapor.md` | Golden, 2. ölçümün tekrarı (İngilizce destekten sonra) | 29/34, aynı beş hata |
+| `reports/live_holdout_dataset_rapor.md` | Holdout, ilk canlı ölçüm | 16/21 |
+| `reports/live_ingilizce_rapor.md` | 29 İngilizce soru, kural moduyla karşılaştırma | 24/29 aynı, 5 ret |
+
+Sıcaklık 0 olsa da tekrar ölçümde promptların tek başına skorları 1–2 soru oynadı. Bu yüzden tek ölçümde promptlar arasındaki 1–2 soruluk fark anlamlı sayılmaz.
+
 ## Neden kontrol seti?
 
 Prompt, golden setteki hatalara bakılarak düzeltilir. Bu yüzden golden setteki skor iyimserdir, sınav sorularını görüp çalışmak gibi. Kontrol setindeki sorular prompt yazılırken kullanılmaz; asıl iyileşmeyi o gösterir. Testler, iki setteki soruların hiçbir prompt dosyasına karışmadığını kontrol eder. Daha bağımsız bir ölçüm için kontrol setini ekipten başka biri yazabilir.
