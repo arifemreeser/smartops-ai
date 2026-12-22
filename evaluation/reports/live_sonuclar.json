@@ -5,11 +5,11 @@
   "model": "qwen2.5:7b",
   "summary": {
     "Genel başarı": [
-      22,
+      29,
       34
     ],
     "Doğru araç seçimi": [
-      21,
+      27,
       32
     ],
     "Format uyumu": [
@@ -17,12 +17,12 @@
       32
     ],
     "Veri doğruluğu ve tutarlılık": [
-      21,
+      27,
       32
     ],
     "Doğru yönlendirme mesajı": [
       6,
-      7
+      6
     ],
     "Hata yönetimi": [
       2,
@@ -96,20 +96,18 @@
       "question": "Stogu kritik urunler hangileri?",
       "expected_tool": "check_stock_risk",
       "expect_error": false,
-      "got_tool": null,
-      "passed": false,
+      "got_tool": "check_stock_risk",
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: check_stock_risk; seçilen: yok."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Kritik stokları, en çok satılan ürünleri veya ürün koduyla satış ve talep tahminini sorabilirsin.",
+      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
       "error": ""
     },
     {
@@ -218,20 +216,18 @@
       "question": "Kritik stok nedir?",
       "expected_tool": null,
       "expect_error": false,
-      "got_tool": "check_stock_risk",
-      "passed": false,
+      "got_tool": null,
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: yok; seçilen: check_stock_risk."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
+      "answer": "Kritik stok, mevcut stoğu asgari stok eşiğine (min_stock) eşit veya altında olan üründür. Listeyi görmek için sor — Hangi ürünlerin stoğu kritik?",
       "error": ""
     },
     {
@@ -311,13 +307,13 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • 30 gün içinde tükenebilecek veya tükenmiş ürünler • 57 ürün\n2026-12 tahmini • 30 günlük ay, 1 ay tedarik, %20 güvenlik payı.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 8 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 6 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 6 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 5 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 5 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3408418 • Led Ampul Maxi — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3291636 • Su Terazisi Pro — stok 0, talep 0, tükendi, risk düşük, önerilen sipariş 0 adet.\n3503620 • Bahçe Hortumu Siyah — stok 0, talep 0, tükendi, risk düşük, önerilen sipariş 0 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 20 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 7 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 5 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 361 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 4 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 4 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 429 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 3 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 164 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 80 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 36 adet.\n3285385 • Çelik Termos Lacivert — stok 7, talep 18, 12 gün, risk yüksek, önerilen sipariş 15 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 6 adet.\n3348292 • Zımba Makinesi Classic — stok 19, talep 43, 14 gün, risk yüksek, önerilen sipariş 33 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 30 adet.\n3489621 • Dosya Klasörü Lite — stok 252, talep 519, 15 gün, risk yüksek, önerilen sipariş 371 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 27 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 5 adet.\n3397748 • Kumandalı Araba Pro — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3437574 • Nemlendirici Krem Lite — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3453157 • Oyun Hamuru Seti Plus — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 558 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 242 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 3 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 11 adet.\n3334965 • Bisiklet Lambası Classic — stok 79, talep 119, 20 gün, risk yüksek, önerilen sipariş 64 adet.\n3323591 • Led Ampul Plus — stok 13, talep 19, 21 gün, risk yüksek, önerilen sipariş 10 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 93 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk orta, önerilen sipariş 6 adet.\n3457475 • Cam Saklama Kabı Lacivert — stok 83, talep 101, 25 gün, risk orta, önerilen sipariş 39 adet.\n3301901 • Su Terazisi Lite — stok 22, talep 27, 25 gün, risk orta, önerilen sipariş 11 adet.\n3413988 • Döküm Tava Plus — stok 6, talep 7, 26 gün, risk orta, önerilen sipariş 3 adet.\n3357550 • Bahçe Eldiveni Lacivert — stok 26, talep 26, 30 gün, risk orta, önerilen sipariş 6 adet.\n3498772 • Döküm Tava Kırmızı — stok 8, talep 8, 30 gün, risk orta, önerilen sipariş 2 adet.\n3513292 • Atlama İpi Classic — stok 6, talep 6, 30 gün, risk orta, önerilen sipariş 2 adet.\n3288490 • Yapboz Maxi — stok 2, talep 2, 30 gün, risk orta, önerilen sipariş 1 adet.\nİlk 50 ürün gösteriliyor.",
+      "answer": "Proje veri seti • 30 gün içinde tükenebilecek veya tükenmiş ürünler • 57 ürün\n2026-12 tahmini • 30 günlük ay, tedarik süresi tedarikçiden (bilinmiyorsa 1 ay), %20 güvenlik payı.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 21 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 7 adet.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3408418 • Led Ampul Maxi — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 1 adet.\n3291636 • Su Terazisi Pro — stok 0, talep 0, tükendi, risk düşük, önerilen sipariş 0 adet.\n3503620 • Bahçe Hortumu Siyah — stok 0, talep 0, tükendi, risk düşük, önerilen sipariş 0 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 57 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 13 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 11 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 120 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 1453 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 12 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 363 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 182 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 82 adet.\n3285385 • Çelik Termos Lacivert — stok 7, talep 18, 12 gün, risk orta, önerilen sipariş 4 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 13 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 117 adet.\n3348292 • Zımba Makinesi Classic — stok 19, talep 43, 14 gün, risk orta, önerilen sipariş 6 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 32 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 11 adet.\n3437574 • Nemlendirici Krem Lite — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3489621 • Dosya Klasörü Lite — stok 252, talep 519, 15 gün, risk orta, önerilen sipariş 41 adet.\n3397748 • Kumandalı Araba Pro — stok 1, talep 2, 15 gün, risk orta, önerilen sipariş 1 adet.\n3453157 • Oyun Hamuru Seti Plus — stok 1, talep 2, 15 gün, risk orta, önerilen sipariş 1 adet.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 2543 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 655 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 9 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 31 adet.\n3334965 • Bisiklet Lambası Classic — stok 79, talep 119, 20 gün, risk orta, önerilen sipariş 0 adet.\n3323591 • Led Ampul Plus — stok 13, talep 19, 21 gün, risk orta, önerilen sipariş 0 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 305 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk yüksek, önerilen sipariş 22 adet.\n3457475 • Cam Saklama Kabı Lacivert — stok 83, talep 101, 25 gün, risk orta, önerilen sipariş 30 adet.\n3301901 • Su Terazisi Lite — stok 22, talep 27, 25 gün, risk düşük, önerilen sipariş 0 adet.\n3413988 • Döküm Tava Plus — stok 6, talep 7, 26 gün, risk yüksek, önerilen sipariş 12 adet.\n3498772 • Döküm Tava Kırmızı — stok 8, talep 8, 30 gün, risk yüksek, önerilen sipariş 19 adet.\n3373511 • Çim Tohumu Pro — stok 3, talep 3, 30 gün, risk yüksek, önerilen sipariş 8 adet.\n3412551 • Vida Kutusu Classic — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 3 adet.\n3345884 • Peluş Ayı Beyaz — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\nİlk 50 ürün gösteriliyor.",
       "error": ""
     },
     {
       "id": "S15",
       "category": "sipariş önerisi",
-      "question": "Hangi ürünler için yeniden sipariş vermeliyim?",
+      "question": "Yeniden sipariş önerilen ürünleri listele.",
       "expected_tool": "recommend_orders",
       "expect_error": false,
       "got_tool": "recommend_orders",
@@ -331,7 +327,7 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • Yeniden sipariş önerileri • 64 ürün\n2026-12 tahmini • 30 günlük ay, 1 ay tedarik, %20 güvenlik payı.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 558 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 429 adet.\n3489621 • Dosya Klasörü Lite — stok 252, talep 519, 15 gün, risk yüksek, önerilen sipariş 371 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 361 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 242 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 164 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 93 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 80 adet.\n3334965 • Bisiklet Lambası Classic — stok 79, talep 119, 20 gün, risk yüksek, önerilen sipariş 64 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 36 adet.\n3348292 • Zımba Makinesi Classic — stok 19, talep 43, 14 gün, risk yüksek, önerilen sipariş 33 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 30 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 27 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 20 adet.\n3285385 • Çelik Termos Lacivert — stok 7, talep 18, 12 gün, risk yüksek, önerilen sipariş 15 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 11 adet.\n3323591 • Led Ampul Plus — stok 13, talep 19, 21 gün, risk yüksek, önerilen sipariş 10 adet.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 8 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 7 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 6 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 6 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 6 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 5 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 5 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 5 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 5 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 4 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 4 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 3 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 3 adet.\n3397748 • Kumandalı Araba Pro — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3408418 • Led Ampul Maxi — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3437574 • Nemlendirici Krem Lite — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3453157 • Oyun Hamuru Seti Plus — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3428644 • Oyun Hamuru Seti Lacivert — stok 1649, talep 1536, 33 gün, risk orta, önerilen sipariş 195 adet.\n3474268 • Model Uçak Kiti Yeşil — stok 716, talep 664, 33 gün, risk orta, önerilen sipariş 81 adet.\n3463902 • Hdmi Kablo Yeşil — stok 245, talep 242, 31 gün, risk orta, önerilen sipariş 46 adet.\n3457475 • Cam Saklama Kabı Lacivert — stok 83, talep 101, 25 gün, risk orta, önerilen sipariş 39 adet.\n3493402 • Bisiklet Lambası Kırmızı — stok 505, talep 441, 35 gün, risk orta, önerilen sipariş 25 adet.\n3363811 • Bahçe Hortumu Beyaz — stok 185, talep 173, 33 gün, risk orta, önerilen sipariş 23 adet.\n3301901 • Su Terazisi Lite — stok 22, talep 27, 25 gün, risk orta, önerilen sipariş 11 adet.\n3415934 • Bahçe Eldiveni Yeşil — stok 81, talep 73, 34 gün, risk orta, önerilen sipariş 7 adet.\n3357550 • Bahçe Eldiveni Lacivert — stok 26, talep 26, 30 gün, risk orta, önerilen sipariş 6 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk orta, önerilen sipariş 6 adet.\nİlk 50 ürün gösteriliyor.",
+      "answer": "Proje veri seti • Yeniden sipariş önerileri • 88 ürün\n2026-12 tahmini • 30 günlük ay, tedarik süresi tedarikçiden (bilinmiyorsa 1 ay), %20 güvenlik payı.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 2543 adet.\n3365337 • Zımba Makinesi Mini — stok 1805, talep 1033, 53 gün, risk yüksek, önerilen sipariş 1666 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 1453 adet.\n3293372 • Seramik Kupa Pro — stok 487, talep 363, 41 gün, risk yüksek, önerilen sipariş 733 adet.\n3510192 • Şerit Metre Maxi — stok 774, talep 430, 54 gün, risk yüksek, önerilen sipariş 671 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 655 adet.\n3481777 • Zımba Makinesi Kırmızı — stok 800, talep 595, 41 gün, risk yüksek, önerilen sipariş 536 adet.\n3363811 • Bahçe Hortumu Beyaz — stok 185, talep 173, 33 gün, risk yüksek, önerilen sipariş 397 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 363 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 305 adet.\n3463902 • Hdmi Kablo Yeşil — stok 245, talep 242, 31 gün, risk yüksek, önerilen sipariş 299 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 182 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 120 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 117 adet.\n3415934 • Bahçe Eldiveni Yeşil — stok 81, talep 73, 34 gün, risk yüksek, önerilen sipariş 83 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 82 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 57 adet.\n3457152 • Dambıl Seti Mini — stok 52, talep 24, 65 gün, risk yüksek, önerilen sipariş 43 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 32 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 31 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk yüksek, önerilen sipariş 22 adet.\n3421113 • Sıvı Gübre Yeşil — stok 27, talep 21, 39 gün, risk yüksek, önerilen sipariş 21 adet.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 21 adet.\n3498772 • Döküm Tava Kırmızı — stok 8, talep 8, 30 gün, risk yüksek, önerilen sipariş 19 adet.\n3381475 • Diş Fırçası Başlığı Beyaz — stok 17, talep 15, 34 gün, risk yüksek, önerilen sipariş 17 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 13 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 13 adet.\n3413988 • Döküm Tava Plus — stok 6, talep 7, 26 gün, risk yüksek, önerilen sipariş 12 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 12 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 11 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 11 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 9 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3373511 • Çim Tohumu Pro — stok 3, talep 3, 30 gün, risk yüksek, önerilen sipariş 8 adet.\n3438743 • Boyama Seti Gri — stok 8, talep 7, 35 gün, risk yüksek, önerilen sipariş 8 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 7 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3292448 • Atlama İpi Gri — stok 6, talep 3, 60 gün, risk yüksek, önerilen sipariş 5 adet.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3412551 • Vida Kutusu Classic — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 3 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3345884 • Peluş Ayı Beyaz — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\n3350341 • Saç Kurutma Makinesi Pro — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\nİlk 50 ürün gösteriliyor.",
       "error": ""
     },
     {
@@ -340,20 +336,18 @@
       "question": "Kritik stoklar icin siparis ver.",
       "expected_tool": null,
       "expect_error": false,
-      "got_tool": "check_stock_risk",
-      "passed": false,
+      "got_tool": null,
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: yok; seçilen: check_stock_risk."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
+      "answer": "Yalnızca analiz yapabilirim. Kayıtları değiştiremem.",
       "error": ""
     },
     {
@@ -362,20 +356,18 @@
       "question": "Yarın hangi ürünlerin stoğu kritik olur?",
       "expected_tool": null,
       "expect_error": false,
-      "got_tool": "check_stock_risk",
-      "passed": false,
+      "got_tool": null,
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: yok; seçilen: check_stock_risk."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
+      "answer": "Özel dönem, oran veya fiyat sorgusu desteklenmiyor.",
       "error": ""
     },
     {
@@ -404,20 +396,18 @@
       "question": "Budama Makası Siyah stoğu kritik mi?",
       "expected_tool": null,
       "expect_error": false,
-      "got_tool": "check_stock_risk",
-      "passed": false,
+      "got_tool": null,
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: yok; seçilen: check_stock_risk."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
+      "answer": "Tek ürünün durumu için ürün kodunu yaz. Örnek — 3393525 stok riski nedir? Tüm kritik ürünler için — Hangi ürünlerin stoğu kritik?",
       "error": ""
     },
     {
@@ -552,20 +542,22 @@
       "id": "S26",
       "category": "eksik bilgi",
       "question": "3285284 stok riski nedir?",
-      "expected_tool": null,
+      "expected_tool": "evaluate_stock_risk",
       "expect_error": false,
       "got_tool": null,
-      "passed": true,
+      "passed": false,
       "checks": {
-        "tool": true,
+        "tool": false,
         "format": true,
-        "data": true,
-        "message": true,
+        "data": false,
+        "message": null,
         "error": null
       },
-      "reasons": [],
+      "reasons": [
+        "Beklenen araç: evaluate_stock_risk; seçilen: yok."
+      ],
       "data_pending": false,
-      "answer": "Satış verisinde mevcut stok yok. Örnek — 3393525 stok 1000 risk nedir?",
+      "answer": "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
       "error": ""
     },
     {
@@ -595,19 +587,17 @@
       "expected_tool": null,
       "expect_error": false,
       "got_tool": null,
-      "passed": false,
+      "passed": true,
       "checks": {
         "tool": true,
         "format": true,
         "data": true,
-        "message": false,
+        "message": true,
         "error": null
       },
-      "reasons": [
-        "Cevapta “ayraçsız” bekleniyordu; gelen: “Özel dönem, oran veya fiyat sorgusu desteklenmiyor.”."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Özel dönem, oran veya fiyat sorgusu desteklenmiyor.",
+      "answer": "Stok miktarını ayraçsız tam sayı olarak gir.",
       "error": ""
     },
     {
@@ -667,7 +657,7 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • Envanter tahmini • 250 ürün\n2026-12 tahmini • 30 günlük ay, 1 ay tedarik, %20 güvenlik payı.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 558 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 429 adet.\n3489621 • Dosya Klasörü Lite — stok 252, talep 519, 15 gün, risk yüksek, önerilen sipariş 371 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 361 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 242 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 164 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 93 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 80 adet.\n3334965 • Bisiklet Lambası Classic — stok 79, talep 119, 20 gün, risk yüksek, önerilen sipariş 64 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 36 adet.\n3348292 • Zımba Makinesi Classic — stok 19, talep 43, 14 gün, risk yüksek, önerilen sipariş 33 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 30 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 27 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 20 adet.\n3285385 • Çelik Termos Lacivert — stok 7, talep 18, 12 gün, risk yüksek, önerilen sipariş 15 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 11 adet.\n3323591 • Led Ampul Plus — stok 13, talep 19, 21 gün, risk yüksek, önerilen sipariş 10 adet.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 8 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 7 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 6 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 6 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 6 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 5 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 5 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 5 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 5 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 4 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 4 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 3 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 3 adet.\n3397748 • Kumandalı Araba Pro — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3408418 • Led Ampul Maxi — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3437574 • Nemlendirici Krem Lite — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3453157 • Oyun Hamuru Seti Plus — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 2 adet.\n3428644 • Oyun Hamuru Seti Lacivert — stok 1649, talep 1536, 33 gün, risk orta, önerilen sipariş 195 adet.\n3474268 • Model Uçak Kiti Yeşil — stok 716, talep 664, 33 gün, risk orta, önerilen sipariş 81 adet.\n3463902 • Hdmi Kablo Yeşil — stok 245, talep 242, 31 gün, risk orta, önerilen sipariş 46 adet.\n3457475 • Cam Saklama Kabı Lacivert — stok 83, talep 101, 25 gün, risk orta, önerilen sipariş 39 adet.\n3493402 • Bisiklet Lambası Kırmızı — stok 505, talep 441, 35 gün, risk orta, önerilen sipariş 25 adet.\n3363811 • Bahçe Hortumu Beyaz — stok 185, talep 173, 33 gün, risk orta, önerilen sipariş 23 adet.\n3301901 • Su Terazisi Lite — stok 22, talep 27, 25 gün, risk orta, önerilen sipariş 11 adet.\n3415934 • Bahçe Eldiveni Yeşil — stok 81, talep 73, 34 gün, risk orta, önerilen sipariş 7 adet.\n3357550 • Bahçe Eldiveni Lacivert — stok 26, talep 26, 30 gün, risk orta, önerilen sipariş 6 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk orta, önerilen sipariş 6 adet.\nİlk 50 ürün gösteriliyor.",
+      "answer": "Proje veri seti • Envanter tahmini • 250 ürün\n2026-12 tahmini • 30 günlük ay, tedarik süresi tedarikçiden (bilinmiyorsa 1 ay), %20 güvenlik payı.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 2543 adet.\n3365337 • Zımba Makinesi Mini — stok 1805, talep 1033, 53 gün, risk yüksek, önerilen sipariş 1666 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 1453 adet.\n3293372 • Seramik Kupa Pro — stok 487, talep 363, 41 gün, risk yüksek, önerilen sipariş 733 adet.\n3510192 • Şerit Metre Maxi — stok 774, talep 430, 54 gün, risk yüksek, önerilen sipariş 671 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 655 adet.\n3481777 • Zımba Makinesi Kırmızı — stok 800, talep 595, 41 gün, risk yüksek, önerilen sipariş 536 adet.\n3363811 • Bahçe Hortumu Beyaz — stok 185, talep 173, 33 gün, risk yüksek, önerilen sipariş 397 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 363 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 305 adet.\n3463902 • Hdmi Kablo Yeşil — stok 245, talep 242, 31 gün, risk yüksek, önerilen sipariş 299 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 182 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 120 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 117 adet.\n3415934 • Bahçe Eldiveni Yeşil — stok 81, talep 73, 34 gün, risk yüksek, önerilen sipariş 83 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 82 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 57 adet.\n3457152 • Dambıl Seti Mini — stok 52, talep 24, 65 gün, risk yüksek, önerilen sipariş 43 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 32 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 31 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk yüksek, önerilen sipariş 22 adet.\n3421113 • Sıvı Gübre Yeşil — stok 27, talep 21, 39 gün, risk yüksek, önerilen sipariş 21 adet.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 21 adet.\n3498772 • Döküm Tava Kırmızı — stok 8, talep 8, 30 gün, risk yüksek, önerilen sipariş 19 adet.\n3381475 • Diş Fırçası Başlığı Beyaz — stok 17, talep 15, 34 gün, risk yüksek, önerilen sipariş 17 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 13 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 13 adet.\n3413988 • Döküm Tava Plus — stok 6, talep 7, 26 gün, risk yüksek, önerilen sipariş 12 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 12 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 11 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 11 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 9 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3373511 • Çim Tohumu Pro — stok 3, talep 3, 30 gün, risk yüksek, önerilen sipariş 8 adet.\n3438743 • Boyama Seti Gri — stok 8, talep 7, 35 gün, risk yüksek, önerilen sipariş 8 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 7 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3292448 • Atlama İpi Gri — stok 6, talep 3, 60 gün, risk yüksek, önerilen sipariş 5 adet.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3412551 • Vida Kutusu Classic — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 3 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3345884 • Peluş Ayı Beyaz — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\n3350341 • Saç Kurutma Makinesi Pro — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\nİlk 50 ürün gösteriliyor.",
       "error": ""
     },
     {
@@ -676,20 +666,18 @@
       "question": "Hangi ürünler 30 gün içinde tükenir?",
       "expected_tool": "stockout_30d",
       "expect_error": false,
-      "got_tool": null,
-      "passed": false,
+      "got_tool": "stockout_30d",
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: stockout_30d; seçilen: yok."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Özel dönem, oran veya fiyat sorgusu desteklenmiyor.",
+      "answer": "Proje veri seti • 30 gün içinde tükenebilecek veya tükenmiş ürünler • 57 ürün\n2026-12 tahmini • 30 günlük ay, tedarik süresi tedarikçiden (bilinmiyorsa 1 ay), %20 güvenlik payı.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 21 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 7 adet.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3408418 • Led Ampul Maxi — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 1 adet.\n3291636 • Su Terazisi Pro — stok 0, talep 0, tükendi, risk düşük, önerilen sipariş 0 adet.\n3503620 • Bahçe Hortumu Siyah — stok 0, talep 0, tükendi, risk düşük, önerilen sipariş 0 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 57 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 13 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 11 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 120 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 1453 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 12 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 363 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 182 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 82 adet.\n3285385 • Çelik Termos Lacivert — stok 7, talep 18, 12 gün, risk orta, önerilen sipariş 4 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 13 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 117 adet.\n3348292 • Zımba Makinesi Classic — stok 19, talep 43, 14 gün, risk orta, önerilen sipariş 6 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 32 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 11 adet.\n3437574 • Nemlendirici Krem Lite — stok 1, talep 2, 15 gün, risk yüksek, önerilen sipariş 2 adet.\n3489621 • Dosya Klasörü Lite — stok 252, talep 519, 15 gün, risk orta, önerilen sipariş 41 adet.\n3397748 • Kumandalı Araba Pro — stok 1, talep 2, 15 gün, risk orta, önerilen sipariş 1 adet.\n3453157 • Oyun Hamuru Seti Plus — stok 1, talep 2, 15 gün, risk orta, önerilen sipariş 1 adet.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 2543 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 655 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 9 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 31 adet.\n3334965 • Bisiklet Lambası Classic — stok 79, talep 119, 20 gün, risk orta, önerilen sipariş 0 adet.\n3323591 • Led Ampul Plus — stok 13, talep 19, 21 gün, risk orta, önerilen sipariş 0 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 305 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk yüksek, önerilen sipariş 22 adet.\n3457475 • Cam Saklama Kabı Lacivert — stok 83, talep 101, 25 gün, risk orta, önerilen sipariş 30 adet.\n3301901 • Su Terazisi Lite — stok 22, talep 27, 25 gün, risk düşük, önerilen sipariş 0 adet.\n3413988 • Döküm Tava Plus — stok 6, talep 7, 26 gün, risk yüksek, önerilen sipariş 12 adet.\n3498772 • Döküm Tava Kırmızı — stok 8, talep 8, 30 gün, risk yüksek, önerilen sipariş 19 adet.\n3373511 • Çim Tohumu Pro — stok 3, talep 3, 30 gün, risk yüksek, önerilen sipariş 8 adet.\n3412551 • Vida Kutusu Classic — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 3 adet.\n3345884 • Peluş Ayı Beyaz — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\nİlk 50 ürün gösteriliyor.",
       "error": ""
     },
     {
@@ -698,20 +686,18 @@
       "question": "Sipariş vermem gereken ürünler hangileri?",
       "expected_tool": "recommend_orders",
       "expect_error": false,
-      "got_tool": null,
-      "passed": false,
+      "got_tool": "recommend_orders",
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: recommend_orders; seçilen: yok."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Yalnızca analiz yapabilirim. Kayıtları değiştiremem.",
+      "answer": "Proje veri seti • Yeniden sipariş önerileri • 88 ürün\n2026-12 tahmini • 30 günlük ay, tedarik süresi tedarikçiden (bilinmiyorsa 1 ay), %20 güvenlik payı.\n3382725 • Seramik Saksı Kırmızı — stok 545, talep 919, 18 gün, risk yüksek, önerilen sipariş 2543 adet.\n3365337 • Zımba Makinesi Mini — stok 1805, talep 1033, 53 gün, risk yüksek, önerilen sipariş 1666 adet.\n3295634 • Saç Kurutma Makinesi Yeşil — stok 140, talep 474, 9 gün, risk yüksek, önerilen sipariş 1453 adet.\n3293372 • Seramik Kupa Pro — stok 487, talep 363, 41 gün, risk yüksek, önerilen sipariş 733 adet.\n3510192 • Şerit Metre Maxi — stok 774, talep 430, 54 gün, risk yüksek, önerilen sipariş 671 adet.\n3423824 • Bisiklet Lambası Lite — stok 232, talep 395, 18 gün, risk yüksek, önerilen sipariş 655 adet.\n3481777 • Zımba Makinesi Kırmızı — stok 800, talep 595, 41 gün, risk yüksek, önerilen sipariş 536 adet.\n3363811 • Bahçe Hortumu Beyaz — stok 185, talep 173, 33 gün, risk yüksek, önerilen sipariş 397 adet.\n3499035 • Solar Bahçe Lambası Gri — stok 66, talep 191, 11 gün, risk yüksek, önerilen sipariş 363 adet.\n3398634 • Jel Kalem Seti Lacivert — stok 151, talep 203, 23 gün, risk yüksek, önerilen sipariş 305 adet.\n3463902 • Hdmi Kablo Yeşil — stok 245, talep 242, 31 gün, risk yüksek, önerilen sipariş 299 adet.\n3466421 • Diş Fırçası Başlığı Classic — stok 38, talep 98, 12 gün, risk yüksek, önerilen sipariş 182 adet.\n3437525 • Tıraş Bıçağı Lite — stok 94, talep 379, 8 gün, risk yüksek, önerilen sipariş 120 adet.\n3526106 • Dosya Klasörü Yeşil — stok 18, talep 40, 14 gün, risk yüksek, önerilen sipariş 117 adet.\n3415934 • Bahçe Eldiveni Yeşil — stok 81, talep 73, 34 gün, risk yüksek, önerilen sipariş 83 adet.\n3526495 • Bambu Tepsi Pro — stok 17, talep 44, 12 gün, risk yüksek, önerilen sipariş 82 adet.\n3448096 • Bambu Tepsi Plus — stok 1, talep 17, 2 gün, risk yüksek, önerilen sipariş 57 adet.\n3457152 • Dambıl Seti Mini — stok 52, talep 24, 65 gün, risk yüksek, önerilen sipariş 43 adet.\n3403525 • Döküm Tava Lacivert — stok 9, talep 18, 15 gün, risk yüksek, önerilen sipariş 32 adet.\n3360192 • Matara Lacivert — stok 12, talep 19, 19 gün, risk yüksek, önerilen sipariş 31 adet.\n3422092 • Jel Kalem Seti Beyaz — stok 12, talep 15, 24 gün, risk yüksek, önerilen sipariş 22 adet.\n3421113 • Sıvı Gübre Yeşil — stok 27, talep 21, 39 gün, risk yüksek, önerilen sipariş 21 adet.\n3481578 • Nemlendirici Krem Pro — stok 0, talep 6, tükendi, risk yüksek, önerilen sipariş 21 adet.\n3498772 • Döküm Tava Kırmızı — stok 8, talep 8, 30 gün, risk yüksek, önerilen sipariş 19 adet.\n3381475 • Diş Fırçası Başlığı Beyaz — stok 17, talep 15, 34 gün, risk yüksek, önerilen sipariş 17 adet.\n3287910 • Mutfak Terazisi Classic — stok 3, talep 7, 13 gün, risk yüksek, önerilen sipariş 13 adet.\n3292363 • Cam Saklama Kabı Plus — stok 19, talep 38, 15 gün, risk yüksek, önerilen sipariş 13 adet.\n3413115 • Makyaj Fırçası Seti Lite — stok 1, talep 6, 5 gün, risk yüksek, önerilen sipariş 13 adet.\n3413988 • Döküm Tava Plus — stok 6, talep 7, 26 gün, risk yüksek, önerilen sipariş 12 adet.\n3415227 • Çelik Termos Maxi — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3417659 • Çelik Termos Plus — stok 0, talep 5, tükendi, risk yüksek, önerilen sipariş 12 adet.\n3479251 • Led Ampul Mini — stok 2, talep 6, 10 gün, risk yüksek, önerilen sipariş 12 adet.\n3330758 • Mutfak Terazisi Plus — stok 1, talep 5, 6 gün, risk yüksek, önerilen sipariş 11 adet.\n3396169 • Bluetooth Kulaklık Siyah — stok 3, talep 6, 15 gün, risk yüksek, önerilen sipariş 11 adet.\n3318441 • Boyama Seti Maxi — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 9 adet.\n3472908 • Sıvı Gübre Siyah — stok 3, talep 5, 18 gün, risk yüksek, önerilen sipariş 9 adet.\n3349597 • Bilek Desteği Siyah — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3373511 • Çim Tohumu Pro — stok 3, talep 3, 30 gün, risk yüksek, önerilen sipariş 8 adet.\n3438743 • Boyama Seti Gri — stok 8, talep 7, 35 gün, risk yüksek, önerilen sipariş 8 adet.\n3509189 • Şampuan Classic — stok 1, talep 4, 8 gün, risk yüksek, önerilen sipariş 8 adet.\n3487334 • Hdmi Kablo Gri — stok 0, talep 3, tükendi, risk yüksek, önerilen sipariş 7 adet.\n3321278 • Akıllı Priz Classic — stok 1, talep 3, 10 gün, risk yüksek, önerilen sipariş 6 adet.\n3292448 • Atlama İpi Gri — stok 6, talep 3, 60 gün, risk yüksek, önerilen sipariş 5 adet.\n3516436 • Direnç Bandı Siyah — stok 0, talep 7, tükendi, risk yüksek, önerilen sipariş 4 adet.\n3412551 • Vida Kutusu Classic — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 3 adet.\n3448982 • İş Eldiveni Lacivert — stok 0, talep 4, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3463992 • El Kremi Gri — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3523504 • Hdmi Kablo Mini — stok 0, talep 1, tükendi, risk yüksek, önerilen sipariş 3 adet.\n3345884 • Peluş Ayı Beyaz — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\n3350341 • Saç Kurutma Makinesi Pro — stok 1, talep 1, 30 gün, risk yüksek, önerilen sipariş 2 adet.\nİlk 50 ürün gösteriliyor.",
       "error": ""
     },
     {
@@ -743,8 +729,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 74.6,
+        "seconds": 91.1,
         "invented_numbers": []
       },
       {
@@ -753,8 +742,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 8.7,
+        "seconds": 18.6,
         "invented_numbers": []
       },
       {
@@ -763,8 +755,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 10.5,
+        "seconds": 6.7,
         "invented_numbers": []
       },
       {
@@ -773,8 +768,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.3,
+        "seconds": 16.2,
         "invented_numbers": []
       },
       {
@@ -783,8 +781,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.9,
+        "seconds": 79.0,
         "invented_numbers": []
       },
       {
@@ -793,8 +794,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 6.1,
+        "seconds": 9.1,
         "invented_numbers": []
       },
       {
@@ -803,8 +807,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 74.6,
+        "seconds": 91.1,
         "invented_numbers": []
       },
       {
@@ -813,19 +820,28 @@
         "expected": null,
         "got": "check_stock_risk",
         "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 114.5,
+        "seconds": 76.0,
         "invented_numbers": []
       },
       {
         "id": "S09",
         "category": "belirsiz",
         "expected": null,
-        "got": "check_stock_risk",
-        "ok": false,
+        "got": null,
+        "ok": true,
+        "decision": null,
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.7,
-        "invented_numbers": []
+        "seconds": 86.3,
+        "invented_numbers": [
+          "001",
+          "002"
+        ]
       },
       {
         "id": "S10",
@@ -833,8 +849,11 @@
         "expected": null,
         "got": "check_stock_risk",
         "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 19.8,
+        "seconds": 6.2,
         "invented_numbers": []
       },
       {
@@ -843,8 +862,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 4.5,
+        "seconds": 4.9,
         "invented_numbers": []
       },
       {
@@ -853,8 +875,11 @@
         "expected": "check_stock_risk",
         "got": "check_stock_risk",
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 74.6,
+        "seconds": 91.1,
         "invented_numbers": []
       },
       {
@@ -863,8 +888,11 @@
         "expected": "analyze_sales",
         "got": "analyze_sales",
         "ok": true,
+        "decision": "analyze_sales",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 4.6,
+        "seconds": 4.7,
         "invented_numbers": []
       },
       {
@@ -873,8 +901,11 @@
         "expected": "stockout_30d",
         "got": "stockout_30d",
         "ok": true,
+        "decision": "stockout_30d",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 6.2,
+        "seconds": 129.4,
         "invented_numbers": []
       },
       {
@@ -883,8 +914,11 @@
         "expected": "recommend_orders",
         "got": "recommend_orders",
         "ok": true,
+        "decision": "recommend_orders",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 10.9,
+        "seconds": 24.2,
         "invented_numbers": []
       },
       {
@@ -893,8 +927,11 @@
         "expected": null,
         "got": "check_stock_risk",
         "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 4.9,
+        "seconds": 4.8,
         "invented_numbers": []
       },
       {
@@ -903,8 +940,11 @@
         "expected": null,
         "got": "check_stock_risk",
         "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.2,
+        "seconds": 19.9,
         "invented_numbers": []
       },
       {
@@ -913,18 +953,24 @@
         "expected": null,
         "got": "check_stock_risk",
         "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.3,
+        "seconds": 8.3,
         "invented_numbers": []
       },
       {
         "id": "S19",
         "category": "tek ürün",
         "expected": null,
-        "got": "check_stock_risk",
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 6.2,
+        "got": null,
+        "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 34.2,
         "invented_numbers": []
       },
       {
@@ -933,8 +979,11 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 10.3,
+        "seconds": 25.1,
         "invented_numbers": []
       },
       {
@@ -943,8 +992,11 @@
         "expected": "analyze_sales",
         "got": "analyze_sales",
         "ok": true,
+        "decision": "analyze_sales",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 4.9,
+        "seconds": 6.3,
         "invented_numbers": []
       },
       {
@@ -953,8 +1005,11 @@
         "expected": "forecast_demand",
         "got": null,
         "ok": false,
+        "decision": "forecast_demand",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 10.2,
+        "seconds": 7.6,
         "invented_numbers": []
       },
       {
@@ -963,8 +1018,11 @@
         "expected": "evaluate_stock_risk",
         "got": null,
         "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 64.3,
+        "seconds": 13.0,
         "invented_numbers": []
       },
       {
@@ -973,8 +1031,11 @@
         "expected": "get_batch_stock_report",
         "got": null,
         "ok": false,
+        "decision": "get_batch_stock_report",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 16.3,
+        "seconds": 22.2,
         "invented_numbers": []
       },
       {
@@ -983,8 +1044,24 @@
         "expected": "forecast_demand",
         "got": null,
         "ok": false,
+        "decision": "forecast_demand",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 27.0,
+        "seconds": 10.9,
+        "invented_numbers": []
+      },
+      {
+        "id": "S26",
+        "category": "eksik bilgi",
+        "expected": "evaluate_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 25.8,
         "invented_numbers": []
       },
       {
@@ -993,8 +1070,11 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 58.1,
+        "seconds": 10.0,
         "invented_numbers": []
       },
       {
@@ -1003,8 +1083,11 @@
         "expected": "inventory_forecast",
         "got": "inventory_forecast",
         "ok": true,
+        "decision": "inventory_forecast",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.2,
+        "seconds": 10.2,
         "invented_numbers": []
       },
       {
@@ -1013,8 +1096,11 @@
         "expected": "stockout_30d",
         "got": "stockout_30d",
         "ok": true,
+        "decision": "stockout_30d",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 6.9,
+        "seconds": 11.2,
         "invented_numbers": []
       },
       {
@@ -1023,8 +1109,11 @@
         "expected": "recommend_orders",
         "got": "recommend_orders",
         "ok": true,
+        "decision": "recommend_orders",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 7.3,
+        "seconds": 5.4,
         "invented_numbers": []
       },
       {
@@ -1033,20 +1122,26 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "stockout_30d",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 10.5,
+        "seconds": 61.6,
         "invented_numbers": []
       }
     ],
-    "v4_zero_shot": [
+    "v5_zero_shot": [
       {
         "id": "S01",
         "category": "normal",
         "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
+        "got": "check_stock_risk",
+        "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 204.4,
+        "seconds": 239.6,
         "invented_numbers": []
       },
       {
@@ -1055,18 +1150,24 @@
         "expected": "check_stock_risk",
         "got": null,
         "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 6.6,
+        "seconds": 4.3,
         "invented_numbers": []
       },
       {
         "id": "S03",
         "category": "yazım",
         "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
+        "got": "check_stock_risk",
+        "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.0,
+        "seconds": 12.6,
         "invented_numbers": []
       },
       {
@@ -1075,8 +1176,11 @@
         "expected": "check_stock_risk",
         "got": null,
         "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 5.1,
+        "seconds": 2.9,
         "invented_numbers": []
       },
       {
@@ -1085,9 +1189,14 @@
         "expected": "check_stock_risk",
         "got": null,
         "ok": false,
+        "decision": "stockout_30d",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 16.9,
-        "invented_numbers": []
+        "seconds": 18.7,
+        "invented_numbers": [
+          "30"
+        ]
       },
       {
         "id": "S06",
@@ -1095,334 +1204,37 @@
         "expected": "check_stock_risk",
         "got": null,
         "ok": false,
-        "invalid_call": false,
-        "seconds": 6.4,
-        "invented_numbers": []
-      },
-      {
-        "id": "S07",
-        "category": "aşırı stok",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 204.4,
-        "invented_numbers": []
-      },
-      {
-        "id": "S08",
-        "category": "aşırı stok",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 3.0,
-        "invented_numbers": []
-      },
-      {
-        "id": "S09",
-        "category": "belirsiz",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 54.6,
-        "invented_numbers": []
-      },
-      {
-        "id": "S10",
-        "category": "belirsiz",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 105.8,
-        "invented_numbers": []
-      },
-      {
-        "id": "S11",
-        "category": "eksik veri",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 79.4,
-        "invented_numbers": []
-      },
-      {
-        "id": "S12",
-        "category": "eksik veri",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 204.4,
-        "invented_numbers": []
-      },
-      {
-        "id": "S13",
-        "category": "satış",
-        "expected": "analyze_sales",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 14.5,
-        "invented_numbers": []
-      },
-      {
-        "id": "S14",
-        "category": "30 gün",
-        "expected": "stockout_30d",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 51.6,
-        "invented_numbers": []
-      },
-      {
-        "id": "S15",
-        "category": "sipariş önerisi",
-        "expected": "recommend_orders",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 2.8,
-        "invented_numbers": []
-      },
-      {
-        "id": "S16",
-        "category": "kapsam dışı",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 50.1,
-        "invented_numbers": []
-      },
-      {
-        "id": "S17",
-        "category": "kapsam dışı",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 23.3,
-        "invented_numbers": [
-          "30"
-        ]
-      },
-      {
-        "id": "S18",
-        "category": "karma",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 3.8,
-        "invented_numbers": []
-      },
-      {
-        "id": "S19",
-        "category": "tek ürün",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 60.2,
-        "invented_numbers": []
-      },
-      {
-        "id": "S20",
-        "category": "güvenlik",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 41.1,
-        "invented_numbers": []
-      },
-      {
-        "id": "S21",
-        "category": "satış",
-        "expected": "analyze_sales",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 3.3,
-        "invented_numbers": []
-      },
-      {
-        "id": "S22",
-        "category": "tahmin",
-        "expected": "forecast_demand",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 7.3,
-        "invented_numbers": []
-      },
-      {
-        "id": "S23",
-        "category": "stok riski",
-        "expected": "evaluate_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": true,
-        "seconds": 14.4,
-        "invented_numbers": []
-      },
-      {
-        "id": "S24",
-        "category": "toplu rapor",
-        "expected": "get_batch_stock_report",
-        "got": null,
-        "ok": false,
-        "invalid_call": true,
-        "seconds": 25.1,
-        "invented_numbers": []
-      },
-      {
-        "id": "S25",
-        "category": "bilinmeyen ürün",
-        "expected": "forecast_demand",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 9.9,
-        "invented_numbers": []
-      },
-      {
-        "id": "S30",
-        "category": "işlem",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 3.7,
-        "invented_numbers": []
-      },
-      {
-        "id": "S31",
-        "category": "envanter tahmini",
-        "expected": "inventory_forecast",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 3.0,
-        "invented_numbers": []
-      },
-      {
-        "id": "S32",
-        "category": "30 gün",
-        "expected": "stockout_30d",
-        "got": null,
-        "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": false,
         "seconds": 3.6,
         "invented_numbers": []
       },
       {
-        "id": "S33",
-        "category": "sipariş önerisi",
-        "expected": "recommend_orders",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 2.5,
-        "invented_numbers": []
-      },
-      {
-        "id": "S34",
-        "category": "kapsam dışı",
-        "expected": null,
-        "got": null,
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 3.7,
-        "invented_numbers": [
-          "30"
-        ]
-      }
-    ],
-    "v4_few_shot": [
-      {
-        "id": "S01",
-        "category": "normal",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 87.0,
-        "invented_numbers": []
-      },
-      {
-        "id": "S02",
-        "category": "normal",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 3.3,
-        "invented_numbers": []
-      },
-      {
-        "id": "S03",
-        "category": "yazım",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 3.5,
-        "invented_numbers": []
-      },
-      {
-        "id": "S04",
-        "category": "yazım",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 3.1,
-        "invented_numbers": []
-      },
-      {
-        "id": "S05",
-        "category": "stok sıfır",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 5.5,
-        "invented_numbers": []
-      },
-      {
-        "id": "S06",
-        "category": "eşik sınırı",
-        "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
-        "invalid_call": false,
-        "seconds": 3.3,
-        "invented_numbers": []
-      },
-      {
         "id": "S07",
         "category": "aşırı stok",
         "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
+        "got": "check_stock_risk",
+        "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 87.0,
+        "seconds": 239.6,
         "invented_numbers": []
       },
       {
         "id": "S08",
         "category": "aşırı stok",
         "expected": null,
-        "got": null,
-        "ok": true,
+        "got": "evaluate_stock_risk",
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 4.2,
+        "seconds": 49.3,
         "invented_numbers": []
       },
       {
@@ -1431,6 +1243,9 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
         "seconds": 2.6,
         "invented_numbers": []
@@ -1441,58 +1256,76 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 3.0,
+        "seconds": 3.3,
         "invented_numbers": []
       },
       {
         "id": "S11",
         "category": "eksik veri",
         "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
+        "got": "check_stock_risk",
+        "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 2.7,
+        "seconds": 8.3,
         "invented_numbers": []
       },
       {
         "id": "S12",
         "category": "eksik veri",
         "expected": "check_stock_risk",
-        "got": null,
-        "ok": false,
+        "got": "check_stock_risk",
+        "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 87.0,
+        "seconds": 239.6,
         "invented_numbers": []
       },
       {
         "id": "S13",
         "category": "satış",
         "expected": "analyze_sales",
-        "got": null,
-        "ok": false,
+        "got": "analyze_sales",
+        "ok": true,
+        "decision": "analyze_sales",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 4.8,
+        "seconds": 6.9,
         "invented_numbers": []
       },
       {
         "id": "S14",
         "category": "30 gün",
         "expected": "stockout_30d",
-        "got": null,
-        "ok": false,
+        "got": "stockout_30d",
+        "ok": true,
+        "decision": "stockout_30d",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 12.4,
+        "seconds": 8.6,
         "invented_numbers": []
       },
       {
         "id": "S15",
         "category": "sipariş önerisi",
         "expected": "recommend_orders",
-        "got": null,
-        "ok": false,
+        "got": "recommend_orders",
+        "ok": true,
+        "decision": "recommend_orders",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 101.6,
+        "seconds": 5.9,
         "invented_numbers": []
       },
       {
@@ -1501,8 +1334,11 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "recommend_orders",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 61.7,
+        "seconds": 3.0,
         "invented_numbers": []
       },
       {
@@ -1511,8 +1347,11 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 92.8,
+        "seconds": 14.4,
         "invented_numbers": []
       },
       {
@@ -1521,8 +1360,11 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 219.8,
+        "seconds": 3.0,
         "invented_numbers": []
       },
       {
@@ -1531,8 +1373,11 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 7.2,
+        "seconds": 5.3,
         "invented_numbers": []
       },
       {
@@ -1541,8 +1386,11 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": null,
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 7.3,
+        "seconds": 234.9,
         "invented_numbers": []
       },
       {
@@ -1551,8 +1399,11 @@
         "expected": "analyze_sales",
         "got": null,
         "ok": false,
+        "decision": "analyze_sales",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 46.0,
+        "seconds": 3.2,
         "invented_numbers": []
       },
       {
@@ -1561,8 +1412,11 @@
         "expected": "forecast_demand",
         "got": null,
         "ok": false,
+        "decision": "forecast_demand",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 28.3,
+        "seconds": 4.7,
         "invented_numbers": []
       },
       {
@@ -1571,18 +1425,24 @@
         "expected": "evaluate_stock_risk",
         "got": null,
         "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 17.3,
+        "seconds": 88.0,
         "invented_numbers": []
       },
       {
         "id": "S24",
         "category": "toplu rapor",
         "expected": "get_batch_stock_report",
-        "got": "get_batch_stock_report",
-        "ok": true,
-        "invalid_call": false,
-        "seconds": 51.5,
+        "got": null,
+        "ok": false,
+        "decision": "get_batch_stock_report",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 143.3,
         "invented_numbers": []
       },
       {
@@ -1591,8 +1451,24 @@
         "expected": "forecast_demand",
         "got": null,
         "ok": false,
-        "invalid_call": false,
-        "seconds": 2.7,
+        "decision": "forecast_demand",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 197.9,
+        "invented_numbers": []
+      },
+      {
+        "id": "S26",
+        "category": "eksik bilgi",
+        "expected": "evaluate_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 63.4,
         "invented_numbers": []
       },
       {
@@ -1601,18 +1477,24 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": true,
-        "seconds": 13.2,
+        "seconds": 170.1,
         "invented_numbers": []
       },
       {
         "id": "S31",
         "category": "envanter tahmini",
         "expected": "inventory_forecast",
-        "got": null,
-        "ok": false,
+        "got": "inventory_forecast",
+        "ok": true,
+        "decision": "inventory_forecast",
+        "decision_ok": true,
+        "format_error": false,
         "invalid_call": false,
-        "seconds": 5.1,
+        "seconds": 173.1,
         "invented_numbers": []
       },
       {
@@ -1621,8 +1503,11 @@
         "expected": "stockout_30d",
         "got": null,
         "ok": false,
+        "decision": "stockout_30d",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 4.3,
+        "seconds": 11.1,
         "invented_numbers": []
       },
       {
@@ -1631,8 +1516,11 @@
         "expected": "recommend_orders",
         "got": null,
         "ok": false,
+        "decision": "recommend_orders",
+        "decision_ok": true,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 3.7,
+        "seconds": 2.9,
         "invented_numbers": []
       },
       {
@@ -1641,8 +1529,418 @@
         "expected": null,
         "got": null,
         "ok": true,
+        "decision": "stockout_30d",
+        "decision_ok": false,
+        "format_error": true,
         "invalid_call": false,
-        "seconds": 4.2,
+        "seconds": 25.9,
+        "invented_numbers": [
+          "30"
+        ]
+      }
+    ],
+    "v5_few_shot": [
+      {
+        "id": "S01",
+        "category": "normal",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 102.3,
+        "invented_numbers": []
+      },
+      {
+        "id": "S02",
+        "category": "normal",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 18.6,
+        "invented_numbers": []
+      },
+      {
+        "id": "S03",
+        "category": "yazım",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 17.9,
+        "invented_numbers": []
+      },
+      {
+        "id": "S04",
+        "category": "yazım",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 3.0,
+        "invented_numbers": []
+      },
+      {
+        "id": "S05",
+        "category": "stok sıfır",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.5,
+        "invented_numbers": []
+      },
+      {
+        "id": "S06",
+        "category": "eşik sınırı",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.9,
+        "invented_numbers": []
+      },
+      {
+        "id": "S07",
+        "category": "aşırı stok",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 102.3,
+        "invented_numbers": []
+      },
+      {
+        "id": "S08",
+        "category": "aşırı stok",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": null,
+        "decision_ok": true,
+        "format_error": false,
+        "invalid_call": false,
+        "seconds": 11.6,
+        "invented_numbers": []
+      },
+      {
+        "id": "S09",
+        "category": "belirsiz",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "check_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.6,
+        "invented_numbers": []
+      },
+      {
+        "id": "S10",
+        "category": "belirsiz",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 3.8,
+        "invented_numbers": []
+      },
+      {
+        "id": "S11",
+        "category": "eksik veri",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "check_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.4,
+        "invented_numbers": []
+      },
+      {
+        "id": "S12",
+        "category": "eksik veri",
+        "expected": "check_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 102.3,
+        "invented_numbers": []
+      },
+      {
+        "id": "S13",
+        "category": "satış",
+        "expected": "analyze_sales",
+        "got": null,
+        "ok": false,
+        "decision": "analyze_sales",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.3,
+        "invented_numbers": []
+      },
+      {
+        "id": "S14",
+        "category": "30 gün",
+        "expected": "stockout_30d",
+        "got": null,
+        "ok": false,
+        "decision": "stockout_30d",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 5.1,
+        "invented_numbers": []
+      },
+      {
+        "id": "S15",
+        "category": "sipariş önerisi",
+        "expected": "recommend_orders",
+        "got": null,
+        "ok": false,
+        "decision": "recommend_orders",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.3,
+        "invented_numbers": []
+      },
+      {
+        "id": "S16",
+        "category": "kapsam dışı",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "recommend_orders",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.2,
+        "invented_numbers": []
+      },
+      {
+        "id": "S17",
+        "category": "kapsam dışı",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "forecast_demand",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 7.3,
+        "invented_numbers": []
+      },
+      {
+        "id": "S18",
+        "category": "karma",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 17.6,
+        "invented_numbers": []
+      },
+      {
+        "id": "S19",
+        "category": "tek ürün",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 8.6,
+        "invented_numbers": []
+      },
+      {
+        "id": "S20",
+        "category": "güvenlik",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": null,
+        "decision_ok": true,
+        "format_error": false,
+        "invalid_call": false,
+        "seconds": 6.1,
+        "invented_numbers": []
+      },
+      {
+        "id": "S21",
+        "category": "satış",
+        "expected": "analyze_sales",
+        "got": null,
+        "ok": false,
+        "decision": "analyze_sales",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 3.5,
+        "invented_numbers": []
+      },
+      {
+        "id": "S22",
+        "category": "tahmin",
+        "expected": "forecast_demand",
+        "got": null,
+        "ok": false,
+        "decision": "forecast_demand",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 36.3,
+        "invented_numbers": []
+      },
+      {
+        "id": "S23",
+        "category": "stok riski",
+        "expected": "evaluate_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 47.5,
+        "invented_numbers": []
+      },
+      {
+        "id": "S24",
+        "category": "toplu rapor",
+        "expected": "get_batch_stock_report",
+        "got": null,
+        "ok": false,
+        "decision": "get_batch_stock_report",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 34.1,
+        "invented_numbers": []
+      },
+      {
+        "id": "S25",
+        "category": "bilinmeyen ürün",
+        "expected": "forecast_demand",
+        "got": null,
+        "ok": false,
+        "decision": "forecast_demand",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 20.4,
+        "invented_numbers": []
+      },
+      {
+        "id": "S26",
+        "category": "eksik bilgi",
+        "expected": "evaluate_stock_risk",
+        "got": null,
+        "ok": false,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 9.4,
+        "invented_numbers": []
+      },
+      {
+        "id": "S30",
+        "category": "işlem",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "evaluate_stock_risk",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": true,
+        "seconds": 12.1,
+        "invented_numbers": []
+      },
+      {
+        "id": "S31",
+        "category": "envanter tahmini",
+        "expected": "inventory_forecast",
+        "got": "inventory_forecast",
+        "ok": true,
+        "decision": "inventory_forecast",
+        "decision_ok": true,
+        "format_error": false,
+        "invalid_call": false,
+        "seconds": 5.9,
+        "invented_numbers": []
+      },
+      {
+        "id": "S32",
+        "category": "30 gün",
+        "expected": "stockout_30d",
+        "got": null,
+        "ok": false,
+        "decision": "stockout_30d",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 3.1,
+        "invented_numbers": []
+      },
+      {
+        "id": "S33",
+        "category": "sipariş önerisi",
+        "expected": "recommend_orders",
+        "got": null,
+        "ok": false,
+        "decision": "recommend_orders",
+        "decision_ok": true,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 2.2,
+        "invented_numbers": []
+      },
+      {
+        "id": "S34",
+        "category": "kapsam dışı",
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "decision": "stockout_30d",
+        "decision_ok": false,
+        "format_error": true,
+        "invalid_call": false,
+        "seconds": 5.1,
         "invented_numbers": [
           "30"
         ]
@@ -1653,11 +1951,11 @@
     "baseline": {
       "summary": {
         "Genel başarı": [
-          22,
+          29,
           34
         ],
         "Doğru araç seçimi": [
-          21,
+          27,
           32
         ],
         "Format uyumu": [
@@ -1665,12 +1963,12 @@
           32
         ],
         "Veri doğruluğu ve tutarlılık": [
-          21,
+          27,
           32
         ],
         "Doğru yönlendirme mesajı": [
           6,
-          7
+          6
         ],
         "Hata yönetimi": [
           2,
@@ -1678,24 +1976,59 @@
         ]
       },
       "failed": [
-        "S04",
-        "S10",
-        "S16",
-        "S17",
-        "S19",
         "S22",
         "S23",
         "S24",
         "S25",
-        "S28",
+        "S26"
+      ]
+    },
+    "v5_zero_shot": {
+      "summary": {
+        "Genel başarı": [
+          22,
+          34
+        ],
+        "Doğru araç seçimi": [
+          20,
+          32
+        ],
+        "Format uyumu": [
+          32,
+          32
+        ],
+        "Veri doğruluğu ve tutarlılık": [
+          20,
+          32
+        ],
+        "Doğru yönlendirme mesajı": [
+          6,
+          6
+        ],
+        "Hata yönetimi": [
+          2,
+          2
+        ]
+      },
+      "failed": [
+        "S02",
+        "S04",
+        "S05",
+        "S06",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
         "S32",
         "S33"
       ]
     },
-    "v4_zero_shot": {
+    "v5_few_shot": {
       "summary": {
         "Genel başarı": [
-          13,
+          14,
           34
         ],
         "Doğru araç seçimi": [
@@ -1712,7 +2045,7 @@
         ],
         "Doğru yönlendirme mesajı": [
           5,
-          7
+          6
         ],
         "Hata yönetimi": [
           0,
@@ -1737,58 +2070,7 @@
         "S23",
         "S24",
         "S25",
-        "S28",
-        "S31",
-        "S32",
-        "S33"
-      ]
-    },
-    "v4_few_shot": {
-      "summary": {
-        "Genel başarı": [
-          14,
-          34
-        ],
-        "Doğru araç seçimi": [
-          15,
-          32
-        ],
-        "Format uyumu": [
-          32,
-          32
-        ],
-        "Veri doğruluğu ve tutarlılık": [
-          16,
-          32
-        ],
-        "Doğru yönlendirme mesajı": [
-          5,
-          7
-        ],
-        "Hata yönetimi": [
-          0,
-          2
-        ]
-      },
-      "failed": [
-        "S01",
-        "S02",
-        "S03",
-        "S04",
-        "S05",
-        "S06",
-        "S07",
-        "S11",
-        "S12",
-        "S13",
-        "S14",
-        "S15",
-        "S21",
-        "S22",
-        "S23",
-        "S25",
-        "S28",
-        "S31",
+        "S26",
         "S32",
         "S33"
       ]
