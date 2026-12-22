@@ -27,7 +27,7 @@ AI Assistant bölümünde demo anahtarı kapalıyken şu soruları sor. Beklenen
 
 ## Arayüz
 
-Ekran görüntüleri proje veri setiyle alındı. AI Assistant görüntüleri demo modundadır.
+Ekran görüntüleri proje veri setiyle alındı. AI Assistant görüntüleri demo modundadır. Arayüz Türkçe ve İngilizce kullanılabilir (Streamlit'te kenar çubuğundaki "Dil / Language", HTML panelinde TR/EN seçimi); İngilizce görüntüler [docs/screenshots/en/](docs/screenshots/en/) klasöründe, rapor ve sunumda bunlar kullanılır.
 
 | Ekran | Görüntü |
 | --- | --- |
