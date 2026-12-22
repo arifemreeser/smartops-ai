@@ -25,6 +25,21 @@ AI Assistant bölümünde demo anahtarı kapalıyken şu soruları sor. Beklenen
 | Hangi ürünler için yeniden sipariş vermeliyim? | recommend_orders | 88 ürün |
 | Envanter tahmini | inventory_forecast | 250 eşleşen ürün |
 
+## Arayüz
+
+Ekran görüntüleri proje veri setiyle alındı. AI Assistant görüntüleri demo modundadır.
+
+| Ekran | Görüntü |
+| --- | --- |
+| Dashboard: 250 ürün, 56 kritik, 12 tükenen | [dashboard.png](docs/screenshots/dashboard.png) |
+| AI Assistant: risk sorusu ve reddedilen sipariş isteği | [ai-assistant-risk.png](docs/screenshots/ai-assistant-risk.png) |
+| AI Assistant: en çok satılan 5 ürün | [ai-assistant-satis.png](docs/screenshots/ai-assistant-satis.png) |
+| Talep Tahmini: 57 ürün 30 günde tükenir, 88 sipariş önerisi | [talep-tahmini.png](docs/screenshots/talep-tahmini.png) |
+| Tedarikçiler: 9 tedarikçi, 878 gecikmiş parça | [tedarikciler.png](docs/screenshots/tedarikciler.png) |
+| Stok Analizi | [stok-analizi.png](docs/screenshots/stok-analizi.png) |
+| Veri Yönetimi: stok CSV yükleme | [veri-yonetimi.png](docs/screenshots/veri-yonetimi.png) |
+| HTML paneli | [html-panel.png](docs/screenshots/html-panel.png) |
+
 ## LangGraph mimarisi
 
 ```mermaid

@@ -78,6 +78,15 @@ Bütün beklentiler (kritik stok, satış toplamları, tahminler, risk, tükenme
 | Doğru yönlendirme mesajı | `answer_contains` verilen senaryoda kullanıcıya doğru mesaj gösteriliyor mu |
 | Hata yönetimi | Bozuk veride sistem çökmeden `ValueError` veriyor mu |
 
+Canlı modda prompt stratejileri ayrıca tek başına (kural katmanı olmadan) karşılaştırılır:
+
+| Sütun | Ne demek |
+|---|---|
+| Tek başına: doğru araç | Model doğru aracı geçerli bir çağrıyla (tek, argümansız) seçti mi; agent yalnızca bunu kabul eder |
+| Karar (biçim hariç) | Model aracı argümanla çağırdıysa ya da adını düz metne yazdıysa (ör. `recommend_orders()`) o da karar sayılır; kararın mı biçimin mi yanlış olduğunu ayırır |
+| Biçim hatası | Model bir araç seçti ama geçerli çağrı üretmedi |
+| Filtreyle birlikte | Strateji kural katmanı ve LangGraph akışıyla uçtan uca çalıştığında genel başarı |
+
 `live` modda her prompt stratejisi iki şekilde ölçülür:
 
 - **Tek başına:** Soru kural katmanı olmadan doğrudan modele sorulur. Model beş araçtan doğru olanı tek ve parametresiz bir çağrıyla seçmeli ya da araç gerekmiyorsa hiç çağırmamalı. Yalnızca promptun etkisini gösterir.

@@ -282,6 +282,16 @@ class TestRun(unittest.TestCase):
             if item["expected_tool"] is None:
                 self.assertTrue(result["checks"]["tool"], result)
 
+    def test_text_choice(self):
+        # Canlı ölçümde Qwen bazen aracı çağırmak yerine adını düz metne yazdı.
+        for text, tool in [("recommend_orders()", "recommend_orders"), ("evaluate_stock_risk{}", "evaluate_stock_risk"),
+                           ("forecast_demand 3393525", "forecast_demand"), ("  check_stock_risk", TOOL),
+                           ("Kritik stok, eşiğin altındaki stoktur.", None), ("check_stock_riskx", None), ("", None)]:
+            self.assertEqual(run_eval.text_choice(text), tool, text)
+        self.assertEqual(run_eval.decision([], "recommend_orders()"), "recommend_orders")
+        self.assertEqual(run_eval.decision([dict(name="analyze_sales", args={"top": 5})], ""), "analyze_sales")
+        self.assertIsNone(run_eval.decision([dict(name="olmayan_arac", args={})], ""))
+
     @unittest.skipUnless(HAS_LANGGRAPH, "LangGraph kurulu değil")
     def test_compare_prompts(self):
         scenarios = [scenario(id="A", question="Kritik stoklar?"),
@@ -300,6 +310,10 @@ class TestRun(unittest.TestCase):
         summary = run_eval.prompt_summary(table["v5_few_shot"])
         self.assertEqual((summary["correct"], summary["total"], summary["invalid"], summary["invented"]),
                          (3, 4, 1, 1))
+        # C'deki argümanlı çağrı biçim hatasıdır ama karar (kritik stok aracı) doğrudur.
+        self.assertEqual((summary["decided"], summary["format_errors"]), (4, 1))
+        self.assertEqual((table["v5_few_shot"][2]["decision"], table["v5_few_shot"][2]["format_error"]),
+                         (TOOL, True))
         self.assertGreaterEqual(summary["median_seconds"], 0)
         logged = []
         run_eval.compare_prompts(FakeModel(), scenarios[:1], ["v5_zero_shot"], log=logged.append)

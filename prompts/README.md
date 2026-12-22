@@ -7,11 +7,11 @@ Agent'ın ana talimatı (system prompt) burada parçalara bölünmüş olarak du
 | Dosya | Ne işe yarar |
 |---|---|
 | `system_v4.md` | Rol ve görev: agent kim, hangi kararı veriyor (v4 ve v5 ortak) |
-| `rules_v3.md` | Veri uydurmama, tek ve parametresiz araç çağrısı, yanıt formatı kuralları (v3, v4 ve v5 ortak) |
+| `rules_v4.md` | Veri uydurmama, tek ve argümansız araç çağrısı, yanıt formatı kuralları (v5) |
 | `tools_v5.md` | Sekiz aracın tanımı ve sırayla uygulanan karar adımları |
 | `examples_v5.md` | Örnek soru ve karar çiftleri (few-shot) |
 | `build_prompt.py` | Parçaları birleştirip strateji üretir; `CURRENT` bugün ölçülen stratejilerdir |
-| `tools_v4.md`, `examples_v4.md` | Önceki sürüm (ilk canlı ölçüm bununla yapıldı) |
+| `rules_v3.md`, `tools_v4.md`, `examples_v4.md` | Önceki sürüm v4 (21–22.12.2026 canlı ölçümleri bununla yapıldı) |
 | `*_v3.md`, `system.md`, `rules*.md`, `tools*.md`, `examples*.md` | Emekli v1, v2, v3 parçaları |
 
 ## Stratejiler
@@ -19,7 +19,7 @@ Agent'ın ana talimatı (system prompt) burada parçalara bölünmüş olarak du
 | Strateji | İçerik | Durum |
 |---|---|---|
 | `baseline` | Arif'in kök klasördeki `prompt.txt` dosyası. Karşılaştırma için okunur, değiştirilmez. | Güncel |
-| `v5_zero_shot` | system_v4 + rules_v3 + tools_v5 (örneksiz) | Güncel |
+| `v5_zero_shot` | system_v4 + rules_v4 + tools_v5 (örneksiz) | Güncel |
 | `v5_few_shot` | v5_zero_shot + examples_v5 (örnekli) | Güncel |
 | `v4_zero_shot`, `v4_few_shot` | v5'ten önceki sürüm; risk aracı için stok miktarını şart koşar | Önceki |
 | `v3_zero_shot`, `v3_few_shot` | Beş araçlı agent için; yeni üç aracı tanımaz | Emekli |
@@ -36,12 +36,13 @@ v4, sekiz araçlı agent için yazıldı (v3'ün devamı):
 - v2 ve v3'ten gelenler: veri uydurmama, yazım biçiminin kararı değiştirmemesi, kritik stok eş anlamlıları.
 - Örnekler test sorularında geçmeyen ürün kodlarıyla yazıldı (3287788, 3295615, 3308543, 3310620, 3312817, 3315999): 10 "araç çağır", 5 "araç çağırma". Kontrol setindeki kalıplar kullanılmadı.
 
-v5, v4'ün yalnızca araç ve örnek parçasını değiştirir (sistem ve kural parçaları aynı). Neden: agent'ın yeteneği değişti.
+v5, v4'ün araç, örnek ve kural parçalarını değiştirir (sistem parçası aynı). Neden: agent'ın yeteneği değişti ve canlı ölçüm bir biçim hatası gösterdi.
 
 - Agent artık tek ürün risk sorusunda stok miktarı verilmezse envanterdeki güncel stoğu kullanıyor ("3285284 stok riski nedir?"). v4 modele "stok miktarı da verilmişse evaluate_stock_risk" dediği için bu soruda model araç çağırmaz ve kural katmanıyla uyuşmazdı.
 - Golden setteki iki bulgu karar adımlarına genel kural olarak eklendi: "sipariş vermem gereken ürünler" öneri sorusudur; 30 günlük tükenme sorusunda "stok" kelimesi geçmesi gerekmez.
 - examples_v5, v4'e tek örnek ekler: stok miktarı olmayan risk sorusu (3428644).
-- Qwen CPU yolunda bağlam 3072 token; v5 few-shot yaklaşık 5.250 karakterdir, bu sınırın altında kalmalıdır.
+- Biçim düzeltmesi (`rules_v4.md`): v4'teki "Araç çağırıyorsan yalnızca araç çağrısını üret" ve "argümanı her zaman boş bırak: {}" cümleleriyle Qwen çağrıyı düz metne yazıyordu (`evaluate_stock_risk{}`); Ollama bunu araç çağrısı saymadığı için v4 altın sette modele sorulan 30 sorunun örneksizde hiçbirinde, örneklide yalnızca birinde geçerli çağrı yaptı. `{}` cümleden çıkarılınca model kendi argümanını ekledi (`{'top': 5}`). v5 iki kuralı ayrı söyler: aracı araç çağrısı olarak çağır, adını metne yazma; argümanları boş bırak. Qwen'in `<tool_call>` biçimini açıkça göstermek denendi, daha kötü sonuç verdi. Değerlendirme bu yüzden kararı ve biçimi ayrı sayar (bkz. `evaluation/README.md`).
+- Qwen CPU yolunda bağlam 3072 token; v5 few-shot yaklaşık 5.370 karakterdir, bu sınırın altında kalmalıdır.
 
 Birleşmiş promptu görmek için repo kök klasöründen:
 

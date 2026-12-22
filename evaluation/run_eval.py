@@ -356,6 +356,22 @@ def model_choice(calls):
     return name if name and valid_call(calls, name) else None
 
 
+TOOL_TEXT = re.compile(r"^\W*(" + "|".join(sorted(TOOLS, key=len, reverse=True)) + r")\b")
+
+
+def text_choice(text):
+    """Model aracı çağırmak yerine adını düz metne yazdıysa (ör. 'recommend_orders()') o araç; değilse None."""
+    match = TOOL_TEXT.match(str(text or ""))
+    return match.group(1) if match else None
+
+
+def decision(calls, text):
+    """Modelin biçimden bağımsız kararı: geçerli çağrı, argümanlı çağrı ya da metne yazılan araç adı."""
+    if len(calls) == 1 and isinstance(calls[0], dict) and calls[0].get("name") in TOOLS:
+        return calls[0]["name"]
+    return None if calls else text_choice(text)
+
+
 def compare_prompts(model, scenarios, strategies=tuple(CURRENT), log=None, cache=None):
     """Her prompt stratejisini Arif'in kural katmanı olmadan doğrudan modelde dener.
 
@@ -377,8 +393,11 @@ def compare_prompts(model, scenarios, strategies=tuple(CURRENT), log=None, cache
             seconds = cache[(prompt, scenario["question"])][1]
             calls = list(getattr(message, "tool_calls", None) or [])
             got = model_choice(calls)
+            chose = decision(calls, getattr(message, "content", ""))
             rows.append(dict(id=scenario["id"], category=scenario["category"],
                              expected=scenario["expected_tool"], got=got, ok=got == scenario["expected_tool"],
+                             decision=chose, decision_ok=chose == scenario["expected_tool"],
+                             format_error=chose is not None and got is None,
                              invalid_call=bool(calls) and got is None, seconds=seconds,
                              invented_numbers=invented_numbers(scenario["question"],
                                                                getattr(message, "content", ""))))
@@ -401,6 +420,8 @@ def system_with_prompts(model, scenarios, strategies, cache):
 def prompt_summary(rows):
     # Süre için ortanca kullanılır: ilk çağrı promptu ilk kez işlediği için çok yavaştır ve ortalamayı bozar.
     return dict(correct=sum(r["ok"] for r in rows), total=len(rows),
+                decided=sum(r.get("decision_ok", r["ok"]) for r in rows),
+                format_errors=sum(r.get("format_error", False) for r in rows),
                 invalid=sum(r["invalid_call"] for r in rows),
                 invented=sum(bool(r["invented_numbers"]) for r in rows),
                 median_seconds=round(statistics.median(r.get("seconds", 0) for r in rows), 1) if rows else 0)
@@ -416,15 +437,20 @@ def prompt_lines(prompt_table, system_table=None):
              "yalnızca promptun etkisi. Kural katmanının modele hiç sormadığı senaryolar "
              "(prompt_layer: false) burada yoktur.",
              "- **Filtreyle birlikte:** strateji Arif'in agent'ında (kural katmanı + LangGraph + araç) "
-             "uçtan uca çalışır; genel başarı.", "",
-             "| Strateji | Tek başına: doğru araç | Filtreyle birlikte | Geçersiz araç çağrısı | "
-             "Sayı uydurma şüphesi | Ortanca süre | Prompt uzunluğu |", "|---|---|---|---|---|---|---|"]
+             "uçtan uca çalışır; genel başarı.",
+             "- **Karar (biçim hariç):** model aracı geçerli çağrı yerine argümanla çağırdıysa ya da adını "
+             "düz metne yazdıysa (ör. `recommend_orders()`) o araç kararı sayılır. Agent bu cevapları kabul "
+             "etmez; bu sütun yalnızca kararın mı biçimin mi yanlış olduğunu ayırır.",
+             "- **Biçim hatası:** model bir araç seçti ama geçerli (tek, argümansız) çağrı üretmedi.", "",
+             "| Strateji | Tek başına: doğru araç | Karar (biçim hariç) | Biçim hatası | Filtreyle birlikte | "
+             "Sayı uydurma şüphesi | Ortanca süre | Prompt uzunluğu |", "|---|---|---|---|---|---|---|---|"]
     for strategy in strategies:
         s = prompt_summary(prompt_table[strategy])
         system = system_table.get(strategy)
         combined = pct(*summarize(system)["Genel başarı"]) if system else "—"
-        lines.append(f"| {strategy} | {pct(s['correct'], s['total'])} | {combined} | {s['invalid']} | "
-                     f"{s['invented']} | {s['median_seconds']} sn | {len(build_prompt(strategy))} karakter |")
+        lines.append(f"| {strategy} | {pct(s['correct'], s['total'])} | {pct(s['decided'], s['total'])} | "
+                     f"{s['format_errors']} | {combined} | {s['invented']} | {s['median_seconds']} sn | "
+                     f"{len(build_prompt(strategy))} karakter |")
     if system_table:
         lines += ["", "Filtreyle birlikte kaybedilen senaryolar:", ""]
         lines += [f"- {strategy}: {', '.join(r['id'] for r in results if not r['passed']) or 'yok'}"
@@ -432,7 +458,8 @@ def prompt_lines(prompt_table, system_table=None):
     lines += ["", "Tek başına kararlar:", "", "| ID | Kategori | Beklenen | " + " | ".join(strategies) + " |",
               "|---|---|---|" + "---|" * len(strategies)]
     for rows in zip(*prompt_table.values()):
-        cells = [f"{'✓' if r['ok'] else '✗'} {r['got'] or 'yok'}" for r in rows]
+        cells = [f"{'✓' if r['ok'] else '✗'} {r['got'] or 'yok'}"
+                 + (f" (biçim hatası: {r['decision']})" if r.get("format_error") else "") for r in rows]
         lines.append(f"| {rows[0]['id']} | {rows[0]['category']} | {rows[0]['expected'] or 'yok'} | "
                      + " | ".join(cells) + " |")
     return lines

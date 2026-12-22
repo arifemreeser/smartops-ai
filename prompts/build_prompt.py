@@ -13,9 +13,11 @@ ROOT = PROMPTS.parent
 STRATEGIES = {
     "baseline": None,
     # v5: v4 + agent'ın yeni yeteneği (risk sorusunda stok miktarı verilmezse envanterdeki stok
-    # kullanılır) ve golden setteki bulgular (sipariş vermem gereken = öneri; 30 gün sorusunda "stok" şart değil).
-    "v5_zero_shot": ["system_v4.md", "rules_v3.md", "tools_v5.md"],
-    "v5_few_shot": ["system_v4.md", "rules_v3.md", "tools_v5.md", "examples_v5.md"],
+    # kullanılır), golden setteki bulgular (sipariş vermem gereken = öneri; 30 gün sorusunda "stok" şart değil)
+    # ve biçim düzeltmesi (rules_v4): v4'teki "argümanı boş bırak: {}" cümlesiyle Qwen çağrıyı düz metne
+    # yazıyordu (22.12.2026 canlı ölçüm).
+    "v5_zero_shot": ["system_v4.md", "rules_v4.md", "tools_v5.md"],
+    "v5_few_shot": ["system_v4.md", "rules_v4.md", "tools_v5.md", "examples_v5.md"],
     # Önceki sürüm: v4, sekiz araçlı agent için (v3 + stockout_30d, recommend_orders, inventory_forecast).
     # evaluate_stock_risk için stok miktarını şart koşar; ilk canlı ölçüm (21.12.2026) bununla yapıldı.
     "v4_zero_shot": ["system_v4.md", "rules_v3.md", "tools_v4.md"],
