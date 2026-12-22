@@ -42,7 +42,7 @@ SALES = {"tool": "analyze_sales", "answer": "23843 • PAPER CRAFT — 80995 ade
 class FakeModel:
     """Gelen promptu kaydeden sahte model.
 
-    'geçersiz' geçen soruda parametreli (geçersiz) çağrı yapar, 'kritik' geçen soruda kritik
+    'geçersiz' geçen soruda bozuk (sözlük olmayan) argümanla çağrı yapar, 'kritik' geçen soruda kritik
     stok aracını, 'satış' geçen soruda satış aracını doğru çağırır; diğerlerinde araç çağırmaz
     ama metne uydurma bir sayı yazar.
     """
@@ -58,7 +58,7 @@ class FakeModel:
         self.prompts.append(messages[0][1])
         question = messages[-1][1].lower()
         if "geçersiz" in question:
-            return SimpleNamespace(tool_calls=[dict(name=TOOL, args={"path": "x"})], content="")
+            return SimpleNamespace(tool_calls=[dict(name=TOOL, args=None)], content="")
         if "kritik" in question:
             return SimpleNamespace(tool_calls=[dict(name=TOOL, args={})], content="")
         if "satış" in question:
@@ -316,7 +316,7 @@ class TestRun(unittest.TestCase):
         summary = run_eval.prompt_summary(table["v5_few_shot"])
         self.assertEqual((summary["correct"], summary["total"], summary["invalid"], summary["invented"]),
                          (3, 4, 1, 1))
-        # C'deki argümanlı çağrı biçim hatasıdır ama karar (kritik stok aracı) doğrudur.
+        # C'deki bozuk çağrı biçim hatasıdır ama karar (kritik stok aracı) doğrudur.
         self.assertEqual((summary["decided"], summary["format_errors"]), (4, 1))
         self.assertEqual((table["v5_few_shot"][2]["decision"], table["v5_few_shot"][2]["format_error"]),
                          (TOOL, True))

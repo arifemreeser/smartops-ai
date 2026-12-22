@@ -38,7 +38,9 @@ class TestAgent(unittest.TestCase):
     def test_tool_validation(self):
         call = dict(name=TOOL, args={})
         self.assertTrue(valid_call([call]))
-        for calls in [[], [call,call], [dict(name="other",args={})], [dict(name=TOOL,args={"path":"x"})]]:
+        # Model arguments are ignored: the tool reads codes and quantities from the question.
+        self.assertTrue(valid_call([dict(name=TOOL, args={"path": "x"})]))
+        for calls in [[], [call,call], [dict(name="other",args={})], [dict(name=TOOL,args=None)]]:
             self.assertFalse(valid_call(calls))
 
     @unittest.skipUnless(find_spec("langgraph"), "LangGraph kurulu değil")
@@ -130,6 +132,11 @@ class TestRetail(unittest.TestCase):
             ("Hangi ürünler 30 gün içinde tükenir?", "stockout_30d"),
             ("Sipariş vermem gereken ürünler hangileri?", "recommend_orders"),
             ("Stoğu biten ürün var mı?", TOOL),
+            ("Stoku minimumun altında kalan ürünler", TOOL),  # 'asgari' yerine 'minimum'
+            ("Stokta kalmamış ürünleri göster", TOOL),
+            ("Stoğu sıfır olan ürünler", TOOL),
+            ("Eksik stokları doldur", None),  # işlem isteği
+            ("Refill the critical stock", None),
         ]
         for question, tool in cases:
             with self.subTest(question=question):

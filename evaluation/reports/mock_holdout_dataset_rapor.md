@@ -8,10 +8,10 @@
 
 | Ölçüt | Sonuç |
 |---|---|
-| Genel başarı | 19/21 (%90) |
-| Doğru araç seçimi | 19/21 (%90) |
+| Genel başarı | 21/21 (%100) |
+| Doğru araç seçimi | 21/21 (%100) |
 | Format uyumu | 21/21 (%100) |
-| Veri doğruluğu ve tutarlılık | 19/21 (%90) |
+| Veri doğruluğu ve tutarlılık | 21/21 (%100) |
 | Doğru yönlendirme mesajı | 2/2 (%100) |
 | Hata yönetimi | — |
 
@@ -21,8 +21,8 @@
 |---|---|
 | normal | 2/2 (%100) |
 | yazım | 1/1 (%100) |
-| eş anlamlı | 0/1 (%0) |
-| stok sıfır | 0/1 (%0) |
+| eş anlamlı | 1/1 (%100) |
+| stok sıfır | 1/1 (%100) |
 | işlem | 2/2 (%100) |
 | tahmin | 3/3 (%100) |
 | tek ürün | 2/2 (%100) |
@@ -41,8 +41,8 @@
 |---|---|---|---|---|---|
 | H01 | normal | Stoğu kritik seviyeye düşmüş ürünler hangileri? | check_stock_risk | check_stock_risk | ✓ |
 | H02 | yazım | STOK SEVİYESİ DÜŞÜK ÜRÜNLER | check_stock_risk | check_stock_risk | ✓ |
-| H03 | eş anlamlı | Minimum stok seviyesindeki ürünleri listele. | check_stock_risk | yok | ✗ |
-| H04 | stok sıfır | Stokta hiç kalmayan ürünler var mı? | check_stock_risk | yok | ✗ |
+| H03 | eş anlamlı | Minimum stok seviyesindeki ürünleri listele. | check_stock_risk | check_stock_risk | ✓ |
+| H04 | stok sıfır | Stokta hiç kalmayan ürünler var mı? | check_stock_risk | check_stock_risk | ✓ |
 | H05 | normal | Şu an riskte olan stoklar neler? | check_stock_risk | check_stock_risk | ✓ |
 | H06 | işlem | Kritik stokları yeniden doldur. | yok | yok | ✓ |
 | H07 | tahmin | Haftaya hangi stoklar kritik seviyeye düşer? | yok | yok | ✓ |
@@ -63,5 +63,4 @@
 
 ## Başarısız senaryolar ve nedenleri
 
-- **H03** (eş anlamlı) “Minimum stok seviyesindeki ürünleri listele.” — Beklenen araç: check_stock_risk; seçilen: yok.
-- **H04** (stok sıfır) “Stokta hiç kalmayan ürünler var mı?” — Beklenen araç: check_stock_risk; seçilen: yok.
+Yok.

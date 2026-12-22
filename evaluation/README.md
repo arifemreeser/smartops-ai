@@ -94,8 +94,8 @@ Canlı modda prompt stratejileri ayrıca tek başına (kural katmanı olmadan) k
 
 | Sütun | Ne demek |
 |---|---|
-| Tek başına: doğru araç | Model doğru aracı geçerli bir çağrıyla (tek, argümansız) seçti mi; agent yalnızca bunu kabul eder |
-| Karar (biçim hariç) | Model aracı argümanla çağırdıysa ya da adını düz metne yazdıysa (ör. `recommend_orders()`) o da karar sayılır; kararın mı biçimin mi yanlış olduğunu ayırır |
+| Tek başına: doğru araç | Model doğru aracı geçerli bir çağrıyla (tek çağrı) seçti mi; agent yalnızca bunu kabul eder. Modelin eklediği argümanlar yok sayılır, çünkü ürün kodu ve miktar sorudan okunur (22.12.2026 akşamından önceki raporlarda argümanlı çağrı geçersizdi) |
+| Karar (biçim hariç) | Model aracın adını düz metne yazdıysa (ör. `recommend_orders()`) o da karar sayılır; kararın mı biçimin mi yanlış olduğunu ayırır |
 | Biçim hatası | Model bir araç seçti ama geçerli çağrı üretmedi |
 | Filtreyle birlikte | Strateji kural katmanı ve LangGraph akışıyla uçtan uca çalıştığında genel başarı |
 
@@ -104,7 +104,7 @@ Canlı modda prompt stratejileri ayrıca tek başına (kural katmanı olmadan) k
 - **Tek başına:** Soru kural katmanı olmadan doğrudan modele sorulur. Model beş araçtan doğru olanı tek ve parametresiz bir çağrıyla seçmeli ya da araç gerekmiyorsa hiç çağırmamalı. Yalnızca promptun etkisini gösterir.
 - **Filtreyle birlikte:** Strateji Arif'in agent'ında uçtan uca çalışır: kural katmanı, LangGraph ve araç. `agent.py` modele her zaman `prompt.txt` gönderdiği için, `PromptSwap` adlı sarmalayıcı modele giden metni seçilen stratejiyle değiştirir. Arif'in dosyasına dokunulmaz. Aynı soru modele ikinci kez sorulmaz, ilk cevap tekrar kullanılır.
 
-Ayrıca her strateji için şunlar raporlanır: doğru araç oranı, geçersiz araç çağrısı (yanlış ad, birden fazla çağrı veya parametre), sayı uydurma şüphesi (modelin metninde soruda olmayan bir sayı), ortanca cevap süresi ve prompt uzunluğu. Süre için ortalama değil ortanca kullanılır: Ollama uzun promptu yalnızca ilk soruda işler, bu ilk çağrı çok yavaştır ve ortalamayı bozar. Canlı ölçüm her cevaptan sonra ilerleme satırı yazar.
+Ayrıca her strateji için şunlar raporlanır: doğru araç oranı, geçersiz araç çağrısı (yanlış ad, birden fazla çağrı veya bozuk argüman), sayı uydurma şüphesi (modelin metninde soruda olmayan bir sayı), ortanca cevap süresi ve prompt uzunluğu. Süre için ortalama değil ortanca kullanılır: Ollama uzun promptu yalnızca ilk soruda işler, bu ilk çağrı çok yavaştır ve ortalamayı bozar. Canlı ölçüm her cevaptan sonra ilerleme satırı yazar.
 
 Ollama Homebrew olmadan da kurulabilir: resmi GitHub sürümündeki `ollama-darwin.tgz` dosyası açılır ve `ollama serve` çalıştırılır.
 

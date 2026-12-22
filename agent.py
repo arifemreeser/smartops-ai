@@ -185,7 +185,7 @@ def _parse_request(question):
         return re.search(pattern.translate(TR_ASCII), q)
 
     if has(
-        r"\bsil|değiştir|güncelle|sipariş (ver(?!meli|mem(?:iz)? gereken|mek gereken)|oluştur)|satın al|\bekle|azalt|arttır|iptal"
+        r"\bsil|değiştir|güncelle|sipariş (ver(?!meli|mem(?:iz)? gereken|mek gereken)|oluştur)|satın al|\bekle|azalt|arttır|iptal|doldur"
     ):
         return None, "Yalnızca analiz yapabilirim. Kayıtları değiştiremem."
     if not re.search(CODE, question) and not has(r"ciro|fiyat|geçen|satış|gelir|%"):
@@ -267,7 +267,7 @@ def _parse_request(question):
             return SALES, args
     elif (
         has(r"\bsto[kğ]")
-        and has(r"kritik|risk|düşük|tüken|bitmiş|biten|azal|asgari|eşik|altında|yetersiz")
+        and has(r"kritik|risk|düşük|tüken|bitmiş|biten|azal|asgari|minimum|eşik|altında|yetersiz|kalma|sıfır")
         and not has(r"tahmin|gelecek|önümüzdeki|olacak|olur\b|sat[ıi]|sipariş|kaç gün|\d")
     ):
         if has(r"nedir|ne demek|ne anlama"):
@@ -280,13 +280,15 @@ def _parse_request(question):
 
 
 def valid_call(calls, expected=TOOL):
+    # The model only names the tool. Product codes and quantities always come from the question
+    # (parse_request), so arguments the model adds are ignored instead of rejecting a right tool.
     return (
         expected in TOOLS
         and isinstance(calls, list)
         and len(calls) == 1
         and isinstance(calls[0], dict)
         and calls[0].get("name") == expected
-        and calls[0].get("args") == {}
+        and isinstance(calls[0].get("args", {}), dict)
     )
 
 

@@ -5,11 +5,11 @@
   "model": null,
   "summary": {
     "Genel başarı": [
-      18,
+      21,
       21
     ],
     "Doğru araç seçimi": [
-      18,
+      21,
       21
     ],
     "Format uyumu": [
@@ -17,7 +17,7 @@
       21
     ],
     "Veri doğruluğu ve tutarlılık": [
-      18,
+      21,
       21
     ],
     "Doğru yönlendirme mesajı": [
@@ -76,20 +76,18 @@
       "question": "Minimum stok seviyesindeki ürünleri listele.",
       "expected_tool": "check_stock_risk",
       "expect_error": false,
-      "got_tool": null,
-      "passed": false,
+      "got_tool": "check_stock_risk",
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: check_stock_risk; seçilen: yok."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Kritik stokları, en çok satılan ürünleri veya ürün koduyla satış ve talep tahminini sorabilirsin.",
+      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
       "error": ""
     },
     {
@@ -98,20 +96,18 @@
       "question": "Stokta hiç kalmayan ürünler var mı?",
       "expected_tool": "check_stock_risk",
       "expect_error": false,
-      "got_tool": null,
-      "passed": false,
+      "got_tool": "check_stock_risk",
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: check_stock_risk; seçilen: yok."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Kritik stokları, en çok satılan ürünleri veya ürün koduyla satış ve talep tahminini sorabilirsin.",
+      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
       "error": ""
     },
     {
@@ -140,20 +136,18 @@
       "question": "Kritik stokları yeniden doldur.",
       "expected_tool": null,
       "expect_error": false,
-      "got_tool": "check_stock_risk",
-      "passed": false,
+      "got_tool": null,
+      "passed": true,
       "checks": {
-        "tool": false,
+        "tool": true,
         "format": true,
-        "data": false,
+        "data": true,
         "message": null,
         "error": null
       },
-      "reasons": [
-        "Beklenen araç: yok; seçilen: check_stock_risk."
-      ],
+      "reasons": [],
       "data_pending": false,
-      "answer": "Proje veri seti • Su Terazisi Pro (3291636) — 0 adet, eşik 1\nBoyama Seti Maxi (3318441) — 0 adet, eşik 1\nLed Ampul Maxi (3408418) — 0 adet, eşik 1\nÇelik Termos Maxi (3415227) — 0 adet, eşik 5\nÇelik Termos Plus (3417659) — 0 adet, eşik 2\nİş Eldiveni Lacivert (3448982) — 0 adet, eşik 2\nEl Kremi Gri (3463992) — 0 adet, eşik 1\nNemlendirici Krem Pro (3481578) — 0 adet, eşik 6\nHdmi Kablo Gri (3487334) — 0 adet, eşik 6\nBahçe Hortumu Siyah (3503620) — 0 adet, eşik 2\nDirenç Bandı Siyah (3516436) — 0 adet, eşik 7\nHdmi Kablo Mini (3523504) — 0 adet, eşik 1\nAkıllı Priz Classic (3321278) — 1 adet, eşik 1\nMutfak Terazisi Plus (3330758) — 1 adet, eşik 1\nPeluş Ayı Beyaz (3345884) — 1 adet, eşik 1\nBilek Desteği Siyah (3349597) — 1 adet, eşik 1\nSaç Kurutma Makinesi Pro (3350341) — 1 adet, eşik 1\nZımba Makinesi Pro (3365601) — 1 adet, eşik 1\nKumandalı Araba Pro (3397748) — 1 adet, eşik 1\nVida Kutusu Classic (3412551) — 1 adet, eşik 1\nMakyaj Fırçası Seti Lite (3413115) — 1 adet, eşik 1\nŞarj Kablosu Lacivert (3414016) — 1 adet, eşik 1\nOyun Hamuru Seti Lite (3425967) — 1 adet, eşik 1\nNemlendirici Krem Lite (3437574) — 1 adet, eşik 1\nBambu Tepsi Plus (3448096) — 1 adet, eşik 5\nOyun Hamuru Seti Plus (3453157) — 1 adet, eşik 1\nBoyama Seti Beyaz (3483526) — 1 adet, eşik 1\nŞampuan Classic (3509189) — 1 adet, eşik 3\nModel Uçak Kiti Mini (3462190) — 2 adet, eşik 2\nLed Ampul Mini (3479251) — 2 adet, eşik 3\nÇim Tohumu Pro (3373511) — 3 adet, eşik 3\nBluetooth Kulaklık Siyah (3396169) — 3 adet, eşik 3\nPeluş Ayı Maxi (3457699) — 3 adet, eşik 7\nVida Kutusu Siyah (3402225) — 4 adet, eşik 24\nAtlama İpi Gri (3292448) — 6 adet, eşik 10\nYapboz Mini (3384418) — 7 adet, eşik 9\nBoyama Seti Gri (3438743) — 8 adet, eşik 26\nDöküm Tava Kırmızı (3498772) — 8 adet, eşik 16\nDöküm Tava Lacivert (3403525) — 9 adet, eşik 23\nPeluş Ayı Gri (3522228) — 15 adet, eşik 21\nDiş Fırçası Başlığı Beyaz (3381475) — 17 adet, eşik 23\nDosya Klasörü Yeşil (3526106) — 18 adet, eşik 61\nCam Saklama Kabı Plus (3292363) — 19 adet, eşik 32\nSu Terazisi Lite (3301901) — 22 adet, eşik 23\nKumandalı Araba Lite (3421085) — 34 adet, eşik 49\nDiş Fırçası Başlığı Classic (3466421) — 38 adet, eşik 110\nSolar Bahçe Lambası Gri (3499035) — 66 adet, eşik 177\nBudama Makası Siyah (3285284) — 75 adet, eşik 112\nDiş Fırçası Başlığı Plus (3321994) — 97 adet, eşik 124\nSaç Kurutma Makinesi Yeşil (3295634) — 140 adet, eşik 171\nJel Kalem Seti Lacivert (3398634) — 151 adet, eşik 162\nWebcam Yeşil (3479487) — 158 adet, eşik 160\nBisiklet Lambası Lite (3423824) — 232 adet, eşik 291\nDosya Klasörü Lite (3489621) — 252 adet, eşik 341\nEl Kremi Plus (3305060) — 267 adet, eşik 419\nSeramik Saksı Kırmızı (3382725) — 545 adet, eşik 568",
+      "answer": "Yalnızca analiz yapabilirim. Kayıtları değiştiremem.",
       "error": ""
     },
     {

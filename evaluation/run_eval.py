@@ -351,7 +351,7 @@ class PromptSwap:
 
 
 def model_choice(calls):
-    """Modelin seçtiği araç: tek, agent'ta tanımlı ve argümansız çağrı; değilse None."""
+    """Modelin seçtiği araç: tek ve agent'ta tanımlı çağrı (argümanlar yok sayılır); değilse None."""
     name = calls[0].get("name") if len(calls) == 1 and isinstance(calls[0], dict) else None
     return name if name and valid_call(calls, name) else None
 
@@ -438,10 +438,12 @@ def prompt_lines(prompt_table, system_table=None):
              "(prompt_layer: false) burada yoktur.",
              "- **Filtreyle birlikte:** strateji Arif'in agent'ında (kural katmanı + LangGraph + araç) "
              "uçtan uca çalışır; genel başarı.",
-             "- **Karar (biçim hariç):** model aracı geçerli çağrı yerine argümanla çağırdıysa ya da adını "
-             "düz metne yazdıysa (ör. `recommend_orders()`) o araç kararı sayılır. Agent bu cevapları kabul "
-             "etmez; bu sütun yalnızca kararın mı biçimin mi yanlış olduğunu ayırır.",
-             "- **Biçim hatası:** model bir araç seçti ama geçerli (tek, argümansız) çağrı üretmedi.", "",
+             "- **Karar (biçim hariç):** model aracı çağırmak yerine adını düz metne yazdıysa "
+             "(ör. `recommend_orders()`) o araç kararı sayılır. Agent bu cevapları kabul etmez; bu sütun "
+             "yalnızca kararın mı biçimin mi yanlış olduğunu ayırır.",
+             "- **Biçim hatası:** model bir araç seçti ama geçerli (tek) çağrı üretmedi. 22.12.2026 akşamından "
+             "beri modelin eklediği argümanlar yok sayılır; daha önceki raporlarda argümanlı çağrı da biçim "
+             "hatasıydı.", "",
              "| Strateji | Tek başına: doğru araç | Karar (biçim hariç) | Biçim hatası | Filtreyle birlikte | "
              "Sayı uydurma şüphesi | Ortanca süre | Prompt uzunluğu |", "|---|---|---|---|---|---|---|---|"]
     for strategy in strategies:
