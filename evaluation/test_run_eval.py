@@ -19,6 +19,7 @@ from prompts.build_prompt import CURRENT, PROMPTS, ROOT, STRATEGIES, build_promp
 
 HAS_LANGGRAPH = find_spec("langgraph") is not None
 HOLDOUT = Path(run_eval.__file__).parent / "holdout_dataset.json"
+HOLDOUT_V2 = Path(run_eval.__file__).parent / "holdout_v2_dataset.json"  # yazıldı 22.12.2026, kural düzeltmelerinden önce
 SMALL_STOCK = ("product_id,product_name,current_stock,min_stock\n"
                "3291636,Su Terazisi Pro,0,1\n3288848,Tornavida Seti Yeşil,86,19\n")
 
@@ -29,8 +30,8 @@ def project_products():
 
 
 def dataset_text():
-    """Golden ve kontrol setindeki bütün sorular ve senaryoya özel stok verileri."""
-    items = run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)
+    """Golden ve kontrol setlerindeki bütün sorular ve senaryoya özel stok verileri."""
+    items = run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT) + run_eval.load_dataset(HOLDOUT_V2)
     return items, " ".join(s["question"] + " " + s.get("stock_csv", "") for s in items)
 GOOD = {"tool": TOOL, "answer": "USB kablo (P03) — 0 adet, eşik 8",
         "data": [dict(product_id="P03", product_name="USB kablo", current_stock=0, min_stock=8)]}
@@ -93,7 +94,8 @@ class TestPrompts(unittest.TestCase):
         # Test soruları promptlara sızarsa skor yapay olarak yükselir.
         # Soru, bir örnek satırının ("Soru: ...") ya da prompt.txt'deki "soru → araç" satırının
         # tamamıysa sızıntıdır; başka bir cümlenin parçası olması sayılmaz. Noktalama önemsiz.
-        questions = [s["question"].casefold().rstrip("?.! ") for s in run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)]
+        questions = [s["question"].casefold().rstrip("?.! ") for s in run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)
+                     + run_eval.load_dataset(HOLDOUT_V2)]
         # Bizim parçalarımız + baseline (prompt.txt) + Arif'in örneksiz promptu.
         for path in [*sorted(PROMPTS.glob("*.md")), ROOT / "prompt.txt", ROOT / "evaluation" / "zero.txt"]:
             text = path.read_text(encoding="utf-8").casefold()
@@ -146,10 +148,14 @@ class TestDataset(unittest.TestCase):
 
     def test_holdout_is_separate(self):
         golden = {s["question"].casefold() for s in run_eval.load_dataset()}
-        holdout = run_eval.load_dataset(HOLDOUT)
-        self.assertGreaterEqual(len(holdout), 10)
-        self.assertFalse(golden & {s["question"].casefold() for s in holdout})
-        self.assertGreaterEqual(len({s["expected_tool"] for s in holdout} - {None}), 4)
+        seen = set(golden)
+        for path in (HOLDOUT, HOLDOUT_V2):
+            holdout = run_eval.load_dataset(path)
+            questions = {s["question"].casefold() for s in holdout}
+            self.assertGreaterEqual(len(holdout), 10)
+            self.assertFalse(seen & questions, path.name)
+            self.assertGreaterEqual(len({s["expected_tool"] for s in holdout} - {None}), 4)
+            seen |= questions
 
     def test_invalid_dataset(self):
         duplicate = dict(id="A", category="c", question="q", expected_tool=None)
