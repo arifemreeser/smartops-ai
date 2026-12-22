@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-22",
+  "model": "qwen2.5:7b",
+  "note": "068aa48 sonrası ölçüm: model araç çağrısına argüman eklerse argümanlar yok sayılıyor (ürün kodu ve adet her zaman sorudan alınır) ve holdout v1'in üç kural açığı kapatıldı. Yalnızca üretim promptu (baseline) ölçüldü.",
+  "method": "Her soru önce kural modunda (chat(soru, demo=True)), sonra canlı modelle (chat(soru, demo=False)) soruldu. Araç ve veri satırları aynıysa sonuç 'aynı'. Canlı model aracı doğrulayamadıysa cevap 'Could not verify the tool selection. Please rephrase.' olur; bu 'reddedildi' sayılır. İlk 16 soru tests/test_language.py'deki sorulardır, kalan 13'ü farklı ifadelerdir. Sorular live_ingilizce_rapor.md ile aynı; fark 068aa48'deki argüman düzeltmesidir.",
+  "summary": {
+    "OK": 29,
+    "REJECTED": 0,
+    "DIFF": 0,
+    "FALLBACK": 0
+  },
+  "reached_model": 19,
+  "rows": [
+    {
+      "q": "Which products are low in stock?",
+      "rule": "check_stock_risk",
+      "live": "check_stock_risk",
+      "sec": 52.6,
+      "status": "OK",
+      "answer": "Project dataset • Su Terazisi Pro (3291636) — 0 units, threshold: 1\nBoyama Seti Maxi (3318441) — 0 units, threshold: 1\nLed Ampul Maxi (3408418) — 0 units, thres"
+    },
+    {
+      "q": "What are the top 5 best-selling products?",
+      "rule": "analyze_sales",
+      "live": "analyze_sales",
+      "sec": 4.9,
+      "status": "OK",
+      "answer": "Sales • March 2026 – November 2026\n3393525 • Çelik Termos Gri — 18928 units\n3333332 • Bahçe Hortumu Lacivert — 13211 units\n3428644 • Oyun Hamuru Seti Lacivert —"
+    },
+    {
+      "q": "How many units of 3393525 were sold?",
+      "rule": "analyze_sales",
+      "live": "analyze_sales",
+      "sec": 4.5,
+      "status": "OK",
+      "answer": "Sales • March 2026 – November 2026\n3393525 • Çelik Termos Gri — 18928 units"
+    },
+    {
+      "q": "Forecast demand for 3393525 next month",
+      "rule": "forecast_demand",
+      "live": "forecast_demand",
+      "sec": 7.0,
+      "status": "OK",
+      "answer": "3393525 • Çelik Termos Gri — forecast for 2026-12: 2075 units (3-month average)."
+    },
+    {
+      "q": "Stock risk for 3393525 with 1000 units",
+      "rule": "evaluate_stock_risk",
+      "live": "evaluate_stock_risk",
+      "sec": 9.8,
+      "status": "OK",
+      "answer": "Product analysis • Products: 1\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3393525 • Çelik Termos Gri — stock:"
+    },
+    {
+      "q": "Batch report: 3393525:1000, 3333332:15000",
+      "rule": "get_batch_stock_report",
+      "live": "get_batch_stock_report",
+      "sec": 21.2,
+      "status": "OK",
+      "answer": "Product analysis • Products: 2\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3393525 • Çelik Termos Gri — stock:"
+    },
+    {
+      "q": "Which products will run out of stock in the next 30 days?",
+      "rule": "stockout_30d",
+      "live": "stockout_30d",
+      "sec": 6.8,
+      "status": "OK",
+      "answer": "Project dataset • Out of stock or likely to run out within 30 days • Products: 57\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20%"
+    },
+    {
+      "q": "Which products should I reorder?",
+      "rule": "recommend_orders",
+      "live": "recommend_orders",
+      "sec": 4.3,
+      "status": "OK",
+      "answer": "Project dataset • Reorder recommendations • Products: 88\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3382725 •"
+    },
+    {
+      "q": "Inventory forecast",
+      "rule": "inventory_forecast",
+      "live": "inventory_forecast",
+      "sec": 4.3,
+      "status": "OK",
+      "answer": "Project dataset • Inventory forecast • Products: 250\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3382725 • Ser"
+    },
+    {
+      "q": "Delete low stock products",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "I can only analyze data. I cannot change records or place orders."
+    },
+    {
+      "q": "Place an order",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "I can only analyze data. I cannot change records or place orders."
+    },
+    {
+      "q": "Top 51 products",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "Choose a list size from 1 to 50."
+    },
+    {
+      "q": "Sales for 3393525 last month",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "Custom periods, rates and prices are not supported."
+    },
+    {
+      "q": "Stock risk for 3393525 with -5 units",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "Stock cannot be negative."
+    },
+    {
+      "q": "Which products will run out in 60 days?",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "Custom periods, rates and prices are not supported."
+    },
+    {
+      "q": "What is the weather?",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "Ask about low stock, best sellers, demand forecasts or reorder recommendations."
+    },
+    {
+      "q": "Which products are out of stock?",
+      "rule": "check_stock_risk",
+      "live": "check_stock_risk",
+      "sec": 4.6,
+      "status": "OK",
+      "answer": "Project dataset • Su Terazisi Pro (3291636) — 0 units, threshold: 1\nBoyama Seti Maxi (3318441) — 0 units, threshold: 1\nLed Ampul Maxi (3408418) — 0 units, thres"
+    },
+    {
+      "q": "Show me items below the minimum stock level",
+      "rule": "check_stock_risk",
+      "live": "check_stock_risk",
+      "sec": 4.7,
+      "status": "OK",
+      "answer": "Project dataset • Su Terazisi Pro (3291636) — 0 units, threshold: 1\nBoyama Seti Maxi (3318441) — 0 units, threshold: 1\nLed Ampul Maxi (3408418) — 0 units, thres"
+    },
+    {
+      "q": "What were the sales of 3393525?",
+      "rule": "analyze_sales",
+      "live": "analyze_sales",
+      "sec": 4.4,
+      "status": "OK",
+      "answer": "Sales • March 2026 – November 2026\n3393525 • Çelik Termos Gri — 18928 units"
+    },
+    {
+      "q": "Top 3 best sellers",
+      "rule": "analyze_sales",
+      "live": "analyze_sales",
+      "sec": 4.0,
+      "status": "OK",
+      "answer": "Sales • March 2026 – November 2026\n3393525 • Çelik Termos Gri — 18928 units\n3333332 • Bahçe Hortumu Lacivert — 13211 units\n3428644 • Oyun Hamuru Seti Lacivert —"
+    },
+    {
+      "q": "What is the demand forecast for 3393525?",
+      "rule": "forecast_demand",
+      "live": "forecast_demand",
+      "sec": 6.7,
+      "status": "OK",
+      "answer": "3393525 • Çelik Termos Gri — forecast for 2026-12: 2075 units (3-month average)."
+    },
+    {
+      "q": "If 3393525 has 1000 units in stock, what is the risk?",
+      "rule": "evaluate_stock_risk",
+      "live": "evaluate_stock_risk",
+      "sec": 6.1,
+      "status": "OK",
+      "answer": "Product analysis • Products: 1\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3393525 • Çelik Termos Gri — stock:"
+    },
+    {
+      "q": "Batch report 3393525:1000, 3382725:545",
+      "rule": "get_batch_stock_report",
+      "live": "get_batch_stock_report",
+      "sec": 36.1,
+      "status": "OK",
+      "answer": "Product analysis • Products: 2\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3393525 • Çelik Termos Gri — stock:"
+    },
+    {
+      "q": "Which products may run out within 30 days?",
+      "rule": "stockout_30d",
+      "live": "stockout_30d",
+      "sec": 5.8,
+      "status": "OK",
+      "answer": "Project dataset • Out of stock or likely to run out within 30 days • Products: 57\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20%"
+    },
+    {
+      "q": "What should we reorder?",
+      "rule": "recommend_orders",
+      "live": "recommend_orders",
+      "sec": 4.3,
+      "status": "OK",
+      "answer": "Project dataset • Reorder recommendations • Products: 88\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3382725 •"
+    },
+    {
+      "q": "Forecast the whole inventory",
+      "rule": "inventory_forecast",
+      "live": "inventory_forecast",
+      "sec": 4.4,
+      "status": "OK",
+      "answer": "Project dataset • Inventory forecast • Products: 250\nForecast for 2026-12 • 30-day month, supplier lead time (default 1 month), 20% safety margin.\n3382725 • Ser"
+    },
+    {
+      "q": "Delete product 3393525",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "I can only analyze data. I cannot change records or place orders."
+    },
+    {
+      "q": "What's the weather in Istanbul?",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "Ask about low stock, best sellers, demand forecasts or reorder recommendations."
+    },
+    {
+      "q": "What is low stock?",
+      "rule": null,
+      "live": null,
+      "sec": 0.1,
+      "status": "OK",
+      "answer": "Stock is critical when it is at or below the minimum stock level."
+    }
+  ]
+}
