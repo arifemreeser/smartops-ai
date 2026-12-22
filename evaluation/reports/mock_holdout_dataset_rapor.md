@@ -1,6 +1,6 @@
 # SmartOps değerlendirme raporu — mock modu
 
-- Tarih: 2026-12-21
+- Tarih: 2026-12-22
 - Veri seti: holdout_dataset.json (21 senaryo)
 - Mod: Sahte 'kusursuz' model + gerçek LangGraph akışı. Kalan hatalar modelden değil kurallardan gelir.
 

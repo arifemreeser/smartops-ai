@@ -1,7 +1,7 @@
 """SmartOps prompt kütüphanesi: parçaları birleştirip prompt stratejileri üretir.
 
 Birleşmiş promptu görmek için repo kök klasöründen:
-    python3 -m prompts.build_prompt v4_few_shot
+    python3 -m prompts.build_prompt v5_few_shot
 """
 import sys
 from pathlib import Path
@@ -12,7 +12,12 @@ ROOT = PROMPTS.parent
 # Her strateji hangi parçalardan oluşur? None: Arif'in kök klasördeki prompt.txt dosyası.
 STRATEGIES = {
     "baseline": None,
-    # v4: sekiz araçlı agent için (v3 + stockout_30d, recommend_orders, inventory_forecast).
+    # v5: v4 + agent'ın yeni yeteneği (risk sorusunda stok miktarı verilmezse envanterdeki stok
+    # kullanılır) ve golden setteki bulgular (sipariş vermem gereken = öneri; 30 gün sorusunda "stok" şart değil).
+    "v5_zero_shot": ["system_v4.md", "rules_v3.md", "tools_v5.md"],
+    "v5_few_shot": ["system_v4.md", "rules_v3.md", "tools_v5.md", "examples_v5.md"],
+    # Önceki sürüm: v4, sekiz araçlı agent için (v3 + stockout_30d, recommend_orders, inventory_forecast).
+    # evaluate_stock_risk için stok miktarını şart koşar; ilk canlı ölçüm (21.12.2026) bununla yapıldı.
     "v4_zero_shot": ["system_v4.md", "rules_v3.md", "tools_v4.md"],
     "v4_few_shot": ["system_v4.md", "rules_v3.md", "tools_v4.md", "examples_v4.md"],
     # Emekli: v3 beş araçlı agent için yazıldı; yeni üç aracı tanımaz.
@@ -25,8 +30,8 @@ STRATEGIES = {
     "v2": ["system.md", "rules_v2.md", "tools_v2.md", "examples_v2.md"],
 }
 # Bugünkü agent'la ölçülen stratejiler (run_eval --mode live varsayılanı).
-CURRENT = ["baseline", "v4_zero_shot", "v4_few_shot"]
-DEFAULT = "v4_few_shot"
+CURRENT = ["baseline", "v5_zero_shot", "v5_few_shot"]
+DEFAULT = "v5_few_shot"
 
 
 def build_prompt(strategy=DEFAULT):

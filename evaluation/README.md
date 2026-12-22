@@ -20,10 +20,10 @@ Repo kök klasöründen:
     .venv/bin/python -m evaluation.run_eval --mode mock
     .venv/bin/python -m evaluation.run_eval --mode live
     .venv/bin/python -m evaluation.run_eval --mode live --dataset evaluation/holdout_dataset.json
-    .venv/bin/python -m evaluation.run_eval --mode live --strategies v4_few_shot
+    .venv/bin/python -m evaluation.run_eval --mode live --strategies v4_few_shot v5_few_shot
     .venv/bin/python -m unittest discover -s . -p "test_*.py"
 
-Kontrol setinin raporu ayrı dosyaya yazılır: `live_holdout_dataset_rapor.md`. Canlı modda varsayılan olarak `baseline`, `v4_zero_shot` ve `v4_few_shot` denenir; `--strategies` ile başka strateji seçilebilir, `baseline` her zaman eklenir.
+Kontrol setinin raporu ayrı dosyaya yazılır: `live_holdout_dataset_rapor.md`. Canlı modda varsayılan olarak `baseline`, `v5_zero_shot` ve `v5_few_shot` denenir; `--strategies` ile başka strateji seçilebilir, `baseline` her zaman eklenir.
 
 ## Neden kontrol seti?
 

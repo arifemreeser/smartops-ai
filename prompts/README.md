@@ -6,11 +6,12 @@ Agent'ın ana talimatı (system prompt) burada parçalara bölünmüş olarak du
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `system_v4.md` | Rol ve görev: agent kim, hangi kararı veriyor |
-| `rules_v3.md` | Veri uydurmama, tek ve parametresiz araç çağrısı, yanıt formatı kuralları (v3 ve v4 ortak) |
-| `tools_v4.md` | Sekiz aracın tanımı ve sırayla uygulanan karar adımları |
-| `examples_v4.md` | Örnek soru ve karar çiftleri (few-shot) |
+| `system_v4.md` | Rol ve görev: agent kim, hangi kararı veriyor (v4 ve v5 ortak) |
+| `rules_v3.md` | Veri uydurmama, tek ve parametresiz araç çağrısı, yanıt formatı kuralları (v3, v4 ve v5 ortak) |
+| `tools_v5.md` | Sekiz aracın tanımı ve sırayla uygulanan karar adımları |
+| `examples_v5.md` | Örnek soru ve karar çiftleri (few-shot) |
 | `build_prompt.py` | Parçaları birleştirip strateji üretir; `CURRENT` bugün ölçülen stratejilerdir |
+| `tools_v4.md`, `examples_v4.md` | Önceki sürüm (ilk canlı ölçüm bununla yapıldı) |
 | `*_v3.md`, `system.md`, `rules*.md`, `tools*.md`, `examples*.md` | Emekli v1, v2, v3 parçaları |
 
 ## Stratejiler
@@ -18,8 +19,9 @@ Agent'ın ana talimatı (system prompt) burada parçalara bölünmüş olarak du
 | Strateji | İçerik | Durum |
 |---|---|---|
 | `baseline` | Arif'in kök klasördeki `prompt.txt` dosyası. Karşılaştırma için okunur, değiştirilmez. | Güncel |
-| `v4_zero_shot` | system_v4 + rules_v3 + tools_v4 (örneksiz) | Güncel |
-| `v4_few_shot` | v4_zero_shot + examples_v4 (örnekli) | Güncel |
+| `v5_zero_shot` | system_v4 + rules_v3 + tools_v5 (örneksiz) | Güncel |
+| `v5_few_shot` | v5_zero_shot + examples_v5 (örnekli) | Güncel |
+| `v4_zero_shot`, `v4_few_shot` | v5'ten önceki sürüm; risk aracı için stok miktarını şart koşar | Önceki |
 | `v3_zero_shot`, `v3_few_shot` | Beş araçlı agent için; yeni üç aracı tanımaz | Emekli |
 | `zero_shot`, `few_shot`, `v2` | Tek araçlı agent için yazılmış eski sürümler | Emekli |
 
@@ -32,16 +34,22 @@ v4, sekiz araçlı agent için yazıldı (v3'ün devamı):
 - 30 günlük tükenme aracı yalnızca 30 gün içindir; "yarın", "gelecek hafta", "iki ay" gibi başka süreler araç dışıdır.
 - Sipariş *önerisi* (araç) ile sipariş *verme* (işlem, araç yok) ayrılır.
 - v2 ve v3'ten gelenler: veri uydurmama, yazım biçiminin kararı değiştirmemesi, kritik stok eş anlamlıları.
-- Örnekler test setlerinde olmayan ürün kodlarıyla yazıldı (84879, 20725, 21212, 23084, 22086): 10 "araç çağır", 5 "araç çağırma". Kontrol setindeki kalıplar kullanılmadı.
-- Qwen CPU yolunda bağlam 3072 token; few-shot prompt yaklaşık 4.800 karakterdir, bu sınırın altında kalmalıdır.
+- Örnekler test sorularında geçmeyen ürün kodlarıyla yazıldı (3287788, 3295615, 3308543, 3310620, 3312817, 3315999): 10 "araç çağır", 5 "araç çağırma". Kontrol setindeki kalıplar kullanılmadı.
+
+v5, v4'ün yalnızca araç ve örnek parçasını değiştirir (sistem ve kural parçaları aynı). Neden: agent'ın yeteneği değişti.
+
+- Agent artık tek ürün risk sorusunda stok miktarı verilmezse envanterdeki güncel stoğu kullanıyor ("3285284 stok riski nedir?"). v4 modele "stok miktarı da verilmişse evaluate_stock_risk" dediği için bu soruda model araç çağırmaz ve kural katmanıyla uyuşmazdı.
+- Golden setteki iki bulgu karar adımlarına genel kural olarak eklendi: "sipariş vermem gereken ürünler" öneri sorusudur; 30 günlük tükenme sorusunda "stok" kelimesi geçmesi gerekmez.
+- examples_v5, v4'e tek örnek ekler: stok miktarı olmayan risk sorusu (3428644).
+- Qwen CPU yolunda bağlam 3072 token; v5 few-shot yaklaşık 5.250 karakterdir, bu sınırın altında kalmalıdır.
 
 Birleşmiş promptu görmek için repo kök klasöründen:
 
-    .venv/bin/python -m prompts.build_prompt v4_few_shot
+    .venv/bin/python -m prompts.build_prompt v5_few_shot
 
 ## Değişiklik yaparken
 
-- Prompt dosyalarına `evaluation/` altındaki test sorularını koyma. Test soruları prompta sızarsa skor yapay olarak yükselir. Testler bunu bütün `.md` dosyalarında kontrol eder.
+- Prompt dosyalarına `evaluation/` altındaki test sorularını koyma. Test soruları prompta sızarsa skor yapay olarak yükselir. Testler bunu bütün `.md` dosyalarında ve baseline'da (`prompt.txt`, `evaluation/zero.txt`) kontrol eder.
 - Kontrol setindeki (`holdout_dataset.json`) ürün kodlarını ve kalıpları örneklerde kullanma.
 - Bir parçayı değiştirdikten sonra değerlendirmeyi yeniden çalıştır (bkz. `evaluation/README.md`).
 

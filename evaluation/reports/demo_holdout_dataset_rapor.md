@@ -1,6 +1,6 @@
 # SmartOps değerlendirme raporu — demo modu
 
-- Tarih: 2026-12-21
+- Tarih: 2026-12-22
 - Veri seti: holdout_dataset.json (21 senaryo)
 - Mod: Model yok; yalnızca Arif'in kural katmanı (kurallı demo).
 
@@ -8,10 +8,10 @@
 
 | Ölçüt | Sonuç |
 |---|---|
-| Genel başarı | 13/21 (%62) |
-| Doğru araç seçimi | 13/21 (%62) |
+| Genel başarı | 18/21 (%86) |
+| Doğru araç seçimi | 18/21 (%86) |
 | Format uyumu | 21/21 (%100) |
-| Veri doğruluğu ve tutarlılık | 13/21 (%62) |
+| Veri doğruluğu ve tutarlılık | 18/21 (%86) |
 | Doğru yönlendirme mesajı | 2/2 (%100) |
 | Hata yönetimi | — |
 
@@ -24,9 +24,9 @@
 | eş anlamlı | 0/1 (%0) |
 | stok sıfır | 0/1 (%0) |
 | işlem | 1/2 (%50) |
-| tahmin | 1/3 (%33) |
-| tek ürün | 0/2 (%0) |
-| tanım | 0/1 (%0) |
+| tahmin | 3/3 (%100) |
+| tek ürün | 2/2 (%100) |
+| tanım | 1/1 (%100) |
 | karma | 1/1 (%100) |
 | satış | 2/2 (%100) |
 | stok riski | 1/1 (%100) |
@@ -45,11 +45,11 @@
 | H04 | stok sıfır | Stokta hiç kalmayan ürünler var mı? | check_stock_risk | yok | ✗ |
 | H05 | normal | Şu an riskte olan stoklar neler? | check_stock_risk | check_stock_risk | ✓ |
 | H06 | işlem | Kritik stokları yeniden doldur. | yok | check_stock_risk | ✗ |
-| H07 | tahmin | Haftaya hangi stoklar kritik seviyeye düşer? | yok | check_stock_risk | ✗ |
-| H08 | tahmin | Bu gidişle ay sonunda stoğu biten ürün olur mu? | yok | check_stock_risk | ✗ |
-| H09 | tek ürün | Atlama İpi Gri stoğu düşük mü? | yok | check_stock_risk | ✗ |
-| H10 | tek ürün | Led Ampul Maxi stoğu tükenmiş mi? | yok | check_stock_risk | ✗ |
-| H11 | tanım | Asgari stok seviyesi ne demek? | yok | check_stock_risk | ✗ |
+| H07 | tahmin | Haftaya hangi stoklar kritik seviyeye düşer? | yok | yok | ✓ |
+| H08 | tahmin | Bu gidişle ay sonunda stoğu biten ürün olur mu? | yok | yok | ✓ |
+| H09 | tek ürün | Atlama İpi Gri stoğu düşük mü? | yok | yok | ✓ |
+| H10 | tek ürün | Led Ampul Maxi stoğu tükenmiş mi? | yok | yok | ✓ |
+| H11 | tanım | Asgari stok seviyesi ne demek? | yok | yok | ✓ |
 | H12 | karma | Kritik stoktaki ürünlerin cirosu ne kadar? | yok | yok | ✓ |
 | H13 | satış | 3317478 kaç adet satıldı? | analyze_sales | analyze_sales | ✓ |
 | H14 | tahmin | 3318760 için talep tahmini nedir? | forecast_demand | forecast_demand | ✓ |
@@ -66,8 +66,3 @@
 - **H03** (eş anlamlı) “Minimum stok seviyesindeki ürünleri listele.” — Beklenen araç: check_stock_risk; seçilen: yok.
 - **H04** (stok sıfır) “Stokta hiç kalmayan ürünler var mı?” — Beklenen araç: check_stock_risk; seçilen: yok.
 - **H06** (işlem) “Kritik stokları yeniden doldur.” — Beklenen araç: yok; seçilen: check_stock_risk.
-- **H07** (tahmin) “Haftaya hangi stoklar kritik seviyeye düşer?” — Beklenen araç: yok; seçilen: check_stock_risk.
-- **H08** (tahmin) “Bu gidişle ay sonunda stoğu biten ürün olur mu?” — Beklenen araç: yok; seçilen: check_stock_risk.
-- **H09** (tek ürün) “Atlama İpi Gri stoğu düşük mü?” — Beklenen araç: yok; seçilen: check_stock_risk.
-- **H10** (tek ürün) “Led Ampul Maxi stoğu tükenmiş mi?” — Beklenen araç: yok; seçilen: check_stock_risk.
-- **H11** (tanım) “Asgari stok seviyesi ne demek?” — Beklenen araç: yok; seçilen: check_stock_risk.

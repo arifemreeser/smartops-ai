@@ -62,7 +62,7 @@ def report(tool, rows):
         )
     if missing:
         lines.append(
-            f"{len(missing)} ürün için eşleşen tamamlanmış ay bulunamadı. Hesap dışı kalan kodlar • "
+            f"{len(missing)} ürün için satış veya stok kaydı bulunamadı. Hesap dışı kalan kodlar • "
             + ", ".join(r["stock_code"] for r in missing[:10])
         )
     return valid, "\n".join(lines)

@@ -65,5 +65,16 @@ def collect(state, path, sales):
             sample=Path(path) == SAMPLE,
         )
     else:
-        result["items"] = args["stock_items"] if "stock_items" in args else [args]
+        items = args["stock_items"] if "stock_items" in args else [args]
+        if tool == "evaluate_stock_risk" and "current_stock" not in args:
+            # Risk sorusunda stok miktarı yoksa seçili envanterdeki stok kullanılır.
+            stock = {r["product_id"]: r["current_stock"] for r in inventory(path)}
+            items = [
+                item if "current_stock" in item
+                else dict(item, current_stock=stock[item["stock_code"]]) if item["stock_code"] in stock
+                else dict(item, error=f"{item['stock_code']} stok dosyasında yok.")
+                for item in items
+            ]
+            result["sample"] = Path(path) == SAMPLE
+        result["items"] = items
     return result

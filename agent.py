@@ -134,43 +134,58 @@ TOOLS = {
     TOOL: "Mevcut kritik stokları listele.",
     SALES: "En çok satılan ürünleri veya bir ürünün satış adedini bul.",
     FORECAST: "Ürün için gelecek ay talep tahmini yap.",
-    RISK: "Verilen stok miktarından risk ve sipariş önerisi hesapla.",
+    RISK: "Ürünün stok riskini ve sipariş önerisini hesapla; stok miktarı verilmezse envanterdeki stok kullanılır.",
     BATCH: "Birden fazla kod:stok çifti için toplu risk raporu hazırla.",
 }
 HELP = "Kritik stokları, en çok satılan ürünleri veya ürün koduyla satış ve talep tahminini sorabilirsin."
 CODE = r"(?<!\w)(?:[0-9]{5,}[a-zA-Z]{0,3}|[a-zA-Z]+[0-9]{2,}[a-zA-Z]*)(?!\w)"
+# Kullanıcılar sohbette sık Türkçe karaktersiz yazar ("stogu", "siparis"); soru ve desenler aynı biçime indirgenir.
+TR_ASCII = str.maketrans("çğıöşü", "cgiosu")
+AMOUNT_FORMAT = "Stok miktarını ayraçsız tam sayı olarak gir."
+DEFINITION = (
+    "Kritik stok, mevcut stoğu asgari stok eşiğine (min_stock) eşit veya altında olan üründür. "
+    "Listeyi görmek için sor — Hangi ürünlerin stoğu kritik?"
+)
+SINGLE = (
+    "Tek ürünün durumu için ürün kodunu yaz. Örnek — 3393525 stok riski nedir? "
+    "Tüm kritik ürünler için — Hangi ürünlerin stoğu kritik?"
+)
 
 
 def parse_request(question):
     """Only numeric inputs present in the question may reach the tools."""
     if not isinstance(question, str) or not question.strip():
         raise ValueError("Soru boş olamaz.")
-    q = question.casefold().replace("\u0307", "")
-    if re.search(
-        r"\bsil|değiştir|güncelle|sipariş (ver(?!meliyim|meliyiz)|oluştur)|satın al|\bekle|azalt|arttır|iptal",
-        q,
+    q = question.casefold().replace("\u0307", "").translate(TR_ASCII)
+
+    def has(pattern):
+        # Desenler Türkçe yazılır ve soru gibi ASCII'ye indirgenir; uzunluk değişmez.
+        return re.search(pattern.translate(TR_ASCII), q)
+
+    if has(
+        r"\bsil|değiştir|güncelle|sipariş (ver(?!meli|mem(?:iz)? gereken|mek gereken)|oluştur)|satın al|\bekle|azalt|arttır|iptal"
     ):
         return None, "Yalnızca analiz yapabilirim. Kayıtları değiştiremem."
-    if not re.search(CODE, question) and not re.search(
-        r"ciro|fiyat|geçen|satış|gelir|%", q
-    ):
+    if not re.search(CODE, question) and not has(r"ciro|fiyat|geçen|satış|gelir|%"):
         numbers = re.findall(r"\d+", q)
         if (
             numbers == ["30"]
-            and re.search(r"30\s*gün", q)
-            and re.search("tüken|bite|yete|risk", q)
-            and "sto" in q
+            and has(r"30\s*gün")
+            and has("tüken|bite|yete|risk")
+            and has("sto|ürün")
         ):
             return OUT, {}
-        if not numbers and re.search(
-            r"yeniden sipariş|sipariş (öner|vermel)|hangi ürün.*sipariş", q
+        if not numbers and has(
+            r"yeniden sipariş|sipariş (öner|vermel)|sipariş ver\w* gereken|hangi ürün.*sipariş"
         ):
             return ORDER, {}
-        if not numbers and re.search(r"envanter tahmini|tüm ürünler.*talep tahmin", q):
+        if not numbers and has(r"envanter tahmini|tüm ürünler.*talep tahmin"):
             return REPORT, {}
-    if re.search(
-        r"ciro|gelir|fiyat|son \d+|geçen|bu ay|bugün|\b20\d\d yılında|\d+\s*(?:ay|gün|hafta)|%|\d\.\d",
-        q,
+    # Türkçede binlik ayraç noktadır (1.000); ondalık sanılmasın.
+    if re.search(r"(?<![\d.])\d{1,3}(?:\.\d{3})+(?![\d.])", q):
+        return None, AMOUNT_FORMAT
+    if has(
+        r"ciro|gelir|fiyat|son \d+|geçen|bu ay|bugün|yarın|haftaya|gelecek hafta|\b20\d\d yılında|\d+\s*(?:ay|gün|hafta)|%|\d\.\d"
     ):
         return None, "Özel dönem, oran veya fiyat sorgusu desteklenmiyor."
     if re.search(r"\d{13,}", q):
@@ -192,16 +207,16 @@ def parse_request(question):
             return None, "En fazla 50 farklı kod gir."
         return BATCH, {"stock_items": pairs}
     if re.search(r"\d,\d", q):
-        return None, "Stok miktarını ayraçsız tam sayı olarak gir."
-    if re.search(r"en çok sat|en fazla sat|çok satan|top \d+", q):
-        if re.search(r"sto[kğ]|risk|tahmin", q):
+        return None, AMOUNT_FORMAT
+    if has(r"en çok sat|en fazla sat|çok satan|top \d+"):
+        if has(r"sto[kğ]|risk|tahmin"):
             return None, HELP
         nums = re.findall(r"\d+", q)
         if len(nums) > 1 or (nums and not 1 <= int(nums[0]) <= 50):
             return None, "1–50 arasında bir liste uzunluğu gir."
         return SALES, {"limit": int(nums[0]) if nums else 5}
     # Mask quantities before looking for a product code.
-    qty = re.search(r"(?:sto[kğ]\w*\s*[:=]?\s*(-?\d+)\b|(-?\d+)\s*adet\b)", q)
+    qty = has(r"(?:sto[kğ]\w*\s*[:=]?\s*(-?\d+)\b|(-?\d+)\s*adet\b)")
     if qty and len(re.findall(r"\d+", q)) == 1:
         qty = None
     masked = question
@@ -216,27 +231,28 @@ def parse_request(question):
         return None, "Ürün kodunu ve stok miktarını açıkça belirt."
     if codes:
         args = {"stock_code": codes[0]}
-        if re.search(r"risk|sipariş|yeter|kritik|stok durumu|stok öner", q):
+        if has(r"risk|sipariş|yeter|kritik|stok durumu|stok öner"):
             if not qty:
-                return (
-                    None,
-                    "Satış verisinde mevcut stok yok. Örnek — 3393525 stok 1000 risk nedir?",
-                )
+                # Stok miktarı verilmediyse Data rolü envanterdeki stoğu kullanır.
+                return RISK, args
             amount = int(qty[1] or qty[2])
             if amount < 0:
                 return None, "Stok negatif olamaz."
             return RISK, dict(**args, current_stock=amount)
-        if re.search(r"tahmin|talep|gelecek ay|önümüzdeki ay", q):
+        if has(r"tahmin|talep|gelecek ay|önümüzdeki ay"):
             return FORECAST, args
-        if re.search(r"sat[ıi]|kaç adet satt", q):
+        if has(r"sat[ıi]|kaç adet satt"):
             return SALES, args
     elif (
-        re.search(r"\bsto[kğ]", q)
-        and re.search(
-            r"kritik|risk|düşük|tüken|bitmiş|biten|azal|asgari|eşik|altında|yetersiz", q
-        )
-        and not re.search(r"tahmin|gelecek|önümüzdeki|sat[ıi]|sipariş|kaç gün|\d", q)
+        has(r"\bsto[kğ]")
+        and has(r"kritik|risk|düşük|tüken|bitmiş|biten|azal|asgari|eşik|altında|yetersiz")
+        and not has(r"tahmin|gelecek|önümüzdeki|olacak|olur\b|sat[ıi]|sipariş|kaç gün|\d")
     ):
+        if has(r"nedir|ne demek|ne anlama"):
+            return None, DEFINITION
+        # "X stoğu kritik mi?" tek ürünü sorar; liste aracı bu soruyu cevaplamaz.
+        if has(r"\b(mı|mi|mu|mü)\b") and not has(r"hangi|listele|neler|var m[ıi]"):
+            return None, SINGLE
         return TOOL, {}
     return None, HELP
 

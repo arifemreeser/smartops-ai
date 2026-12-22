@@ -102,10 +102,40 @@ class TestRetail(unittest.TestCase):
         self.assertEqual(chat("3393525 talep tahmini", demo=True)["data"][0]["forecast_month"], "2026-12")
 
     def test_missing_invalid_and_unknown(self):
-        for q in ["3393525 risk?", "3393525 stok -10 risk?", "3393525 sipariş ver",
+        for q in ["3393525 stok -10 risk?", "3393525 sipariş ver",
                   "En çok satılan 99 ürün", "3393525:10, 3393525:15", "3393525 stok 1.000 risk"]:
             self.assertIsNone(chat(q, demo=True)["tool"], q)
-        self.assertIn("error", chat("999999X talep tahmini", demo=True)["data"][0])
+        self.assertIn("ayraçsız", chat("3393525 stok 1.000 risk", demo=True)["answer"])
+        unknown = chat("999999X talep tahmini", demo=True)
+        self.assertIn("error", unknown["data"][0])
+        self.assertIn("999999X", unknown["answer"])  # cevap bulunamayan kodu söyler
+
+    def test_risk_uses_inventory_stock(self):
+        # Stok miktarı verilmezse envanterdeki stok kullanılır (3393525: 6961 adet).
+        result = chat("3393525 risk?", demo=True)
+        self.assertEqual(result["tool"], "evaluate_stock_risk")
+        self.assertEqual(result["data"][0]["current_stock"], 6961)
+        missing = chat("1234567 stok riski nedir?", demo=True)
+        self.assertEqual(missing["tool"], "evaluate_stock_risk")
+        self.assertIn("1234567", missing["answer"])
+        self.assertIn("error", missing["data"][0])
+
+    def test_phrasing_and_turkish_characters(self):
+        cases = [
+            ("Stogu kritik urunler hangileri?", TOOL),  # Türkçe karaktersiz
+            ("Kritik stoklar icin siparis ver.", None),  # işlem isteği
+            ("Kritik stok nedir?", None),  # tanım sorusu, liste değil
+            ("Yarın hangi ürünlerin stoğu kritik olur?", None),  # gelecek
+            ("Budama Makası Siyah stoğu kritik mi?", None),  # tek ürün, kod yok
+            ("Hangi ürünler 30 gün içinde tükenir?", "stockout_30d"),
+            ("Sipariş vermem gereken ürünler hangileri?", "recommend_orders"),
+            ("Stoğu biten ürün var mı?", TOOL),
+        ]
+        for question, tool in cases:
+            with self.subTest(question=question):
+                self.assertEqual(chat(question, demo=True)["tool"], tool)
+        self.assertIn("asgari stok", chat("Kritik stok nedir?", demo=True)["answer"])
+        self.assertIn("ürün kodunu", chat("Budama Makası Siyah stoğu kritik mi?", demo=True)["answer"])
 
     def test_months_and_cache(self):
         from agent import load_retail_monthly_sales, forecast_demand

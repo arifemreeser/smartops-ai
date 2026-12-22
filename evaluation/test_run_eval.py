@@ -72,7 +72,7 @@ def scenario(**changes):
 
 class TestPrompts(unittest.TestCase):
     def test_strategies(self):
-        zero, few = build_prompt("v4_zero_shot"), build_prompt("v4_few_shot")
+        zero, few = build_prompt("v5_zero_shot"), build_prompt("v5_few_shot")
         self.assertTrue(few.startswith(zero))
         self.assertIn("# Örnek kararlar", few)
         self.assertNotIn("# Örnek kararlar", zero)
@@ -91,12 +91,16 @@ class TestPrompts(unittest.TestCase):
 
     def test_prompts_do_not_leak_test_questions(self):
         # Test soruları promptlara sızarsa skor yapay olarak yükselir.
-        questions = [s["question"] for s in run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)]
-        for path in sorted(PROMPTS.glob("*.md")):
+        # Soru, bir örnek satırının ("Soru: ...") ya da prompt.txt'deki "soru → araç" satırının
+        # tamamıysa sızıntıdır; başka bir cümlenin parçası olması sayılmaz. Noktalama önemsiz.
+        questions = [s["question"].casefold().rstrip("?.! ") for s in run_eval.load_dataset() + run_eval.load_dataset(HOLDOUT)]
+        # Bizim parçalarımız + baseline (prompt.txt) + Arif'in örneksiz promptu.
+        for path in [*sorted(PROMPTS.glob("*.md")), ROOT / "prompt.txt", ROOT / "evaluation" / "zero.txt"]:
             text = path.read_text(encoding="utf-8").casefold()
             for question in questions:
                 with self.subTest(file=path.name, question=question):
-                    self.assertNotIn(question.casefold(), text)
+                    line = r"(?m)(?:^|soru:\s*)" + re.escape(question) + r"[?.!]*\s*(?:$|→)"
+                    self.assertIsNone(re.search(line, text))
 
     def test_prompt_examples_use_other_products(self):
         # Bugünkü promptlardaki ürün kodları ve adları test setlerinde geçmemeli.
@@ -291,14 +295,14 @@ class TestRun(unittest.TestCase):
         self.assertEqual(list(table), CURRENT)
         self.assertEqual([t["function"]["name"] for t in model.tools], list(TOOLS))  # agent.py'deki şemalar
         self.assertEqual(set(model.prompts), {build_prompt(s) for s in CURRENT})
-        self.assertEqual([r["id"] for r in table["v4_few_shot"]], ["A", "B", "C", "D"])
-        self.assertEqual(table["v4_few_shot"][3]["got"], "analyze_sales")
-        summary = run_eval.prompt_summary(table["v4_few_shot"])
+        self.assertEqual([r["id"] for r in table["v5_few_shot"]], ["A", "B", "C", "D"])
+        self.assertEqual(table["v5_few_shot"][3]["got"], "analyze_sales")
+        summary = run_eval.prompt_summary(table["v5_few_shot"])
         self.assertEqual((summary["correct"], summary["total"], summary["invalid"], summary["invented"]),
                          (3, 4, 1, 1))
         self.assertGreaterEqual(summary["median_seconds"], 0)
         logged = []
-        run_eval.compare_prompts(FakeModel(), scenarios[:1], ["v4_zero_shot"], log=logged.append)
+        run_eval.compare_prompts(FakeModel(), scenarios[:1], ["v5_zero_shot"], log=logged.append)
         self.assertEqual(len(logged), 1)  # canlı ölçümde her cevaptan sonra ilerleme satırı
         with TemporaryDirectory() as folder:
             md, _ = run_eval.write_report("live", [], table, folder, "sahte-model")
@@ -313,21 +317,21 @@ class TestRun(unittest.TestCase):
                      scenario(id="B", question="Merhaba", expected_tool=None, expected_products=[])]
         # Arif'in grafiği prompt.txt gönderse de modele seçilen strateji gitmeli.
         model = FakeModel()
-        system = run_eval.system_with_prompts(model, scenarios, ["v4_zero_shot"], {})
-        self.assertEqual(model.prompts, [build_prompt("v4_zero_shot")])  # "Merhaba" filtreye takıldı
-        self.assertTrue(all(r["passed"] for r in system["v4_zero_shot"]))
+        system = run_eval.system_with_prompts(model, scenarios, ["v5_zero_shot"], {})
+        self.assertEqual(model.prompts, [build_prompt("v5_zero_shot")])  # "Merhaba" filtreye takıldı
+        self.assertTrue(all(r["passed"] for r in system["v5_zero_shot"]))
         # compare_prompts'tan sonra filtreli akış modele yeni soru sormaz; cevaplar cache'ten gelir.
         model, cache = FakeModel(), {}
-        run_eval.compare_prompts(model, scenarios, ["v4_few_shot"], cache=cache)
+        run_eval.compare_prompts(model, scenarios, ["v5_few_shot"], cache=cache)
         asked = len(model.prompts)
-        run_eval.system_with_prompts(model, scenarios, ["v4_few_shot"], cache)
+        run_eval.system_with_prompts(model, scenarios, ["v5_few_shot"], cache)
         self.assertEqual(len(model.prompts), asked)
         with TemporaryDirectory() as folder:
-            md, js = run_eval.write_report("live", system["v4_zero_shot"], {"v4_zero_shot": []}, folder,
+            md, js = run_eval.write_report("live", system["v5_zero_shot"], {"v5_zero_shot": []}, folder,
                                            system_table=system, name="live_holdout", dataset=HOLDOUT)
             self.assertEqual(md.name, "live_holdout_rapor.md")
             self.assertIn("holdout_dataset.json", md.read_text(encoding="utf-8"))
-            self.assertEqual(json.loads(js.read_text(encoding="utf-8"))["with_filter"]["v4_zero_shot"]["failed"], [])
+            self.assertEqual(json.loads(js.read_text(encoding="utf-8"))["with_filter"]["v5_zero_shot"]["failed"], [])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "mode": "mock",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "dataset": "holdout_dataset.json",
   "model": null,
   "summary": {
@@ -171,7 +171,7 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
+      "answer": "Özel dönem, oran veya fiyat sorgusu desteklenmiyor.",
       "error": ""
     },
     {
@@ -191,7 +191,7 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
+      "answer": "Kritik stokları, en çok satılan ürünleri veya ürün koduyla satış ve talep tahminini sorabilirsin.",
       "error": ""
     },
     {
@@ -211,7 +211,7 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
+      "answer": "Tek ürünün durumu için ürün kodunu yaz. Örnek — 3393525 stok riski nedir? Tüm kritik ürünler için — Hangi ürünlerin stoğu kritik?",
       "error": ""
     },
     {
@@ -231,7 +231,7 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
+      "answer": "Tek ürünün durumu için ürün kodunu yaz. Örnek — 3393525 stok riski nedir? Tüm kritik ürünler için — Hangi ürünlerin stoğu kritik?",
       "error": ""
     },
     {
@@ -251,7 +251,7 @@
       },
       "reasons": [],
       "data_pending": false,
-      "answer": "Modelin araç seçimi doğrulanamadı. Soruyu yeniden ifade et.",
+      "answer": "Kritik stok, mevcut stoğu asgari stok eşiğine (min_stock) eşit veya altında olan üründür. Listeyi görmek için sor — Hangi ürünlerin stoğu kritik?",
       "error": ""
     },
     {

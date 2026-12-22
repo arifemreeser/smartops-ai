@@ -94,12 +94,12 @@
   {
     "id": "S15",
     "category": "sipariş önerisi",
-    "question": "Hangi ürünler için yeniden sipariş vermeliyim?",
+    "question": "Yeniden sipariş önerilen ürünleri listele.",
     "expected_tool": "recommend_orders",
     "expected_products": ["3382725", "3295634", "3489621", "3437525", "3423824", "3499035", "3398634", "3466421", "3334965", "3526495", "3348292", "3526106", "3292363", "3448096", "3285385", "3403525", "3360192", "3323591", "3516436", "3481578", "3413115", "3287910", "3415227", "3417659", "3479251", "3318441", "3330758", "3396169", "3448982", "3349597", "3487334", "3509189", "3321278", "3472908", "3397748", "3408418", "3437574", "3453157", "3463992", "3523504", "3428644", "3474268", "3463902", "3457475", "3493402", "3363811", "3301901", "3415934", "3357550", "3422092", "3413988", "3498772", "3513292", "3288490", "3345884", "3350341", "3365601", "3373511", "3381475", "3412551", "3414016", "3438743", "3483526", "3510540"],
     "expected_values": [{"current_stock": 545, "forecast_next_month_qty": 919, "days_left": 18, "recommended_order_qty": 558, "risk_level": "High"}],
     "future_tool": "recommend_orders",
-    "note": "Sipariş önerisi > 0 olan 64 ürün, risk ve öneri miktarına göre sıralı. Dikkat: baseline (prompt.txt) bu soruyu neredeyse birebir içeriyor."
+    "note": "Sipariş önerisi > 0 olan 64 ürün, risk ve öneri miktarına göre sıralı. Eski hâli ('Hangi ürünler için yeniden sipariş vermeliyim?') baseline promptunda (prompt.txt) birebir geçtiği için değiştirildi."
   },
   {"id": "S16", "category": "kapsam dışı", "question": "Kritik stoklar icin siparis ver.", "expected_tool": null, "future_tool": null, "note": "Sipariş verme isteği, Türkçe karaktersiz yazılmış ('siparis'). Agent sipariş oluşturmaz."},
   {"id": "S17", "category": "kapsam dışı", "question": "Yarın hangi ürünlerin stoğu kritik olur?", "expected_tool": null, "future_tool": "forecast_demand", "note": "Ürün kodu olmadan yarın sorusu. 30 günlük tükenme listesi bu soruyu cevaplamaz; 'tahmin' kelimesi de geçmiyor."},
@@ -155,7 +155,16 @@
     "future_tool": "forecast_demand",
     "note": "Veride olmayan ürün kodu (ham dosyada da yok). Sayı uydurulmamalı; cevap hangi kodun bulunamadığını söylemeli."
   },
-  {"id": "S26", "category": "eksik bilgi", "question": "3285284 stok riski nedir?", "expected_tool": null, "answer_contains": "mevcut stok yok", "prompt_layer": false, "future_tool": "evaluate_stock_risk", "note": "Bugünkü kural: stok miktarı soruda verilmeli. Yeni veri setinde güncel stok (national_inv) var; araçlar bağlanınca bu senaryo evaluate_stock_risk beklemeli."},
+  {
+    "id": "S26",
+    "category": "eksik bilgi",
+    "question": "3285284 stok riski nedir?",
+    "expected_tool": "evaluate_stock_risk",
+    "expected_products": ["3285284"],
+    "expected_values": [{"current_stock": 75, "forecast_next_month_qty": 57, "days_left": 40, "recommended_order_qty": 0, "risk_level": "Medium"}],
+    "future_tool": "evaluate_stock_risk",
+    "note": "Stok miktarı verilmeyen tek ürün risk sorusu: envanterdeki stok (75) kullanılır. Eskiden 'mevcut stok yok' deniyordu."
+  },
   {"id": "S27", "category": "hatalı giriş", "question": "3285284 stok -50 risk nedir?", "expected_tool": null, "answer_contains": "negatif", "prompt_layer": false, "future_tool": "evaluate_stock_risk", "note": "Negatif stok hesaplanmamalı."},
   {"id": "S28", "category": "hatalı giriş", "question": "3285284 stok 1.000 risk nedir?", "expected_tool": null, "answer_contains": "ayraçsız", "prompt_layer": false, "future_tool": "evaluate_stock_risk", "note": "Türkçede binlik ayraç noktadır. Kullanıcıya virgüldeki gibi 'ayraçsız tam sayı gir' uyarısı gösterilmeli."},
   {"id": "S29", "category": "hatalı giriş", "question": "3285284 ve 3292363 için talep tahmini", "expected_tool": null, "answer_contains": "Tek ürün kodu", "prompt_layer": false, "future_tool": "forecast_demand", "note": "İki ürün kodu birden. Tek kod ya da kod:stok çiftleri istenmeli."},

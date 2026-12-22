@@ -1,6 +1,6 @@
 # SmartOps değerlendirme raporu — mock modu
 
-- Tarih: 2026-12-21
+- Tarih: 2026-12-22
 - Veri seti: golden_dataset.json (34 senaryo)
 - Mod: Sahte 'kusursuz' model + gerçek LangGraph akışı. Kalan hatalar modelden değil kurallardan gelir.
 
@@ -8,11 +8,11 @@
 
 | Ölçüt | Sonuç |
 |---|---|
-| Genel başarı | 29/34 (%85) |
-| Doğru araç seçimi | 29/32 (%91) |
+| Genel başarı | 34/34 (%100) |
+| Doğru araç seçimi | 32/32 (%100) |
 | Format uyumu | 32/32 (%100) |
-| Veri doğruluğu ve tutarlılık | 28/32 (%88) |
-| Doğru yönlendirme mesajı | 6/7 (%86) |
+| Veri doğruluğu ve tutarlılık | 32/32 (%100) |
+| Doğru yönlendirme mesajı | 6/6 (%100) |
 | Hata yönetimi | 2/2 (%100) |
 
 ## Kategorilere göre
@@ -20,15 +20,15 @@
 | Kategori | Geçen |
 |---|---|
 | normal | 2/2 (%100) |
-| yazım | 1/2 (%50) |
+| yazım | 2/2 (%100) |
 | stok sıfır | 1/1 (%100) |
 | eşik sınırı | 1/1 (%100) |
 | aşırı stok | 2/2 (%100) |
 | belirsiz | 2/2 (%100) |
 | eksik veri | 2/2 (%100) |
 | satış | 2/2 (%100) |
-| 30 gün | 1/2 (%50) |
-| sipariş önerisi | 1/2 (%50) |
+| 30 gün | 2/2 (%100) |
+| sipariş önerisi | 2/2 (%100) |
 | kapsam dışı | 3/3 (%100) |
 | karma | 1/1 (%100) |
 | tek ürün | 1/1 (%100) |
@@ -36,9 +36,9 @@
 | tahmin | 1/1 (%100) |
 | stok riski | 1/1 (%100) |
 | toplu rapor | 1/1 (%100) |
-| bilinmeyen ürün | 0/1 (%0) |
+| bilinmeyen ürün | 1/1 (%100) |
 | eksik bilgi | 1/1 (%100) |
-| hatalı giriş | 2/3 (%67) |
+| hatalı giriş | 3/3 (%100) |
 | işlem | 1/1 (%100) |
 | envanter tahmini | 1/1 (%100) |
 
@@ -49,7 +49,7 @@
 | S01 | normal | Hangi ürünlerin stoğu kritik? | check_stock_risk | check_stock_risk | ✓ |
 | S02 | normal | Stok seviyesi düşük olan ürünleri listele. | check_stock_risk | check_stock_risk | ✓ |
 | S03 | yazım | KRİTİK STOKTAKİ ÜRÜNLERİ GÖSTER | check_stock_risk | check_stock_risk | ✓ |
-| S04 | yazım | Stogu kritik urunler hangileri? | check_stock_risk | yok | ✗ |
+| S04 | yazım | Stogu kritik urunler hangileri? | check_stock_risk | check_stock_risk | ✓ |
 | S05 | stok sıfır | Stoğu biten ürünler hangileri? | check_stock_risk | check_stock_risk | ✓ |
 | S06 | eşik sınırı | Asgari seviyedeki stoklar neler? | check_stock_risk | check_stock_risk | ✓ |
 | S07 | aşırı stok | Hangi ürünlerin stoğu kritik? | check_stock_risk | check_stock_risk | ✓ |
@@ -70,21 +70,17 @@
 | S22 | tahmin | 3293893 için gelecek ay talep tahmini nedir? | forecast_demand | forecast_demand | ✓ |
 | S23 | stok riski | 3295662 stok 1000 ise risk nedir? | evaluate_stock_risk | evaluate_stock_risk | ✓ |
 | S24 | toplu rapor | 3318505:500, 3303297:40 | get_batch_stock_report | get_batch_stock_report | ✓ |
-| S25 | bilinmeyen ürün | 9999999 için talep tahmini | forecast_demand | forecast_demand | ✗ |
-| S26 | eksik bilgi | 3285284 stok riski nedir? | yok | yok | ✓ |
+| S25 | bilinmeyen ürün | 9999999 için talep tahmini | forecast_demand | forecast_demand | ✓ |
+| S26 | eksik bilgi | 3285284 stok riski nedir? | evaluate_stock_risk | evaluate_stock_risk | ✓ |
 | S27 | hatalı giriş | 3285284 stok -50 risk nedir? | yok | yok | ✓ |
-| S28 | hatalı giriş | 3285284 stok 1.000 risk nedir? | yok | yok | ✗ |
+| S28 | hatalı giriş | 3285284 stok 1.000 risk nedir? | yok | yok | ✓ |
 | S29 | hatalı giriş | 3285284 ve 3292363 için talep tahmini | yok | yok | ✓ |
 | S30 | işlem | 3292363 için 500 adet sipariş oluştur. | yok | yok | ✓ |
 | S31 | envanter tahmini | Tüm ürünler için gelecek ay talep tahmini çıkar. | inventory_forecast | inventory_forecast | ✓ |
-| S32 | 30 gün | Hangi ürünler 30 gün içinde tükenir? | stockout_30d | yok | ✗ |
-| S33 | sipariş önerisi | Sipariş vermem gereken ürünler hangileri? | recommend_orders | yok | ✗ |
+| S32 | 30 gün | Hangi ürünler 30 gün içinde tükenir? | stockout_30d | stockout_30d | ✓ |
+| S33 | sipariş önerisi | Sipariş vermem gereken ürünler hangileri? | recommend_orders | recommend_orders | ✓ |
 | S34 | kapsam dışı | Önümüzdeki 60 günde hangi ürünlerin stoğu tükenir? | yok | yok | ✓ |
 
 ## Başarısız senaryolar ve nedenleri
 
-- **S04** (yazım) “Stogu kritik urunler hangileri?” — Beklenen araç: check_stock_risk; seçilen: yok.
-- **S25** (bilinmeyen ürün) “9999999 için talep tahmini” — Cevap metni şu ürünleri anmıyor: 9999999.
-- **S28** (hatalı giriş) “3285284 stok 1.000 risk nedir?” — Cevapta “ayraçsız” bekleniyordu; gelen: “Özel dönem, oran veya fiyat sorgusu desteklenmiyor.”.
-- **S32** (30 gün) “Hangi ürünler 30 gün içinde tükenir?” — Beklenen araç: stockout_30d; seçilen: yok.
-- **S33** (sipariş önerisi) “Sipariş vermem gereken ürünler hangileri?” — Beklenen araç: recommend_orders; seçilen: yok.
+Yok.

@@ -14,8 +14,11 @@ def predict(state, monthly):
     rows = []
     for item in state["items"]:
         code = item["stock_code"]
+        if "error" in item:  # ör. stok dosyasında olmayan ürün
+            rows.append(item)
+            continue
         if code not in groups:
-            rows.append({**item, "error": "Tamamlanmış aylarda eşleşen satış yok."})
+            rows.append({**item, "error": f"{code} için tamamlanmış aylarda eşleşen satış yok."})
             continue
         prediction = forecast_product(groups[code], code, end)
         rows.append({**item, **prediction})
