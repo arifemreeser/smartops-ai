@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 STOCK_FILE = STOCK
+SUPPLIERS_FILE = ROOT / "data" / "suppliers.csv"
 UPLOAD_DIR = ROOT / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
@@ -113,6 +114,48 @@ def get_stock_risk():
             detail="Stok dosyası okunamadı."
         )
 
+
+
+@app.get("/api/suppliers")
+def get_suppliers():
+    """Proje veri setinin tedarikçileri: ürün sayısı, kritik ürün, tedarik süresi ve teslim performansı."""
+    try:
+        with SUPPLIERS_FILE.open(encoding="utf-8-sig", newline="") as file:
+            rows = list(csv.DictReader(file))
+        critical = {r["product_id"] for r in check_stock_risk(STOCK_FILE)}
+    except (OSError, ValueError, csv.Error):
+        raise HTTPException(
+            status_code=404,
+            detail="Tedarikçi dosyası okunamadı."
+        )
+
+    groups = {}
+    for row in rows:
+        group = groups.setdefault(row["supplier_id"], {
+            "supplier_name": row["supplier_name"], "skus": [], "lead": [], "perf": [], "past_due": 0
+        })
+        group["skus"].append(row["sku"])
+        group["lead"].append(float(row["lead_time"]))
+        if row["perf_6_month_avg"]:  # boş: performans geçmişi yok
+            group["perf"].append(float(row["perf_6_month_avg"]))
+        group["past_due"] += int(row["pieces_past_due"])
+
+    data = [
+        {
+            "supplier_id": supplier_id,
+            "supplier_name": group["supplier_name"],
+            "product_count": len(group["skus"]),
+            "critical_products": sum(sku in critical for sku in group["skus"]),
+            "avg_lead_time_weeks": round(sum(group["lead"]) / len(group["lead"]), 1),
+            "on_time_rate": round(100 * sum(group["perf"]) / len(group["perf"]), 1) if group["perf"] else None,
+            "pieces_past_due": group["past_due"],
+        }
+        for supplier_id, group in sorted(groups.items())
+    ]
+    return {
+        "count": len(data),
+        "data": data
+    }
 
 
 @app.post("/api/chat")

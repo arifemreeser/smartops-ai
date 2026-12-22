@@ -42,7 +42,7 @@ flowchart TD
 
 - Router, sorunun desteklenen bir işlem olup olmadığını ve sayısal girdileri Python ile denetler. Canlı modda Qwen de aracı seçer. İki seçim uyuşmazsa araç çalıştırılmaz. CPU seçeneği araç adını sınırlı çıktı sözlüğünden üretir. Ollama seçeneği bind_tools kullanır.
 - Data rolü aktif envanteri doğrular ve stokları ürün kodlarıyla hazırlar. Satış listesi tüm satış arşivini kapsar. Forecast seçilen ürün kodlarının aylık geçmişini eşleştirir. Advisor stok ve tahminleri değerlendirir. Bunlar aynı grafiğin üç uzman Python adımıdır. Tek bir dil modeli kullanılır.
-- API sözleşmesi için POST /api/chat çağrısına message, isteğe bağlı dataset_id ve demo gönderilir. Sonuç tool, answer, data ve çalıştırılan adımlar için agents alanlarını içerir. GET /api/analytics/forecast aynı hesapları model çağırmadan döndürür.
+- API sözleşmesi için POST /api/chat çağrısına message, isteğe bağlı dataset_id ve demo gönderilir. Sonuç tool, answer, data ve çalıştırılan adımlar için agents alanlarını içerir. GET /api/analytics/forecast aynı hesapları model çağırmadan döndürür. GET /api/suppliers proje veri setinin tedarikçilerini özetler: ürün ve kritik ürün sayısı, ortalama tedarik süresi, son 6 ay zamanında teslim oranı, gecikmiş parça.
 
 ## Veri ve varsayımlar
 

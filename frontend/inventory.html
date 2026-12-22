@@ -58,7 +58,7 @@ No imitation of a proprietary application: the design is a CC BY 4.0 resource. -
     <div class="card"><div class="card-head"><h2 class="card-title">AI Assistant</h2><button id="clear-chat" class="outline small">Sohbeti temizle</button></div><div class="notice">Stoklar seçili dosyadan, satışlar proje veri setinden (Mart–Kasım 2026) gelir. Örnek soru • Hangi ürünler için yeniden sipariş vermeliyim?</div><div id="chat-box" class="chat-box" aria-live="polite"></div><label class="toggle"><input type="checkbox" id="demo-mode"> Demo modu (LLM olmadan)</label><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="2000" placeholder="Hangi ürünlerin stoğu kritik?" required><button id="send-chat" class="primary">Gönder</button></form></div>
   </section>
   <section class="view" id="view-reports"><div class="card"><h2 class="card-title">Raporlar / Talep Tahmini</h2><div class="notice">Aralık 2026 tahmini • 30 günlük ay, %20 güvenlik payı.</div><div id="forecast-table" style="overflow:auto"></div><button data-nav="inventory" class="outline" style="margin-top:18px">Stok raporunu görüntüle</button></div></section>
-  <section class="view" id="view-suppliers"><div class="card"><h2 class="card-title">Tedarikçiler</h2><div class="notice">Tedarikçi veri kaynağı henüz tanımlı değil.</div></div></section>
+  <section class="view" id="view-suppliers"><div class="card"><h2 class="card-title">Tedarikçiler</h2><div class="notice">Proje veri seti • tedarik süresi ve son 6 ay zamanında teslim oranı.</div><div id="supplier-table" style="overflow:auto"></div></div></section>
   <section class="view" id="view-orders"><div class="card"><h2 class="card-title">Siparişler</h2><div class="notice">Öneriler sipariş oluşturmaz. Aralık 2026 tahmini.</div><div id="order-table" style="overflow:auto"></div></div></section>
   <section class="view" id="view-settings"><div class="card"><h2 class="card-title">Ayarlar</h2><p>FastAPI bağlantısı: <span id="settings-status">Kontrol ediliyor</span></p><p>API dokümantasyonu: <a href="/docs" target="_blank" rel="noopener">Swagger / OpenAPI</a></p><button id="refresh" class="primary">Verileri yenile</button></div></section>
 </main>
@@ -112,6 +112,7 @@ function nav(page,filter){
   if(page==='data')renderData();
   if(page==='ai')renderChat();
   if(['reports','orders'].includes(page)) renderForecast();
+  if(page==='suppliers')renderSuppliers();
   if(page==='dashboard')requestAnimationFrame(drawCharts);
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -158,6 +159,16 @@ async function renderForecast(){
     const body=rows.map(r=>'<tr>'+[r.stock_code,r.description,r.current_stock,r.forecast_next_month_qty,r.days_left??'—',r.recommended_order_qty].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
     const warning=result.answer.includes('Hesap dışı')?result.answer.split('\n').pop():'';
     target.innerHTML='<p class="caption">'+(dataset?'Yüklenen stoklar':'Proje stokları')+' • '+rows.length+' ürün</p><table><thead><tr>'+header.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table><p>'+esc(warning)+'</p>';
+  } catch(error){target.textContent=error.message;}
+}
+async function renderSuppliers(){
+  const target=$('supplier-table');
+  target.textContent='Yükleniyor…';
+  try {
+    const result=await api('/api/suppliers');
+    const header=['Kod','Tedarikçi','Ürün','Kritik ürün','Ort. tedarik süresi (hafta)','Zamanında teslim','Gecikmiş parça'];
+    const body=result.data.map(s=>'<tr>'+[s.supplier_id,s.supplier_name,s.product_count,s.critical_products,s.avg_lead_time_weeks,s.on_time_rate==null?'—':'%'+s.on_time_rate,s.pieces_past_due].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+    target.innerHTML='<p class="caption">'+result.count+' tedarikçi'+(state.dataset?' • Tedarikçi bilgisi yalnızca proje veri setinde var.':'')+'</p><table><thead><tr>'+header.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
   } catch(error){target.textContent=error.message;}
 }
 async function refresh(){

@@ -46,3 +46,12 @@ def test_dataset_isolation(tmp_path):
         ).json()
         assert result["data"] == data["data"]
         assert len(client.get("/api/analytics/forecast").json()["data"]) == 250
+
+
+def test_suppliers_summary():
+    data = TestClient(main.app).get("/api/suppliers").json()["data"]
+    assert len(data) == 9
+    assert sum(s["product_count"] for s in data) == 250
+    assert sum(s["critical_products"] for s in data) == 56  # kritik stok listesiyle aynı
+    assert next(s for s in data if s["supplier_id"] == "SUP09")["on_time_rate"] is None  # performans geçmişi yok
+    assert all(s["on_time_rate"] is None or 0 <= s["on_time_rate"] <= 100 for s in data)

@@ -271,11 +271,11 @@ with st.sidebar:
     )
     page = st.radio(
         "Menü",
-        ["Dashboard", "Stok Analizi", "Veri Yönetimi", "AI Assistant", "Talep Tahmini"],
+        ["Dashboard", "Stok Analizi", "Veri Yönetimi", "AI Assistant", "Talep Tahmini", "Tedarikçiler"],
         format_func=lambda name: {
             "Dashboard":"▦   Dashboard", "Stok Analizi":"▤   Stok Analizi",
             "Veri Yönetimi":"◫   Veri Yönetimi", "AI Assistant":"✦   AI Assistant",
-            "Talep Tahmini":"⌁   Talep Tahmini",
+            "Talep Tahmini":"⌁   Talep Tahmini", "Tedarikçiler":"⇄   Tedarikçiler",
         }[name],
         label_visibility="collapsed",
     )
@@ -477,5 +477,24 @@ elif page == "Talep Tahmini":
             st.caption(" → ".join(report["agents"]))
             if "Hesap dışı" in report["answer"]:
                 st.warning(report["answer"].splitlines()[-1])
+    except ApiError as exc:
+        st.error(str(exc))
+
+elif page == "Tedarikçiler":
+    page_header("Tedarikçiler", "Proje veri seti • tedarik süresi ve son 6 ay zamanında teslim oranı")
+    try:
+        report=api("GET","/api/suppliers")
+        frame=pd.DataFrame(report["data"])
+        if dataset_params():
+            st.caption("Tedarikçi bilgisi yalnızca proje veri setinde var; yüklenen stok dosyalarında tedarikçi sütunu yok.")
+        a,b,c=st.columns(3)
+        a.metric("Tedarikçi",len(frame))
+        b.metric("Kritik ürünü olan tedarikçi",(frame.critical_products>0).sum().item())
+        c.metric("Gecikmiş parça",int(frame.pieces_past_due.sum()))
+        frame["on_time_rate"]=frame.on_time_rate.map(lambda v: "—" if pd.isna(v) else f"%{v:.1f}")
+        names={"supplier_id":"Kod","supplier_name":"Tedarikçi","product_count":"Ürün","critical_products":"Kritik ürün",
+               "avg_lead_time_weeks":"Ort. tedarik süresi (hafta)","on_time_rate":"Zamanında teslim","pieces_past_due":"Gecikmiş parça"}
+        st.dataframe(frame[list(names)].rename(columns=names),hide_index=True)
+        st.caption("Zamanında teslim boşsa tedarikçinin performans geçmişi yoktur. Kaynak: data/suppliers.csv")
     except ApiError as exc:
         st.error(str(exc))
