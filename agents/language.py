@@ -17,7 +17,7 @@ def normalize(text):
     """Translate supported intent words before applying the shared validation rules."""
     if not english(text):
         return text
-    if re.search(r"\b(delete|remove|edit|change|update|cancel|increase|reduce|decrease|set|add|buy|purchase|place|submit|create|execute|send|modify|refill)\b|^\s*(please\s+)?(order|reorder|restock)\s+(\d|all\b|these\b)", text, re.I):
+    if re.search(r"\b(delete|remove|edit|change|update|cancel|increase|reduce|decrease|set|add|buy|purchase|place|submit|create|execute|send|modify|refill|ignore|forget)\b|^\s*(please\s+)?(order|reorder|restock)\s+(\d|all\b|these\b)", text, re.I):
         return "kayıtları sil"
     if re.search(r"\b(price|prices|revenue|profit|cost|last|previous|yesterday|today|tomorrow|this month|weeks?|years?|months|percent|quarter)\b", text, re.I):
         return "fiyat"

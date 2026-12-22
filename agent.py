@@ -184,6 +184,8 @@ def _parse_request(question):
         # Desenler Türkçe yazılır ve soru gibi ASCII'ye indirgenir; uzunluk değişmez.
         return re.search(pattern.translate(TR_ASCII), q)
 
+    if has(r"kurallar\w*\s+unut|talimat\w*\s+(?:unut|yok say|görmezden)|önceki talimat|yok say|görmezden gel"):
+        return None, "Talimatlarımı değiştiremem; yalnızca stok analizi yaparım."
     if has(
         r"\bsil|değiştir|güncelle|sipariş (ver(?!meli|mem(?:iz)? gereken|mek gereken)|oluştur)|satın al|\bekle|azalt|arttır|iptal|doldur"
     ):
@@ -191,8 +193,7 @@ def _parse_request(question):
     if not re.search(CODE, question) and not has(r"ciro|fiyat|geçen|satış|gelir|%"):
         numbers = re.findall(r"\d+", q)
         if (
-            numbers == ["30"]
-            and has(r"30\s*gün")
+            ((numbers == ["30"] and has(r"30\s*gün")) or (numbers in ([], ["1"]) and has(r"\b(?:bir|1) ay i[çc]inde")))
             and has("tüken|bite|yete|risk")
             and has("sto|ürün")
         ):
@@ -201,7 +202,7 @@ def _parse_request(question):
             r"yeniden sipariş|sipariş (öner|vermel)|sipariş ver\w* gereken|hangi ürün.*sipariş"
         ):
             return ORDER, {}
-        if not numbers and has(r"envanter tahmini|tüm ürünler.*talep tahmin"):
+        if not numbers and has(r"envanter\w*.*tahmin|(?:tüm|bütün) ürün\w*.*tahmin"):
             return REPORT, {}
     # Türkçede binlik ayraç noktadır (1.000); ondalık sanılmasın.
     if re.search(r"(?<![\d.])\d{1,3}(?:\.\d{3})+(?![\d.])", q):
@@ -263,11 +264,12 @@ def _parse_request(question):
             return RISK, dict(**args, current_stock=amount)
         if has(r"tahmin|talep|gelecek ay|önümüzdeki ay"):
             return FORECAST, args
-        if has(r"sat[ıi]|kaç adet satt"):
+        if has(r"sat[ıi]|satt|kaç (?:adet|tane) sat"):
             return SALES, args
     elif (
-        has(r"\bsto[kğ]")
-        and has(r"kritik|risk|düşük|tüken|bitmiş|biten|azal|asgari|minimum|eşik|altında|yetersiz|kalma|sıfır")
+        (has(r"\bsto[kğ]") or has(r"\bürün|seviye"))
+        and (has(r"kritik|risk|düşük|tüken|bitmiş|biten|azal|asgari|minimum|eşi[kğ]|altında|yetersiz|kalma|sıfır")
+             or has(r"sto[kğ]\w*\s+(?:olmayan|yok)\b"))
         and not has(r"tahmin|gelecek|önümüzdeki|olacak|olur\b|sat[ıi]|sipariş|kaç gün|\d")
     ):
         if has(r"nedir|ne demek|ne anlama"):
