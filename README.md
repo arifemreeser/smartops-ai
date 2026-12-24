@@ -27,18 +27,19 @@ AI Assistant bölümünde demo anahtarı kapalıyken şu soruları sor. Beklenen
 
 ## Arayüz
 
-Ekran görüntüleri proje veri setiyle alındı. AI Assistant görüntüleri demo modundadır. Arayüz Türkçe ve İngilizce kullanılabilir (Streamlit'te kenar çubuğundaki "Dil / Language", HTML panelinde TR/EN seçimi); İngilizce görüntüler [docs/screenshots/en/](docs/screenshots/en/) klasöründe, rapor ve sunumda bunlar kullanılır.
+Ekran görüntüleri HTML panelinden (`./start.sh` sonrası http://127.0.0.1:8000/smartops) proje veri setiyle alındı. AI Assistant görüntüleri demo modundadır. Panel Türkçe ve İngilizce kullanılabilir (üst çubuktaki TR/EN seçimi); Streamlit arayüzü aynı API'yi kullanır. Görüntüler [docs/screenshots/panel-en/](docs/screenshots/panel-en/) klasöründedir, rapor ve sunumda bunlar kullanılır.
 
 | Ekran | Görüntü |
 | --- | --- |
-| Dashboard: 250 ürün, 56 kritik, 12 tükenen | [dashboard.png](docs/screenshots/dashboard.png) |
-| AI Assistant: risk sorusu ve reddedilen sipariş isteği | [ai-assistant-risk.png](docs/screenshots/ai-assistant-risk.png) |
-| AI Assistant: en çok satılan 5 ürün | [ai-assistant-satis.png](docs/screenshots/ai-assistant-satis.png) |
-| Talep Tahmini: 57 ürün 30 günde tükenir, 88 sipariş önerisi | [talep-tahmini.png](docs/screenshots/talep-tahmini.png) |
-| Tedarikçiler: 9 tedarikçi, 878 gecikmiş parça | [tedarikciler.png](docs/screenshots/tedarikciler.png) |
-| Stok Analizi | [stok-analizi.png](docs/screenshots/stok-analizi.png) |
-| Veri Yönetimi: stok CSV yükleme | [veri-yonetimi.png](docs/screenshots/veri-yonetimi.png) |
-| HTML paneli | [html-panel.png](docs/screenshots/html-panel.png) |
+| Dashboard: 250 ürün, 56 kritik, 12 tükenen | [dashboard.png](docs/screenshots/panel-en/dashboard.png) |
+| Dashboard, Türkçe | [dashboard-tr.png](docs/screenshots/panel-en/dashboard-tr.png) |
+| AI Assistant: risk sorusu ve reddedilen sipariş isteği | [ai-assistant-risk-order.png](docs/screenshots/panel-en/ai-assistant-risk-order.png) |
+| AI Assistant: en çok satılan 5 ürün | [ai-assistant-sales.png](docs/screenshots/panel-en/ai-assistant-sales.png) |
+| Raporlar / Talep Tahmini: 250 ürün, ilk sırada 3382725 | [demand-forecast.png](docs/screenshots/panel-en/demand-forecast.png) |
+| Siparişler: 88 sipariş önerisi | [orders.png](docs/screenshots/panel-en/orders.png) |
+| Tedarikçiler: 9 tedarikçi | [suppliers.png](docs/screenshots/panel-en/suppliers.png) |
+| Envanter: ürün listesi, arama ve CSV | [stock-analysis.png](docs/screenshots/panel-en/stock-analysis.png) |
+| Veri Yönetimi: stok CSV yükleme | [data-management.png](docs/screenshots/panel-en/data-management.png) |
 
 ## LangGraph mimarisi
 
